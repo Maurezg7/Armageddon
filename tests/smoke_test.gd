@@ -49,6 +49,14 @@ var _cloak_revealed_on_hit := false
 var _recloaked := false
 var _attack_revealed := false
 var _attack_marker := false
+var _aim: Array[AIEnemy] = []
+var _aim_origin := Vector3(0.0, 0.1, 6.0)
+var _aim_facing_after := 0.0
+var _aim_expected := 0.0
+var _aim_back_facing := Vector3.ZERO
+var _lunge_track := false
+var _lunge_min_dist := 99.0
+var _aim_data_backup: AimAssistData
 var _hitstop_t0 := -1
 var _hitstop_seen_slow := false
 var _hitstop_ms := -1
@@ -207,13 +215,34 @@ func _physics_process(delta: float) -> void:
 			_end_onis()
 		1790:
 			_verify_oni_cloak()
+		1795:
+			_aim_spawn()
+		1800:
+			_aim_verify_pure()
 		1805:
+			_aim_attack_with_input(&"move_forward")
+		1810:
+			_aim_verify_partial_turn()
+		1840:
+			_aim_attack_with_input(&"move_back")
+		1842:
+			_aim_verify_opposite_input()
+		1880:
+			_aim_cleanup_and_spawn_target()
+		1885:
+			_aim_lunge_run(1.8)
+		1930:
+			_aim_verify_stop(true)
+			_aim_lunge_run(0.0)
+		1975:
+			_aim_verify_stop(false)
+		1990:
 			_player.health.max_health = 200.0
 			_player.health.reset()
 			_hit_player(9999.0)
-		1810:
+		1995:
 			_verify_dead()
-		1955:
+		2140:
 			_finish()
 
 
@@ -493,6 +522,8 @@ func _tick_extras(delta: float) -> void:
 		_dodge_samples.append(Vector2(_player.velocity.x, _player.velocity.z).length())
 	if _oni_a != null and is_instance_valid(_oni_a) and _oni_a.ground_marker != null and _oni_a.ground_marker.visible:
 		_marker_seen = true
+	if _lunge_track and _aim.size() > 0:
+		_lunge_min_dist = minf(_lunge_min_dist, Vector2(_aim[0].global_position.x - _player.global_position.x, _aim[0].global_position.z - _player.global_position.z).length())
 	if _track_sweep_slow:
 		_min_mult_during_sweep = minf(_min_mult_during_sweep, _player.get_speed_multiplier())
 	if _oni_b != null and is_instance_valid(_oni_b):
@@ -724,6 +755,113 @@ func _verify_oni_cloak() -> void:
 	var director := _level.get_node("EnemyDirector") as EnemyDirector
 	_check(not director.enemies.has(_oni_a) and not director.enemies.has(_oni_b), "los Onis muertos salieron del registro")
 	_check(not _oni_a.has_token and not _oni_b.has_token, "y no conservan fichas")
+
+
+## Soldado inmóvil (proceso desactivado) a `dist` metros del MECA, `angle_deg` a la izquierda (+) de -Z.
+func _frozen_soldier(dist: float, angle_deg: float) -> AIEnemy:
+	var e := (load("res://actors/enemies/nephilim_soldier.tscn") as PackedScene).instantiate() as AIEnemy
+	_level.get_node("Enemies").add_child(e)
+	e.global_position = _aim_origin + Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(angle_deg)) * dist
+	e.process_mode = Node.PROCESS_MODE_DISABLED
+	return e
+
+
+func _aim_spawn() -> void:
+	_reset_player_spot()
+	_player.rotation = Vector3.ZERO
+	_aim = [_frozen_soldier(4.0, 10.0), _frozen_soldier(2.0, -20.0), _frozen_soldier(3.0, 60.0), _frozen_soldier(3.0, 180.0)]
+
+
+func _aim_verify_pure() -> void:
+	print("--- Auto-apuntado: selección")
+	var data := _player.aim_assist
+	var a := _aim[0]
+	var b := _aim[1]
+	var c := _aim[2]
+	var d := _aim[3]
+	var all: Array[AIEnemy] = [a, b, c, d]
+	_check(_director().enemies.has(a), "los soldados están en el registro del Director")
+	_check(AimAssist.pick_target(_aim_origin, Vector3.FORWARD, all, data) == a, "elige el enemigo más alineado dentro del cono (10° gana a 20°)")
+	var outside: Array[AIEnemy] = [c, d]
+	_check(AimAssist.pick_target(_aim_origin, Vector3.FORWARD, outside, data) == null, "ignora los que están fuera del cono (60° y a la espalda)")
+	var toward_c := Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(60.0))
+	_check(AimAssist.pick_target(_aim_origin, toward_c, outside, data) == c, "el cono sigue a la dirección de input (hacia c sí lo elige)")
+	a.health.take_damage(99999.0, null)
+	var with_dead: Array[AIEnemy] = [a, b]
+	_check(AimAssist.pick_target(_aim_origin, Vector3.FORWARD, with_dead, data) == b, "no apunta a enemigos muertos")
+	var far := _frozen_soldier(data.range + 3.0, 0.0)
+	var only_far: Array[AIEnemy] = [far]
+	_check(AimAssist.pick_target(_aim_origin, Vector3.FORWARD, only_far, data) == null, "ignora los que están fuera del rango")
+	far.free()
+	var in_front_of_player: Array[AIEnemy] = [b, c]
+	_check(AimAssist.pick_target(_aim_origin, Vector3.BACK, in_front_of_player, data) == null, "con input opuesto (hacia atrás) no elige a los que quedan al frente, a su espalda")
+	var behind_input: Array[AIEnemy] = [d]
+	_check(AimAssist.pick_target(_aim_origin, Vector3.BACK, behind_input, data) == d, "y sí elige al que está en la dirección del input")
+	# a murió: el registro ya lo sacó; los demás siguen.
+	_check(not _director().enemies.has(a), "el registro no conserva al muerto")
+
+
+func _aim_attack_with_input(action: StringName) -> void:
+	_reset_player_spot()
+	_player.rotation = Vector3.ZERO
+	Input.action_press(action)
+	_player.state_machine.transition_to(&"Attack", {"attack_id": &"light_1"})
+	var f := -_player.global_basis.z
+	if action == &"move_forward":
+		var b := _aim[1]
+		var to_b := b.global_position - _player.global_position
+		to_b.y = 0.0
+		_aim_facing_after = Vector3.FORWARD.signed_angle_to(f, Vector3.UP)
+		_aim_expected = Vector3.FORWARD.signed_angle_to(to_b.normalized(), Vector3.UP) * _player.aim_assist.correction_strength
+	else:
+		_aim_back_facing = f
+	Input.action_release(action)
+
+
+func _aim_verify_partial_turn() -> void:
+	print("--- Auto-apuntado: corrección parcial")
+	var full := absf(rad_to_deg(_aim_expected / _player.aim_assist.correction_strength))
+	_check(absf(rad_to_deg(_aim_facing_after - _aim_expected)) < 0.5, "giró %.1f° hacia el objetivo (esperado %.1f° = %.0f%% de %.1f°)" % [rad_to_deg(_aim_facing_after), rad_to_deg(_aim_expected), _player.aim_assist.correction_strength * 100.0, full])
+	_check(absf(_aim_facing_after) > deg_to_rad(1.0) and absf(rad_to_deg(_aim_facing_after)) < full - 1.0, "es una corrección parcial: no es cero ni un snap")
+
+
+func _aim_verify_opposite_input() -> void:
+	print("--- Auto-apuntado: input opuesto")
+	_check(_aim_back_facing.angle_to(Vector3.BACK) < deg_to_rad(1.0), "con input hacia atrás no gira hacia el enemigo que está al frente")
+
+
+func _aim_cleanup_and_spawn_target() -> void:
+	for e in _aim:
+		if is_instance_valid(e) and not e.health.is_dead():
+			e.health.take_damage(99999.0, null)
+	_aim = [_frozen_soldier(2.2, 0.0)]
+	_aim_data_backup = _player.aim_assist
+
+
+func _aim_lunge_run(stop_distance: float) -> void:
+	_reset_player_spot()
+	_player.rotation = Vector3.ZERO
+	var data := _aim_data_backup.duplicate() as AimAssistData
+	data.stop_distance = stop_distance
+	_player.aim_assist = data
+	_lunge_min_dist = 99.0
+	_lunge_track = true
+	_player.state_machine.transition_to(&"Attack", {"attack_id": &"light_1"})
+
+
+func _aim_verify_stop(with_stop: bool) -> void:
+	_lunge_track = false
+	if with_stop:
+		print("--- Auto-apuntado: distancia mínima")
+		var stop := _player.aim_assist.stop_distance
+		_check(_lunge_min_dist >= stop - 0.05, "el avance frena a %.2f m del objetivo (mínimo %.2f m)" % [_lunge_min_dist, stop])
+	else:
+		_check(_lunge_min_dist < 1.6, "sin distancia mínima el mismo avance llega más cerca (%.2f m): el freno es el del dato" % _lunge_min_dist)
+		_player.aim_assist = _aim_data_backup
+		for e in _aim:
+			if is_instance_valid(e):
+				e.free()
+		_aim.clear()
 
 
 func _kill_stub() -> Hitbox:

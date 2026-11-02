@@ -50,6 +50,8 @@ func release_token(enemy: AIEnemy) -> void:
 
 func _bind_player() -> void:
 	player = get_tree().get_first_node_in_group(&"player") as Player
+	if player != null:
+		player.enemy_registry = self
 	for enemy in enemies:
 		enemy.target = player
 

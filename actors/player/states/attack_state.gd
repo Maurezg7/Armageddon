@@ -12,6 +12,7 @@ var _by_id := {}
 var _time := 0.0
 var _hit_active := false
 var _buffered := &""
+var _aim_target: AIEnemy
 
 
 func _ready() -> void:
@@ -27,7 +28,14 @@ func enter(msg: Dictionary = {}) -> void:
 	_time = 0.0
 	_hit_active = false
 	_buffered = &""
-	player.face_direction(player.get_attack_direction())
+	var dir := player.get_attack_direction()
+	# Auto-apuntado: se busca UNA vez al iniciar el ataque y se corrige el rumbo solo en parte.
+	_aim_target = player.find_aim_target(dir)
+	if _aim_target != null:
+		var to_target := _aim_target.global_position - player.global_position
+		to_target.y = 0.0
+		dir = AimAssist.corrected_direction(dir, to_target.normalized(), player.aim_assist)
+	player.face_direction(dir)
 
 
 func exit() -> void:
@@ -45,8 +53,9 @@ func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
 	if _time < current_attack.strike_end():
 		var forward := -player.global_basis.z
-		player.velocity.x = forward.x * current_attack.lunge_speed
-		player.velocity.z = forward.z * current_attack.lunge_speed
+		var lunge := _limited_lunge_speed(delta)
+		player.velocity.x = forward.x * lunge
+		player.velocity.z = forward.z * lunge
 	else:
 		player.velocity.x = move_toward(player.velocity.x, 0.0, 45.0 * delta)
 		player.velocity.z = move_toward(player.velocity.z, 0.0, 45.0 * delta)
@@ -72,6 +81,17 @@ func handle_input(event: InputEvent) -> void:
 		_buffered = &"heavy"
 	elif _time >= current_attack.strike_end():
 		try_start_dodge(event)
+
+
+## Velocidad de avance del ataque, frenada para no pasar de la distancia mínima al objetivo.
+func _limited_lunge_speed(delta: float) -> float:
+	var speed := current_attack.lunge_speed
+	if _aim_target == null or not is_instance_valid(_aim_target) or _aim_target.health.is_dead():
+		return speed
+	var to_target := _aim_target.global_position - player.global_position
+	to_target.y = 0.0
+	var room := to_target.length() - player.aim_assist.stop_distance
+	return clampf(room / delta, 0.0, speed)
 
 
 func _begin_strike() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_k67x5"]
 [ext_resource type="Script" path="res://components/health_component.gd" id="2_12xki"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://actors/player/states/hurt_state.gd" id="15_hurt"]
 [ext_resource type="Script" path="res://actors/player/states/dead_state.gd" id="16_dead"]
 [ext_resource type="Resource" path="res://data/player/reaction.tres" id="17_react"]
+[ext_resource type="Resource" path="res://data/player/aim_assist.tres" id="18_aim"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tpopl"]
 radius = 0.45
@@ -108,6 +109,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_k67x5")
 reaction = ExtResource("17_react")
+aim_assist = ExtResource("18_aim")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)

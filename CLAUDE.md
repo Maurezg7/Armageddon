@@ -72,11 +72,15 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
     escritura: `Player.set_invulnerable()`.
 - Diferido (retomar con los talones de Og): segundo Hurtbox de piernas y deduplicación de daño por
   HealthComponent en `Hitbox`.
-- Pendiente Fase 2: Humbaba (patrón fijo), auto-apuntado.
+- Auto-apuntado (`actors/player/aim_assist.gd`, `data/player/aim_assist.tres`): al iniciar cada ataque busca
+  UNA vez en el registro del Director al enemigo vivo más alineado con el input (o la cámara si no hay input)
+  dentro de un cono (50° de ancho total) y un rango (6 m). Corrige el rumbo solo en parte (60 %, tope 20°) y el
+  avance frena a 1,3 m del objetivo. Los dummies no están en el registro, así que no se auto-apuntan.
+- Pendiente Fase 2: Humbaba (patrón fijo).
 - MECA al ser golpeado: destello rojo breve (`hurt_flash_*` en `reaction.tres`) e invulnerabilidad de 0,45 s
   que sigue corriendo aunque el aturdimiento (0,35 s) termine antes.
 - Pendiente a revisar: la muerte es un corte seco (sin cámara lenta ni fundido).
-- Sin verificar a mano: cómo se ve el Oni camuflado (alfa en GL Compatibility), si el marcador de suelo se lee
+- Sin verificar a mano: cómo se siente el auto-apuntado (cono, 60 % de corrección, 1,3 m de freno), cómo se ve el Oni camuflado (alfa en GL Compatibility), si el marcador de suelo se lee
   y si el barrido bajo es justo, cómo se siente el slow, cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
   la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
   encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.

@@ -11,6 +11,11 @@ extends CharacterBody3D
 
 ## Reacciones al daño y a la muerte (balance en data/player/reaction.tres).
 @export var reaction: PlayerReactionData
+## Auto-apuntado de los ataques (data/player/aim_assist.tres).
+@export var aim_assist: AimAssistData
+
+## Registro de enemigos vivos: lo asigna el EnemyDirector. Sin él no hay auto-apuntado.
+var enemy_registry: EnemyDirector
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -113,6 +118,13 @@ func _setup_flash() -> void:
 func _clear_flash() -> void:
 	for mesh in _visual_meshes:
 		mesh.material_overlay = null
+
+
+## Objetivo del auto-apuntado para una dirección de ataque (null si no hay). Una vez por ataque.
+func find_aim_target(aim_dir: Vector3) -> AIEnemy:
+	if aim_assist == null or enemy_registry == null:
+		return null
+	return AimAssist.pick_target(global_position, aim_dir, enemy_registry.enemies, aim_assist)
 
 
 ## Dirección de movimiento en el mundo, relativa a la cámara. Cero si no hay input.
