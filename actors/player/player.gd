@@ -19,6 +19,8 @@ extends CharacterBody3D
 @onready var state_machine: StateMachine = $StateMachine
 
 var _hurt_iframes_left := 0.0
+var _slow_multiplier := 1.0
+var _slow_left := 0.0
 var _flash_material: StandardMaterial3D
 var _flash_tween: Tween
 var _visual_meshes: Array[MeshInstance3D] = []
@@ -35,6 +37,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _slow_left > 0.0:
+		_slow_left -= delta
 	if _hurt_iframes_left <= 0.0:
 		return
 	_hurt_iframes_left -= delta
@@ -42,13 +46,41 @@ func _physics_process(delta: float) -> void:
 		# La esquiva y la muerte manejan su propia invulnerabilidad.
 		var current := state_machine.current_state.name
 		if current != &"Dodge" and current != &"Dead":
-			hurtbox.invulnerable = false
+			set_invulnerable(false)
+
+
+## Único punto de escritura de la invulnerabilidad del MECA. Los estados no tocan el hurtbox.
+func set_invulnerable(value: bool) -> void:
+	hurtbox.invulnerable = value
+
+
+func is_invulnerable() -> bool:
+	return hurtbox.invulnerable
 
 
 ## Invulnerabilidad tras un golpe: dura `reaction.invulnerable_time` aunque el aturdimiento termine antes.
 func start_hurt_invulnerability() -> void:
-	hurtbox.invulnerable = true
+	set_invulnerable(true)
 	_hurt_iframes_left = reaction.invulnerable_time
+
+
+## Slow de movimiento. Un slow nuevo nunca multiplica al activo: se queda el más fuerte
+## y la duración se refresca. No afecta a la esquiva ni a los avances de los ataques.
+func apply_slow(multiplier: float, duration: float) -> void:
+	if duration <= 0.0 or multiplier >= 1.0:
+		return
+	multiplier = maxf(multiplier, 0.0)
+	_slow_multiplier = minf(_slow_multiplier, multiplier) if _slow_left > 0.0 else multiplier
+	_slow_left = maxf(_slow_left, duration)
+
+
+## Factor aplicado a la velocidad de carrera (1.0 sin slow).
+func get_speed_multiplier() -> float:
+	return _slow_multiplier if _slow_left > 0.0 else 1.0
+
+
+func get_slow_time_left() -> float:
+	return maxf(_slow_left, 0.0)
 
 
 ## Destello breve sobre todo el modelo del MECA (material_overlay con alfa decreciente).
@@ -126,6 +158,8 @@ func _on_hit_received(incoming: Hitbox) -> void:
 	play_hit_flash()
 	if health.is_dead():
 		return
+	if incoming.on_hit_slow_time > 0.0:
+		apply_slow(incoming.on_hit_slow_multiplier, incoming.on_hit_slow_time)
 	var push := Vector3.ZERO
 	if incoming.source != null:
 		push = global_position - incoming.source.global_position

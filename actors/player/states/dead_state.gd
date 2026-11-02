@@ -4,7 +4,7 @@ extends PlayerState
 ## Es un estado terminal: nunca transiciona a otro.
 
 func enter(_msg: Dictionary = {}) -> void:
-	player.hurtbox.invulnerable = true
+	player.set_invulnerable(true)
 	player.hitbox.deactivate()
 	player.velocity.x = 0.0
 	player.velocity.z = 0.0

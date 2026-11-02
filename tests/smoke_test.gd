@@ -14,6 +14,7 @@ var _enemy_hitbox: Hitbox
 var _died_signals := 0
 var _soldier: AIEnemy
 var _soldier_hp_before := 0.0
+var _slow_hp_before := 0.0
 var _pack: Array[AIEnemy] = []
 var _track_tokens := false
 var _max_holders := 0
@@ -26,6 +27,28 @@ var _max_attacking := 0
 var _watch_iframes := false
 var _iframe_window_seen := false
 var _iframe_window_blocked := false
+var _sweep: EnemyAttackData
+var _slow_stub: Hitbox
+var _slow_watch := false
+var _slow_elapsed := 0.0
+var _slow_expired_at := -1.0
+var _speed_run := false
+var _recording_dodge := false
+var _dodge_samples: Array[float] = []
+var _dodge_a: Array[float] = []
+var _oni_a: Oni
+var _oni_b: Oni
+var _marker_seen := false
+var _min_mult_during_sweep := 1.0
+var _track_sweep_slow := false
+var _cloak_step := 0
+var _cloak_ticks := 0
+var _cloak_alpha_ok := false
+var _cloak_hittable := false
+var _cloak_revealed_on_hit := false
+var _recloaked := false
+var _attack_revealed := false
+var _attack_marker := false
 var _hitstop_t0 := -1
 var _hitstop_seen_slow := false
 var _hitstop_ms := -1
@@ -50,14 +73,15 @@ func _ready() -> void:
 	_player_stub.damage = 5.0
 	_player_stub.knockback = 3.0
 	# Los soldados del nivel se retiran: la fase del Soldado spawnea el suyo, controlado.
-	for node_name in ["Soldier1", "Soldier2", "Soldier3", "Soldier4"]:
+	for node_name in ["Soldier1", "Soldier2", "Soldier3", "Soldier4", "Oni1"]:
 		var extra := _level.get_node_or_null("Enemies/" + node_name)
 		if extra != null:
 			extra.free()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	_frame += 1
+	_tick_extras(delta)
 	if _soldier != null and is_instance_valid(_soldier) and _soldier.state_machine.current_state != null:
 		_soldier_states[_soldier.state_machine.current_state.name] = true
 	if _watch_iframes and not _iframe_window_seen and _player_state() == &"Move" and _player.hurtbox.invulnerable:
@@ -144,13 +168,52 @@ func _physics_process(_delta: float) -> void:
 			_verify_flank()
 		1295:
 			_end_flank_phase()
-		1320:
+		1345:
+			_slow_first_hit()
+		1348:
+			_verify_slow_applied()
+		1395:
+			_slow_second_hit()
+		1397:
+			_verify_slow_not_stacked()
+		1420:
+			_start_speed_run()
+		1445:
+			_verify_slowed_speed()
+		1525:
+			_verify_slow_expired()
+			_start_speed_run()
+		1555:
+			_verify_normal_speed()
+		1565:
+			_dodge_begin(false)
+		1590:
+			_dodge_end_a()
+		1595:
+			_dodge_begin(true)
+		1598:
+			_player.apply_slow(0.65, 1.5)
+		1625:
+			_verify_dodge_unaffected()
+		1635:
+			_spawn_onis()
+		1638:
+			_oni_sweep_begin()
+		1645:
+			_verify_oni_marker_and_pick()
+		1775:
+			_verify_oni_sweep()
+		1780:
+			_end_onis()
+		1790:
+			_verify_oni_cloak()
+		1805:
 			_player.health.max_health = 200.0
 			_player.health.reset()
 			_hit_player(9999.0)
-		1325:
+		1810:
 			_verify_dead()
-		1470:
+		1955:
 			_finish()
 
 
@@ -419,6 +482,248 @@ func _end_flank_phase() -> void:
 	for e in _pack:
 		if is_instance_valid(e) and not e.health.is_dead():
 			e.hurtbox.receive_hit(_kill_stub())
+
+
+func _tick_extras(delta: float) -> void:
+	if _slow_watch:
+		_slow_elapsed += delta
+		if _slow_expired_at < 0.0 and _player.get_speed_multiplier() >= 1.0:
+			_slow_expired_at = _slow_elapsed
+	if _recording_dodge and _player_state() == &"Dodge":
+		_dodge_samples.append(Vector2(_player.velocity.x, _player.velocity.z).length())
+	if _oni_a != null and is_instance_valid(_oni_a) and _oni_a.ground_marker != null and _oni_a.ground_marker.visible:
+		_marker_seen = true
+	if _track_sweep_slow:
+		_min_mult_during_sweep = minf(_min_mult_during_sweep, _player.get_speed_multiplier())
+	if _oni_b != null and is_instance_valid(_oni_b):
+		_step_cloak_sequence()
+
+
+func _sweep_data() -> EnemyAttackData:
+	if _sweep == null:
+		_sweep = load("res://data/enemy_attacks/oni_leg_sweep.tres") as EnemyAttackData
+	return _sweep
+
+
+func _reset_player_spot() -> void:
+	_player.global_position = Vector3(0.0, 0.1, 6.0)
+	_player.velocity = Vector3.ZERO
+
+
+## Golpe con los valores del barrido del Oni (daño y slow incluidos), sin pasar por la física.
+func _sweep_hit_player() -> bool:
+	if _slow_stub == null:
+		_slow_stub = _make_enemy_hitbox()
+		_slow_stub.source = null
+	var a := _sweep_data()
+	_slow_stub.configure(a.damage, a.knockback, 0.0, 0.0, false, a.hitbox_offset, a.hitbox_size, a.on_hit_slow_multiplier, a.on_hit_slow_time)
+	return _player.hurtbox.receive_hit(_slow_stub)
+
+
+func _slow_first_hit() -> void:
+	_reset_player_spot()
+	_check(_player_state() == &"Move" and not _player.is_invulnerable(), "el MECA está listo para recibir el barrido")
+	_check(_sweep_hit_player(), "el barrido conectó")
+
+
+func _verify_slow_applied() -> void:
+	print("--- Slow del barrido")
+	var a := _sweep_data()
+	_check(is_equal_approx(_player.get_speed_multiplier(), a.on_hit_slow_multiplier), "el barrido aplicó slow x%.2f (datos: x%.2f)" % [_player.get_speed_multiplier(), a.on_hit_slow_multiplier])
+	_check(_player.get_slow_time_left() > a.on_hit_slow_time - 0.2 and _player.get_slow_time_left() <= a.on_hit_slow_time, "con la duración de los datos (%.2fs)" % _player.get_slow_time_left())
+
+
+func _slow_second_hit() -> void:
+	_slow_watch = true
+	_slow_elapsed = 0.0
+	_slow_expired_at = -1.0
+	_check(_player.get_slow_time_left() > 0.0, "el slow del primer golpe seguía activo")
+	_check(_sweep_hit_player(), "el segundo barrido conectó (ya sin i-frames)")
+
+
+func _verify_slow_not_stacked() -> void:
+	print("--- Slow: sin acumular")
+	var a := _sweep_data()
+	_check(is_equal_approx(_player.get_speed_multiplier(), a.on_hit_slow_multiplier), "el multiplicador no se acumuló (x%.3f, no x%.3f)" % [_player.get_speed_multiplier(), a.on_hit_slow_multiplier * a.on_hit_slow_multiplier])
+	_check(_player.get_slow_time_left() > a.on_hit_slow_time - 0.2, "la duración se refrescó (%.2fs)" % _player.get_slow_time_left())
+
+
+func _start_speed_run() -> void:
+	_reset_player_spot()
+	Input.action_press(&"move_forward")
+	_speed_run = true
+
+
+func _horizontal_speed() -> float:
+	return Vector2(_player.velocity.x, _player.velocity.z).length()
+
+
+func _verify_slowed_speed() -> void:
+	print("--- Slow: velocidad")
+	var expected := _player.move_speed * _sweep_data().on_hit_slow_multiplier
+	_check(absf(_horizontal_speed() - expected) < 0.3, "con slow corre a %.2f m/s (esperado %.2f)" % [_horizontal_speed(), expected])
+	Input.action_release(&"move_forward")
+
+
+func _verify_slow_expired() -> void:
+	print("--- Slow: expira")
+	var a := _sweep_data()
+	_check(_player.get_speed_multiplier() == 1.0, "el slow expiró")
+	_check(_slow_expired_at > a.on_hit_slow_time - 0.1 and _slow_expired_at < a.on_hit_slow_time + 0.2, "tras %.2fs de juego desde el último golpe (datos: %.2fs)" % [_slow_expired_at, a.on_hit_slow_time])
+	_slow_watch = false
+	_reset_player_spot()
+
+
+func _verify_normal_speed() -> void:
+	_check(absf(_horizontal_speed() - _player.move_speed) < 0.3, "sin slow vuelve a correr a %.2f m/s" % _horizontal_speed())
+	Input.action_release(&"move_forward")
+
+
+func _dodge_begin(with_slow: bool) -> void:
+	_reset_player_spot()
+	_dodge_samples = []
+	if with_slow:
+		_player.apply_slow(0.65, 1.5)
+	_player.state_machine.transition_to(&"Dodge")
+	_recording_dodge = true
+
+
+func _dodge_end_a() -> void:
+	_recording_dodge = false
+	_dodge_a = _dodge_samples.duplicate()
+
+
+func _verify_dodge_unaffected() -> void:
+	_recording_dodge = false
+	print("--- Slow: la esquiva no se ve afectada")
+	_check(_dodge_a.size() >= 10 and _dodge_samples.size() == _dodge_a.size(), "ambas esquivas duraron lo mismo (%d y %d ticks)" % [_dodge_a.size(), _dodge_samples.size()])
+	var same := true
+	for i in mini(_dodge_a.size(), _dodge_samples.size()):
+		if absf(_dodge_a[i] - _dodge_samples[i]) > 0.01:
+			same = false
+	_check(same, "la velocidad tick a tick es idéntica con slow activo y con slow aplicado en plena esquiva")
+
+
+func _spawn_onis() -> void:
+	_reset_player_spot()
+	var scene := load("res://actors/enemies/nephilim_oni.tscn") as PackedScene
+	_oni_a = scene.instantiate() as Oni
+	_oni_b = scene.instantiate() as Oni
+	# B tiene un ciclo de camuflaje corto para poder probarlo sin esperar 20 s.
+	var quick := (load("res://data/enemies/oni.tres") as OniData).duplicate() as OniData
+	quick.cloak_interval = 0.4
+	quick.cloak_duration = 1.2
+	quick.reveal_on_hit_time = 0.5
+	quick.fade_speed = 8.0
+	_oni_b.data = quick
+	_level.get_node("Enemies").add_child(_oni_a)
+	_level.get_node("Enemies").add_child(_oni_b)
+	_oni_a.global_position = Vector3(0.0, 0.1, 4.7)
+	_oni_a.rotation.y = PI
+	_oni_b.global_position = Vector3(20.0, 0.1, -20.0)
+	# Nadie ataca solo: los ataques de la prueba se fuerzan.
+	_oni_a.attack_ready_at_msec = Time.get_ticks_msec() + 3600000
+	_oni_b.attack_ready_at_msec = Time.get_ticks_msec() + 3600000
+
+
+func _oni_sweep_begin() -> void:
+	_player.health.reset()
+	_player.health.max_health = 100000.0
+	_player.health.reset()
+	_slow_hp_before = _player.health.current
+	_track_sweep_slow = true
+	_oni_a.state_machine.transition_to(&"Attack", {"attack": _sweep_data()})
+
+
+func _verify_oni_marker_and_pick() -> void:
+	print("--- Oni: marcador y elección por peso")
+	var a := _sweep_data()
+	_check(_marker_seen and _oni_a.ground_marker.visible, "el marcador del suelo se ve durante el windup")
+	var mesh := _oni_a.ground_marker.mesh as BoxMesh
+	_check(is_equal_approx(mesh.size.x, a.hitbox_size.x) and is_equal_approx(mesh.size.z, a.hitbox_size.z), "con la huella del hitbox (%.1f x %.1f)" % [mesh.size.x, mesh.size.z])
+	_check(is_equal_approx(_oni_a.ground_marker.position.x, a.hitbox_offset.x) and is_equal_approx(_oni_a.ground_marker.position.z, a.hitbox_offset.z), "ubicado en el offset del hitbox")
+	_check(a.telegraph_style == EnemyAttackData.TelegraphStyle.GROUND_MARKER, "el Oni usa marcador de suelo")
+	var slash := load("res://data/enemy_attacks/soldier_slash.tres") as EnemyAttackData
+	_check(slash.telegraph_style == EnemyAttackData.TelegraphStyle.GLOW, "el Soldado sigue usando brillo en el cuerpo")
+	seed(7)
+	var sweeps := 0
+	var claws := 0
+	for i in 600:
+		var pick := _oni_a.pick_attack(2.25)
+		if pick.id == &"oni_leg_sweep":
+			sweeps += 1
+		elif pick.id == &"oni_claw":
+			claws += 1
+	_check(claws > 0 and sweeps > claws * 1.5, "prioriza las piernas sin ser exclusivo (%d barridos, %d zarpazos)" % [sweeps, claws])
+	var soldier := (load("res://actors/enemies/nephilim_soldier.tscn") as PackedScene).instantiate() as AIEnemy
+	_level.get_node("Enemies").add_child(soldier)
+	var only_slash := true
+	for i in 30:
+		if soldier.pick_attack(2.25).id != &"soldier_slash":
+			only_slash = false
+	soldier.free()
+	_check(only_slash, "el Soldado siempre elige su único tajo")
+
+
+func _verify_oni_sweep() -> void:
+	print("--- Oni: el barrido conecta y aplica slow")
+	var a := _sweep_data()
+	_check(is_equal_approx(_slow_hp_before - _player.health.current, a.damage), "el barrido dañó al MECA una sola vez (%.1f de daño)" % (_slow_hp_before - _player.health.current))
+	_track_sweep_slow = false
+	_check(is_equal_approx(_min_mult_during_sweep, a.on_hit_slow_multiplier), "y le aplicó el slow de los datos (x%.2f)" % _min_mult_during_sweep)
+	_check(not _oni_a.ground_marker.visible, "el marcador se apagó al terminar el ataque")
+
+
+func _step_cloak_sequence() -> void:
+	_cloak_ticks += 1
+	match _cloak_step:
+		0:
+			if _oni_b.is_cloaked():
+				_cloak_step = 1
+		1:
+			if _oni_b.current_alpha() <= 0.1:
+				_cloak_alpha_ok = true
+				var before := _oni_b.health.current
+				_oni_b.hurtbox.receive_hit(_player_stub_for_cloak())
+				_cloak_hittable = _oni_b.health.current < before
+				_cloak_step = 2
+		2:
+			_cloak_revealed_on_hit = not _oni_b.is_cloaked()
+			_cloak_step = 3
+		3:
+			if _oni_b.is_cloaked():
+				_recloaked = true
+				_oni_b.state_machine.transition_to(&"Attack", {"attack": _sweep_data()})
+				_cloak_step = 4
+		4:
+			_attack_revealed = not _oni_b.is_cloaked()
+			_attack_marker = _oni_b.ground_marker.visible
+			_cloak_step = 5
+
+
+func _player_stub_for_cloak() -> Hitbox:
+	_player_stub.damage = 1.0
+	return _player_stub
+
+
+func _end_onis() -> void:
+	for oni in [_oni_a, _oni_b]:
+		if is_instance_valid(oni) and not oni.health.is_dead():
+			oni.hurtbox.receive_hit(_kill_stub())
+
+
+func _verify_oni_cloak() -> void:
+	print("--- Oni: camuflaje y revelado")
+	_check(_cloak_step >= 5, "la secuencia completa de camuflaje se ejecutó (paso %d, %d ticks)" % [_cloak_step, _cloak_ticks])
+	_check(_cloak_alpha_ok, "camuflado se vuelve casi transparente")
+	_check(_cloak_hittable, "camuflado sigue siendo golpeable")
+	_check(_cloak_revealed_on_hit, "se revela al recibir un golpe")
+	_check(_recloaked, "vuelve a camuflarse tras el revelado")
+	_check(_attack_revealed, "se revela al empezar un ataque")
+	_check(_attack_marker, "y su marcador de suelo se ve en ese momento")
+	var director := _level.get_node("EnemyDirector") as EnemyDirector
+	_check(not director.enemies.has(_oni_a) and not director.enemies.has(_oni_b), "los Onis muertos salieron del registro")
+	_check(not _oni_a.has_token and not _oni_b.has_token, "y no conservan fichas")
 
 
 func _kill_stub() -> Hitbox:

@@ -6,7 +6,7 @@ func physics_update(delta: float) -> void:
 	player.apply_gravity(delta)
 	var dir := player.get_move_input()
 	var has_input := dir.length_squared() > 0.01
-	var target := dir * player.move_speed
+	var target := dir * player.move_speed * player.get_speed_multiplier()
 	var rate := player.acceleration if has_input else player.deceleration
 	player.velocity.x = move_toward(player.velocity.x, target.x, rate * delta)
 	player.velocity.z = move_toward(player.velocity.z, target.z, rate * delta)

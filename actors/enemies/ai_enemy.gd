@@ -20,6 +20,9 @@ var flank_side := 1.0
 var flank_rank := 0
 ## true mientras el estado Chase lo está llevando a una posición de flanqueo.
 var is_flanking := false
+## Marcador plano del telegrafiado GROUND_MARKER (solo existe si algún ataque lo usa).
+var ground_marker: MeshInstance3D
+var _marker_material: StandardMaterial3D
 ## Instante (msec) desde el cual puede volver a atacar.
 var attack_ready_at_msec := 0
 
@@ -34,6 +37,7 @@ func _ready() -> void:
 	hitbox.source = self
 	hitbox.broadcast_feedback = false
 	circle_sign = 1.0 if randf() < 0.5 else -1.0
+	_setup_ground_marker()
 	# Diferido: el EnemyDirector ya terminó su _ready y está escuchando.
 	_announce.call_deferred()
 
@@ -121,11 +125,20 @@ func can_attack() -> bool:
 	return Time.get_ticks_msec() >= attack_ready_at_msec
 
 
-## Primer ataque cuyo rango alcanza al objetivo, o null si ninguno.
+## Ataque elegido al azar (según `weight`) entre los que alcanzan al objetivo, o null si ninguno.
 func pick_attack(distance_sq: float) -> EnemyAttackData:
+	var total := 0.0
 	for attack in data.attacks:
 		if distance_sq <= attack.trigger_range * attack.trigger_range:
-			return attack
+			total += attack.weight
+	if total <= 0.0:
+		return null
+	var roll := randf() * total
+	for attack in data.attacks:
+		if distance_sq <= attack.trigger_range * attack.trigger_range:
+			roll -= attack.weight
+			if roll <= 0.0:
+				return attack
 	return null
 
 
@@ -136,6 +149,48 @@ func set_telegraph(amount: float, color: Color) -> void:
 	_material.emission_enabled = amount > 0.0
 	_material.emission = color
 	_material.emission_energy_multiplier = amount * 4.0
+
+
+## Hook para subclases: se llama al empezar cualquier ataque (inicio del windup).
+func _on_attack_started(_attack: EnemyAttackData) -> void:
+	pass
+
+
+## Marcador en el suelo derivado de hitbox_offset y hitbox_size del ataque. `amount` va de 0 a 1.
+func show_ground_marker(attack: EnemyAttackData, amount: float) -> void:
+	if ground_marker == null:
+		return
+	if not ground_marker.visible:
+		(ground_marker.mesh as BoxMesh).size = Vector3(attack.hitbox_size.x, 0.02, attack.hitbox_size.z)
+		ground_marker.position = Vector3(attack.hitbox_offset.x, 0.04, attack.hitbox_offset.z)
+		ground_marker.visible = true
+	var color := attack.telegraph_color
+	color.a = lerpf(0.15, 0.75, amount)
+	_marker_material.albedo_color = color
+	ground_marker.scale = Vector3.ONE * lerpf(0.6, 1.0, amount)
+
+
+func hide_ground_marker() -> void:
+	if ground_marker != null:
+		ground_marker.visible = false
+
+
+func _setup_ground_marker() -> void:
+	var needed := false
+	for attack in data.attacks:
+		if attack.telegraph_style == EnemyAttackData.TelegraphStyle.GROUND_MARKER:
+			needed = true
+	if not needed:
+		return
+	_marker_material = StandardMaterial3D.new()
+	_marker_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_marker_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_marker_material.no_depth_test = true
+	ground_marker = MeshInstance3D.new()
+	ground_marker.mesh = BoxMesh.new()
+	ground_marker.material_override = _marker_material
+	ground_marker.visible = false
+	add_child(ground_marker)
 
 
 func _on_hit_received(incoming: Hitbox) -> void:

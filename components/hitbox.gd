@@ -14,6 +14,9 @@ var knockback := 0.0
 var hitstop := 0.0
 var shake := 0.0
 var is_heavy := false
+## Slow que el golpe aplica al MECA (1.0 y 0.0 = ninguno). Lo lee el Player al recibir el golpe.
+var on_hit_slow_multiplier := 1.0
+var on_hit_slow_time := 0.0
 
 var _already_hit := {}
 
@@ -37,12 +40,14 @@ func activate(data: AttackData) -> void:
 
 
 ## Enciende el hitbox con valores explícitos. Lo usan AttackData (jugador) y EnemyAttackData.
-func configure(p_damage: float, p_knockback: float, p_hitstop: float, p_shake: float, p_heavy: bool, offset: Vector3, size: Vector3) -> void:
+func configure(p_damage: float, p_knockback: float, p_hitstop: float, p_shake: float, p_heavy: bool, offset: Vector3, size: Vector3, p_slow_multiplier := 1.0, p_slow_time := 0.0) -> void:
 	damage = p_damage
 	knockback = p_knockback
 	hitstop = p_hitstop
 	shake = p_shake
 	is_heavy = p_heavy
+	on_hit_slow_multiplier = p_slow_multiplier
+	on_hit_slow_time = p_slow_time
 	position = offset
 	(_shape_node.shape as BoxShape3D).size = size
 	(_swing_fx.mesh as BoxMesh).size = size

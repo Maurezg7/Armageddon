@@ -63,10 +63,20 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
   - Hitstop (`data/game_feel.tres`): gana el pedido de mayor duración restante y una cadena continua no
     supera `max_total_hitstop` (0,15 s). Hitbox enemigos sin feedback global.
   - Neo-Babylon con 4 soldados. El smoke test cubre fichas, desempate, devolución, hitstop y flanqueo.
-- Pendiente Fase 2: Oni (invisibilidad, piernas), Humbaba (patrón fijo), auto-apuntado.
+  - Oni (`nephilim_oni.tscn`, `data/enemies/oni.tres`, `OniData`): se camufla cada 20 s (8 s) y sigue siendo
+    golpeable; se revela al recibir un golpe y al empezar un ataque. Prioriza el barrido bajo (peso 3 vs 1).
+    Su telegrafiado es un marcador plano en el suelo (derivado de `hitbox_offset`/`hitbox_size`), visible aun
+    camuflado. El barrido aplica slow al MECA (x0.65 por 1,5 s, en el `.tres` del ataque).
+  - Slow del MECA: estado simple en `Player` (`apply_slow`), no acumula multiplicadores, refresca duración,
+    afecta solo la carrera (no la esquiva ni los avances de ataque). Invulnerabilidad con único punto de
+    escritura: `Player.set_invulnerable()`.
+- Diferido (retomar con los talones de Og): segundo Hurtbox de piernas y deduplicación de daño por
+  HealthComponent en `Hitbox`.
+- Pendiente Fase 2: Humbaba (patrón fijo), auto-apuntado.
 - MECA al ser golpeado: destello rojo breve (`hurt_flash_*` en `reaction.tres`) e invulnerabilidad de 0,45 s
   que sigue corriendo aunque el aturdimiento (0,35 s) termine antes.
 - Pendiente a revisar: la muerte es un corte seco (sin cámara lenta ni fundido).
-- Sin verificar a mano: cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
+- Sin verificar a mano: cómo se ve el Oni camuflado (alfa en GL Compatibility), si el marcador de suelo se lee
+  y si el barrido bajo es justo, cómo se siente el slow, cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
   la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
   encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.

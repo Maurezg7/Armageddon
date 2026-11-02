@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="OniData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://data/oni_data.gd" id="1_oni"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="2_atkscript"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/oni_leg_sweep.tres" id="3_sweep"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/oni_claw.tres" id="4_claw"]
+
+[resource]
+script = ExtResource("1_oni")
+id = &"oni"
+display_name = "Oni"
+max_health = 45.0
+move_speed = 5.2
+acceleration = 36.0
+turn_speed = 12.0
+aggro_range = 40.0
+stop_distance = 1.4
+circle_speed_ratio = 0.7
+stagger_time = 0.35
+attack_cooldown = 1.8
+attacks = Array[ExtResource("2_atkscript")]([ExtResource("3_sweep"), ExtResource("4_claw")])
+flank_health_threshold = 0.0
+flank_angle_deg = 110.0
+flank_angle_step_deg = 35.0
+flank_distance = 2.0
+flank_min_attack_angle_deg = 75.0
+cloak_interval = 20.0
+cloak_duration = 8.0
+cloak_alpha = 0.06
+fade_speed = 4.0
+reveal_on_hit_time = 1.5
+reveal_after_attack_time = 0.4

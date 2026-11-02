@@ -20,18 +20,18 @@ func enter(_msg: Dictionary = {}) -> void:
 		player.face_direction(_direction)
 	else:
 		_direction = player.global_basis.z
-	player.hurtbox.invulnerable = true
+	player.set_invulnerable(true)
 
 
 func exit() -> void:
-	player.hurtbox.invulnerable = false
+	player.set_invulnerable(false)
 	_ready_at_msec = Time.get_ticks_msec() + int(player.reaction.dodge_cooldown * 1000.0)
 
 
 func physics_update(delta: float) -> void:
 	_time += delta
 	if _time >= player.reaction.dodge_invulnerable_time:
-		player.hurtbox.invulnerable = false
+		player.set_invulnerable(false)
 	var progress := clampf(_time / player.reaction.dodge_duration, 0.0, 1.0)
 	var current_speed := player.reaction.dodge_speed * lerpf(1.0, 0.3, progress)
 	player.apply_gravity(delta)
