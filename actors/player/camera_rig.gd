@@ -49,10 +49,21 @@ func _input(event: InputEvent) -> void:
 		_apply_rotation()
 	elif event.is_action_pressed(&"ui_cancel"):
 		_set_captured(false)
-	elif event is InputEventMouseButton and event.pressed and not captured:
-		# El clic que recaptura el mouse no cuenta como ataque.
+	elif event is InputEventMouseButton and event.pressed and not _is_really_captured():
+		# El clic que recaptura el mouse no cuenta como ataque. También cubre el caso en que
+		# el sistema (o el editor con el juego embebido) soltó el mouse sin avisar.
 		_set_captured(true)
 		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	# Al volver el foco a la ventana, si el jugador quería el mouse capturado, se lo devuelve.
+	if (what == NOTIFICATION_WM_WINDOW_FOCUS_IN or what == NOTIFICATION_APPLICATION_FOCUS_IN) and captured:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _is_really_captured() -> bool:
+	return captured and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 
 
 func _physics_process(delta: float) -> void:

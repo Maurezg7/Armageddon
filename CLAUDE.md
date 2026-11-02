@@ -47,3 +47,14 @@ sin regresiones en lo existente y nota de qué queda para probar a mano.
 ## Estilo visual
 Paleta: rojo oscuro #A31D10, dorado #B8862E, hueso #DBD4BD, fondo casi negro #1A1612.
 Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = formas orgánicas retorcidas.
+
+## Progreso (rama `develop`)
+- Fase 1: combate base (MECA, combos, esquiva, hitstop, cámara). Probada a mano, fluida.
+- Fase 2, hecho: estados Hurt/Dead del jugador con reinicio (balance en `data/player/reaction.tres`);
+  Soldado Nephilim con IA (Chase/Attack/Hurt/Dead), `EnemyAttackData`/`EnemyData`, `EnemyDirector`.
+- Decisión de diseño: el aturdimiento del MECA al ser golpeado (0,35 s) se queda; al usuario le gusta.
+- Pendiente Fase 2: fichas de ataque (3-5 atacantes) y flanqueo del Soldado, HUD sin `get_nodes_in_group`,
+  Oni (invisibilidad, piernas), Humbaba (patrón fijo), auto-apuntado.
+- Pendiente a revisar: la invulnerabilidad de Hurt se corta a los 0,35 s (diseñada para 0,45 s).
+- Sin verificar a mano: lectura del telegrafiado, balance del Soldado, comportamiento de 2+ soldados juntos,
+  recaptura automática del mouse al volver el foco.
