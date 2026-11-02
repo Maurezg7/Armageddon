@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/ai_enemy.gd" id="1_ai"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="3_hurtbox"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="4_hitbox"]
+[ext_resource type="Script" path="res://actors/player/state_machine.gd" id="5_machine"]
+[ext_resource type="Script" path="res://actors/enemies/states/enemy_chase_state.gd" id="6_chase"]
+[ext_resource type="Script" path="res://actors/enemies/states/enemy_attack_state.gd" id="7_attack"]
+[ext_resource type="Script" path="res://actors/enemies/states/enemy_hurt_state.gd" id="8_hurt"]
+[ext_resource type="Script" path="res://actors/enemies/states/enemy_dead_state.gd" id="9_dead"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="10_data"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.55
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.42, 0.22, 0.16, 1)
+metallic = 0.1
+roughness = 0.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.55
+height = 1.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(2.2, 1.6, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swing"]
+transparency = 1
+albedo_color = Color(1, 0.25, 0.1, 0.35)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_swing"]
+material = SubResource("StandardMaterial3D_swing")
+size = Vector3(2.2, 1.6, 2)
+
+[node name="NephilimSoldier" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_ai")
+respawn_delay = 0.0
+data = ExtResource("10_data")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 60.0
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hurtbox")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="Hitbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("4_hitbox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("BoxShape3D_hit")
+
+[node name="SwingFx" type="MeshInstance3D" parent="Hitbox"]
+mesh = SubResource("BoxMesh_swing")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_machine")
+initial_state = NodePath("Chase")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("6_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("7_attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("8_hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("9_dead")

@@ -33,14 +33,19 @@ func _ready() -> void:
 
 
 func activate(data: AttackData) -> void:
-	damage = data.damage
-	knockback = data.knockback
-	hitstop = data.hitstop
-	shake = data.shake
-	is_heavy = data.is_heavy
-	position = data.hitbox_offset
-	(_shape_node.shape as BoxShape3D).size = data.hitbox_size
-	(_swing_fx.mesh as BoxMesh).size = data.hitbox_size
+	configure(data.damage, data.knockback, data.hitstop, data.shake, data.is_heavy, data.hitbox_offset, data.hitbox_size)
+
+
+## Enciende el hitbox con valores explícitos. Lo usan AttackData (jugador) y EnemyAttackData.
+func configure(p_damage: float, p_knockback: float, p_hitstop: float, p_shake: float, p_heavy: bool, offset: Vector3, size: Vector3) -> void:
+	damage = p_damage
+	knockback = p_knockback
+	hitstop = p_hitstop
+	shake = p_shake
+	is_heavy = p_heavy
+	position = offset
+	(_shape_node.shape as BoxShape3D).size = size
+	(_swing_fx.mesh as BoxMesh).size = size
 	_already_hit.clear()
 	_swing_fx.visible = true
 	set_deferred(&"monitoring", true)

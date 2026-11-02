@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://actors/enemies/training_dummy.tscn" id="3_tf2t0"]
 [ext_resource type="PackedScene" path="res://actors/player/player.tscn" id="5_5jh01"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="7_a3n48"]
+[ext_resource type="PackedScene" path="res://actors/enemies/nephilim_soldier.tscn" id="8_soldier"]
+[ext_resource type="Script" path="res://levels/enemy_director.gd" id="9_director"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8icfc"]
 sky_top_color = Color(0.09, 0.025, 0.03, 1)
@@ -440,6 +442,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.1, -11)
 
 [node name="Dummy5" parent="Enemies" unique_id=2060305930 instance=ExtResource("3_tf2t0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.1, -11)
+
+[node name="Soldier1" parent="Enemies" instance=ExtResource("8_soldier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, -9)
+
+[node name="Soldier2" parent="Enemies" instance=ExtResource("8_soldier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.1, -9)
+
+[node name="EnemyDirector" type="Node" parent="."]
+script = ExtResource("9_director")
 
 [node name="Player" parent="." unique_id=342417710 instance=ExtResource("5_5jh01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 9)

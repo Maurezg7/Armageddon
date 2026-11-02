@@ -12,6 +12,10 @@ var _states_seen := {}
 var _failures: Array[String] = []
 var _enemy_hitbox: Hitbox
 var _died_signals := 0
+var _soldier: AIEnemy
+var _soldier_hp_before := 0.0
+var _soldier_states := {}
+var _player_stub: Hitbox
 var _restart_requests := 0
 
 
@@ -26,10 +30,21 @@ func _ready() -> void:
 	# Dummy justo delante del jugador (el jugador mira hacia -Z).
 	_dummy.global_position = _player.global_position + Vector3(0, 0, -1.6)
 	_enemy_hitbox = _make_enemy_hitbox()
+	_player_stub = _make_enemy_hitbox()
+	_player_stub.source = _player
+	_player_stub.damage = 5.0
+	_player_stub.knockback = 3.0
+	# Los soldados del nivel se retiran: la fase del Soldado spawnea el suyo, controlado.
+	for node_name in ["Soldier1", "Soldier2"]:
+		var extra := _level.get_node_or_null("Enemies/" + node_name)
+		if extra != null:
+			extra.free()
 
 
 func _physics_process(_delta: float) -> void:
 	_frame += 1
+	if _soldier != null and is_instance_valid(_soldier) and _soldier.state_machine.current_state != null:
+		_soldier_states[_soldier.state_machine.current_state.name] = true
 	var sm := _player.get_node("StateMachine") as StateMachine
 	if sm.current_state != null:
 		_states_seen[sm.current_state.name] = true
@@ -54,11 +69,29 @@ func _physics_process(_delta: float) -> void:
 			_verify_hurt()
 		300:
 			_verify_recovered()
-		310:
+		305:
+			_dummy.global_position = Vector3(30.0, 0.1, -30.0)
+			_spawn_soldier()
+		420:
+			_verify_soldier_attacked()
+			_player.health.reset()
+			_soldier_states.clear()
+		425:
+			_soldier.hurtbox.receive_hit(_player_stub)
+		428:
+			_verify_soldier_hurt()
+		480:
+			_verify_soldier_recovered()
+		485:
+			_soldier.hurtbox.receive_hit(_kill_stub())
+		490:
+			_verify_soldier_dead()
+		620:
+			_verify_soldier_freed()
 			_hit_player(9999.0)
-		315:
+		625:
 			_verify_dead()
-		460:
+		770:
 			_finish()
 
 
@@ -127,6 +160,55 @@ func _verify_dead() -> void:
 	_check(_died_signals == 1, "EventBus.player_died se emitió una vez (%d)" % _died_signals)
 	_check(not _hit_player(20.0), "un MECA muerto no recibe más golpes")
 	_check(_restart_requests == 0, "el reinicio espera su delay")
+
+
+func _kill_stub() -> Hitbox:
+	_player_stub.damage = 9999.0
+	return _player_stub
+
+
+func _spawn_soldier() -> void:
+	_soldier = (load("res://actors/enemies/nephilim_soldier.tscn") as PackedScene).instantiate() as AIEnemy
+	_level.get_node("Enemies").add_child(_soldier)
+	_soldier.global_position = _player.global_position + Vector3(0, 0, -4.0)
+	_soldier_hp_before = _player.health.current
+
+
+func _verify_soldier_attacked() -> void:
+	print("--- Soldado: ataque")
+	var director := _level.get_node("EnemyDirector") as EnemyDirector
+	_check(director.enemies.has(_soldier), "el Director registró al soldado")
+	_check(_soldier.target == _player, "el Director le asignó el MECA como objetivo")
+	_check(_soldier_states.has(&"Chase"), "el soldado persiguió al MECA")
+	_check(_soldier_states.has(&"Attack"), "el soldado atacó al llegar a rango")
+	_check(_player.health.current < _soldier_hp_before, "el ataque del soldado dañó al MECA (%.0f -> %.0f)" % [_soldier_hp_before, _player.health.current])
+	_check(_soldier.hitbox.broadcast_feedback == false, "el hitbox enemigo no emite hitstop global")
+	_check(_soldier.hitbox.collision_mask == Layers.PLAYER_HURTBOX, "el hitbox enemigo solo ve al hurtbox del jugador")
+	var slash := _soldier.data.attacks[0]
+	_check(slash.windup > 0.3, "el ataque tiene telegrafiado (windup %.2fs)" % slash.windup)
+
+
+func _verify_soldier_hurt() -> void:
+	print("--- Soldado: Hurt")
+	_check(_soldier.health.current < _soldier.health.max_health, "el golpe del MECA dañó al soldado")
+	_check(_soldier.state_machine.current_state.name == &"Hurt", "el soldado entró en Hurt (estado: %s)" % _soldier.state_machine.current_state.name)
+	_check(_soldier.hitbox.monitoring == false, "Hurt apagó el hitbox del soldado")
+
+
+func _verify_soldier_recovered() -> void:
+	print("--- Soldado: recuperación")
+	_check(_soldier_states.has(&"Hurt") and _soldier.state_machine.current_state.name != &"Hurt", "el soldado salió de Hurt")
+
+
+func _verify_soldier_dead() -> void:
+	print("--- Soldado: muerte")
+	var director := _level.get_node("EnemyDirector") as EnemyDirector
+	_check(_soldier.state_machine.current_state.name == &"Dead", "el soldado entró en Dead")
+	_check(not director.enemies.has(_soldier), "el Director lo sacó de la lista")
+
+
+func _verify_soldier_freed() -> void:
+	_check(not is_instance_valid(_soldier), "el soldado muerto se liberó de la escena")
 
 
 func _finish() -> void:

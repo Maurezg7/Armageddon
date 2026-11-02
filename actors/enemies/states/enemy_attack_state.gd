@@ -1,0 +1,50 @@
+class_name EnemyAttackState
+extends EnemyState
+## Ataque enemigo guiado por EnemyAttackData: telegrafiado (windup) -> golpe -> recuperación.
+## msg: {"attack": EnemyAttackData}
+
+var _attack: EnemyAttackData
+var _time := 0.0
+var _hit_active := false
+
+
+func enter(msg: Dictionary = {}) -> void:
+	_attack = msg.get("attack") as EnemyAttackData
+	if _attack == null:
+		push_error("EnemyAttackState: falta el ataque en el mensaje de entrada")
+		machine.transition_to(&"Chase")
+		return
+	_time = 0.0
+	_hit_active = false
+	enemy.move_velocity = Vector3.ZERO
+
+
+func exit() -> void:
+	enemy.hitbox.deactivate()
+	enemy.set_telegraph(0.0, Color.BLACK)
+	_hit_active = false
+	if _attack != null:
+		enemy.attack_ready_at_msec = Time.get_ticks_msec() + int(enemy.data.attack_cooldown * 1000.0)
+
+
+func physics_update(delta: float) -> void:
+	_time += delta
+	if _time < _attack.windup:
+		if enemy.target != null and _time < _attack.windup * _attack.track_ratio:
+			enemy.turn_toward(enemy.flat_direction_to_target(), delta)
+		enemy.set_telegraph(_time / _attack.windup, _attack.telegraph_color)
+	elif _time < _attack.strike_end():
+		if not _hit_active:
+			_hit_active = true
+			enemy.set_telegraph(0.0, _attack.telegraph_color)
+			enemy.hitbox.configure(_attack.damage, _attack.knockback, 0.0, 0.0, _attack.is_heavy, _attack.hitbox_offset, _attack.hitbox_size)
+		var fwd := enemy.forward()
+		enemy.move_velocity.x = fwd.x * _attack.lunge_speed
+		enemy.move_velocity.z = fwd.z * _attack.lunge_speed
+	else:
+		if _hit_active:
+			_hit_active = false
+			enemy.hitbox.deactivate()
+		enemy.move_velocity = enemy.move_velocity.move_toward(Vector3.ZERO, 40.0 * delta)
+	if _time >= _attack.total_time():
+		machine.transition_to(&"Chase")

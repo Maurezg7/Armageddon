@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="2_atkscript"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/soldier_slash.tres" id="3_slash"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"soldier"
+display_name = "Soldado Nephilim"
+max_health = 60.0
+move_speed = 4.2
+acceleration = 30.0
+turn_speed = 10.0
+aggro_range = 40.0
+stop_distance = 1.6
+stagger_time = 0.4
+attack_cooldown = 1.4
+attacks = Array[ExtResource("2_atkscript")]([ExtResource("3_slash")])

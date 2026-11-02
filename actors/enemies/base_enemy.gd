@@ -12,6 +12,8 @@ extends CharacterBody3D
 @onready var visual: MeshInstance3D = $Visual
 
 var _spawn_position := Vector3.ZERO
+## Velocidad horizontal propia (la fija la IA). Se suma al knockback. Los dummies la dejan en cero.
+var move_velocity := Vector3.ZERO
 var _knockback := Vector3.ZERO
 var _material: StandardMaterial3D
 var _alive := true
@@ -38,8 +40,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= gravity * delta
 	_knockback = _knockback.move_toward(Vector3.ZERO, knockback_friction * delta)
-	velocity.x = _knockback.x
-	velocity.z = _knockback.z
+	velocity.x = _knockback.x + move_velocity.x
+	velocity.z = _knockback.z + move_velocity.z
 	move_and_slide()
 
 
@@ -79,6 +81,7 @@ func _respawn() -> void:
 	global_position = _spawn_position
 	velocity = Vector3.ZERO
 	_knockback = Vector3.ZERO
+	move_velocity = Vector3.ZERO
 	health.reset()
 	collision_layer = Layers.ENEMY_BODY
 	hurtbox.monitorable = true
