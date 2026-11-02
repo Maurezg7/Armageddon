@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyAttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="1_atk"]
+
+[resource]
+script = ExtResource("1_atk")
+id = &"humbaba_sweep"
+display_name = "Barrido lateral"
+damage = 18.0
+windup = 1.1
+active = 0.2
+recovery = 0.8
+track_ratio = 0.4
+lunge_speed = 0.0
+trigger_range = 6.0
+hitbox_offset = Vector3(0, 0.8, -1.9)
+hitbox_size = Vector3(7.0, 1.6, 2.8)
+knockback = 9.0
+is_heavy = true
+telegraph_color = Color(0.72, 0.53, 0.18, 1)
+telegraph_style = 1
+weight = 1.0
+on_hit_slow_multiplier = 1.0
+on_hit_slow_time = 0.0

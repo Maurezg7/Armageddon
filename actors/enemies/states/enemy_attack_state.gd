@@ -12,7 +12,7 @@ func enter(msg: Dictionary = {}) -> void:
 	_attack = msg.get("attack") as EnemyAttackData
 	if _attack == null:
 		push_error("EnemyAttackState: falta el ataque en el mensaje de entrada")
-		machine.transition_to(&"Circle")
+		machine.transition_to(enemy.state_after_attack())
 		return
 	_time = 0.0
 	_hit_active = false
@@ -55,4 +55,4 @@ func physics_update(delta: float) -> void:
 			enemy.hitbox.deactivate()
 		enemy.move_velocity = enemy.move_velocity.move_toward(Vector3.ZERO, 40.0 * delta)
 	if _time >= _attack.total_time():
-		machine.transition_to(&"Circle")
+		machine.transition_to(enemy.state_after_attack())

@@ -28,6 +28,9 @@ var _slow_multiplier := 1.0
 var _slow_left := 0.0
 var _flash_material: StandardMaterial3D
 var _flash_tween: Tween
+var _flash_active := false
+var _slow_material: StandardMaterial3D
+var _slow_tint_on := false
 var _visual_meshes: Array[MeshInstance3D] = []
 
 
@@ -44,6 +47,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if _slow_left > 0.0:
 		_slow_left -= delta
+		_update_slow_tint()
 	if _hurt_iframes_left <= 0.0:
 		return
 	_hurt_iframes_left -= delta
@@ -77,6 +81,7 @@ func apply_slow(multiplier: float, duration: float) -> void:
 	multiplier = maxf(multiplier, 0.0)
 	_slow_multiplier = minf(_slow_multiplier, multiplier) if _slow_left > 0.0 else multiplier
 	_slow_left = maxf(_slow_left, duration)
+	_update_slow_tint()
 
 
 ## Factor aplicado a la velocidad de carrera (1.0 sin slow).
@@ -88,6 +93,11 @@ func get_slow_time_left() -> float:
 	return maxf(_slow_left, 0.0)
 
 
+## ¿Se está mostrando el tinte de slow sobre el MECA?
+func is_slow_tint_visible() -> bool:
+	return _slow_tint_on
+
+
 ## Destello breve sobre todo el modelo del MECA (material_overlay con alfa decreciente).
 func play_hit_flash() -> void:
 	if _flash_material == null:
@@ -95,8 +105,8 @@ func play_hit_flash() -> void:
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()
 	_flash_material.albedo_color = reaction.hurt_flash_color
-	for mesh in _visual_meshes:
-		mesh.material_overlay = _flash_material
+	_flash_active = true
+	_refresh_overlay()
 	var faded := reaction.hurt_flash_color
 	faded.a = 0.0
 	_flash_tween = create_tween()
@@ -109,6 +119,9 @@ func _setup_flash() -> void:
 	_flash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_flash_material.no_depth_test = false
+	_slow_material = StandardMaterial3D.new()
+	_slow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_slow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	for child in $Visual.get_children():
 		var mesh := child as MeshInstance3D
 		if mesh != null:
@@ -116,8 +129,36 @@ func _setup_flash() -> void:
 
 
 func _clear_flash() -> void:
+	_flash_active = false
+	_refresh_overlay()
+
+
+## Tinte del slow: alfa pleno mientras dura y se apaga en los últimos `slow_tint_fade_time` s.
+func _update_slow_tint() -> void:
+	var left := maxf(_slow_left, 0.0)
+	if left <= 0.0:
+		if _slow_tint_on:
+			_slow_tint_on = false
+			_refresh_overlay()
+		return
+	var color := reaction.slow_tint_color
+	if reaction.slow_tint_fade_time > 0.0:
+		color.a *= clampf(left / reaction.slow_tint_fade_time, 0.0, 1.0)
+	_slow_material.albedo_color = color
+	if not _slow_tint_on:
+		_slow_tint_on = true
+		_refresh_overlay()
+
+
+## Un solo overlay por malla: el destello de daño tiene prioridad sobre el tinte del slow.
+func _refresh_overlay() -> void:
+	var overlay: Material = null
+	if _flash_active:
+		overlay = _flash_material
+	elif _slow_tint_on:
+		overlay = _slow_material
 	for mesh in _visual_meshes:
-		mesh.material_overlay = null
+		mesh.material_overlay = overlay
 
 
 ## Objetivo del auto-apuntado para una dirección de ataque (null si no hay). Una vez por ataque.

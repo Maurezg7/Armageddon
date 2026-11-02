@@ -15,6 +15,10 @@ extends Resource
 ## Destello del MECA al recibir un golpe (color con alfa inicial y duración).
 @export var hurt_flash_color := Color(1.0, 0.25, 0.15, 0.55)
 @export var hurt_flash_time := 0.25
+## Tinte del MECA mientras dura un slow (color con su alfa máximo). En los últimos
+## `slow_tint_fade_time` segundos el alfa baja hasta apagarse justo cuando expira el slow.
+@export var slow_tint_color := Color(0.25, 0.55, 1.0, 0.4)
+@export var slow_tint_fade_time := 0.4
 @export var hurt_hitstop := 0.06
 @export var hurt_shake := 0.18
 @export var death_shake := 0.35

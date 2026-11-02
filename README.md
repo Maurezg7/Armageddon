@@ -44,6 +44,18 @@ El MECA y los enemigos son geometría primitiva. Los modelos reales se reemplaza
 `actors/player/player.tscn` (nodo `Visual`) y `actors/enemies/training_dummy.tscn`
 sin tocar la lógica.
 
-## Próxima fase (Combate)
-IA básica de enemigos (Soldado Nephilim, Oni, Humbaba), ataques enemigos sobre el
-Hitbox/Hurtbox existentes, estados Hurt/Dead del jugador y auto-apuntado.
+## Fase 2 (Combate) — completa
+- **MECA**: estados Hurt (aturdimiento 0,35 s) y Dead (reinicio del nivel a los 2 s), i-frames de 0,45 s,
+  destello rojo al recibir daño, tinte azul mientras dura un slow. Todo en `data/player/reaction.tres`.
+- **Auto-apuntado**: al iniciar un ataque corrige parcialmente el rumbo hacia el enemigo más alineado
+  (`data/player/aim_assist.tres`).
+- **Enemigos** (`actors/enemies/`, balance en `data/enemies/*.tres` y `data/enemy_attacks/*.tres`):
+  - *Soldado Nephilim*: Circle / Chase / Attack / Hurt / Dead. Flanquea con el MECA bajo el 50 % de vida.
+  - *Oni*: se camufla cada 20 s, prioriza un barrido bajo que aplica slow.
+  - *Humbaba*: sin IA. Repite un ciclo fijo (golpe vertical, barrido lateral, pisotón, pausa larga de
+    3,5 s para castigar). Telegrafiado de más de 1 s con marcador de suelo. No se aturde ni pide fichas.
+    Cambiar orden, ataques o pausas = editar `data/enemies/humbaba.tres`.
+- **EnemyDirector**: máx. 3 atacantes a la vez (fichas), anillo de espera, separación con grilla espacial.
+
+## Siguiente fase
+Jefe Og (3 fases), Lanza de Belén, ejecuciones y modo Supervivencia por oleadas.

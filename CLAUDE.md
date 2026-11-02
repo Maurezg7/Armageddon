@@ -76,11 +76,17 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
   UNA vez en el registro del Director al enemigo vivo más alineado con el input (o la cámara si no hay input)
   dentro de un cono (50° de ancho total) y un rango (6 m). Corrige el rumbo solo en parte (60 %, tope 20°) y el
   avance frena a 1,3 m del objetivo. Los dummies no están en el registro, así que no se auto-apuntan.
-- Pendiente Fase 2: Humbaba (patrón fijo).
+- Humbaba (`nephilim_humbaba.tscn`, `HumbabaData` en `data/enemies/humbaba.tres`): sin IA. Estados Pattern/Attack/Dead
+  (sin Circle, Chase, Hurt ni fichas). Ciclo fijo en `steps` (ataque + `pause_after`); tras el último paso, `cycle_pause`
+  larga y quieto. Armadura: el golpe solo lo destella. No recibe separación (`apply_separation = false`).
+  Está en Neo-Babylon (Humbaba1, z=-28) y se engancha solo al MECA (aggro 40 m).
+- Indicador de slow del MECA: overlay azul (`slow_tint_color`, `slow_tint_fade_time` en `reaction.tres`) que se apaga al
+  expirar; el destello de daño tiene prioridad sobre el tinte.
+- Fase 2 completa en código. Pendiente: probar a mano (ver abajo).
 - MECA al ser golpeado: destello rojo breve (`hurt_flash_*` en `reaction.tres`) e invulnerabilidad de 0,45 s
   que sigue corriendo aunque el aturdimiento (0,35 s) termine antes.
 - Pendiente a revisar: la muerte es un corte seco (sin cámara lenta ni fundido).
-- Sin verificar a mano: cómo se siente el auto-apuntado (cono, 60 % de corrección, 1,3 m de freno), cómo se ve el Oni camuflado (alfa en GL Compatibility), si el marcador de suelo se lee
+- Sin verificar a mano: sensación de Humbaba (ventanas de esquiva con windup 1,1-1,5 s, daño 18-24, 400 HP, pisotón cuadrado en vez de circular), lectura del tinte azul, cómo se siente el auto-apuntado (cono, 60 % de corrección, 1,3 m de freno), cómo se ve el Oni camuflado (alfa en GL Compatibility), si el marcador de suelo se lee
   y si el barrido bajo es justo, cómo se siente el slow, cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
   la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
   encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.

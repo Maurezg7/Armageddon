@@ -63,6 +63,22 @@ var _hitstop_ms := -1
 var _soldier_states := {}
 var _player_stub: Hitbox
 var _restart_requests := 0
+var _boss: Humbaba
+var _boss_clock := 0.0
+var _boss_steps: Array[int] = []
+var _boss_ids: Array[StringName] = []
+var _boss_pauses: Array[float] = []
+var _boss_pause_start := -1.0
+var _boss_prev_state: StringName = &""
+var _boss_long_window := false
+var _boss_long_samples := 0
+var _boss_long_violations := 0
+var _boss_states := {}
+var _boss_token_seen := false
+var _boss_marker_seen := false
+var _boss_state_before_hit: StringName = &""
+var _boss_hp_before_hit := 0.0
+var _tint_color_ok := false
 
 
 func _ready() -> void:
@@ -81,7 +97,7 @@ func _ready() -> void:
 	_player_stub.damage = 5.0
 	_player_stub.knockback = 3.0
 	# Los soldados del nivel se retiran: la fase del Soldado spawnea el suyo, controlado.
-	for node_name in ["Soldier1", "Soldier2", "Soldier3", "Soldier4", "Oni1"]:
+	for node_name in ["Soldier1", "Soldier2", "Soldier3", "Soldier4", "Oni1", "Humbaba1"]:
 		var extra := _level.get_node_or_null("Enemies/" + node_name)
 		if extra != null:
 			extra.free()
@@ -236,13 +252,28 @@ func _physics_process(delta: float) -> void:
 			_aim_lunge_run(0.0)
 		1975:
 			_aim_verify_stop(false)
-		1990:
+		1985:
+			_boss_spawn()
+		2030:
+			_boss_hit_armor()
+		2032:
+			_boss_verify_armor()
+		2420:
+			_boss_verify_cycle()
+		2430:
+			_boss_verify_data()
+			_slow_tint_apply()
+		2432:
+			_slow_tint_verify_on()
+		2520:
+			_slow_tint_verify_off()
+		2540:
 			_player.health.max_health = 200.0
 			_player.health.reset()
 			_hit_player(9999.0)
-		1995:
+		2545:
 			_verify_dead()
-		2140:
+		2690:
 			_finish()
 
 
@@ -528,6 +559,130 @@ func _tick_extras(delta: float) -> void:
 		_min_mult_during_sweep = minf(_min_mult_during_sweep, _player.get_speed_multiplier())
 	if _oni_b != null and is_instance_valid(_oni_b):
 		_step_cloak_sequence()
+	if _boss != null and is_instance_valid(_boss):
+		_tick_boss(delta)
+
+
+func _tick_boss(delta: float) -> void:
+	_boss_clock += delta
+	var state := _boss.state_machine.current_state.name
+	_boss_states[state] = true
+	if state == &"Pattern" and _boss_prev_state != &"Pattern":
+		_boss_pause_start = _boss_clock
+	_boss_prev_state = state
+	if _boss.has_token or _boss.wants_token or _director().holders.has(_boss):
+		_boss_token_seen = true
+	if _boss.ground_marker != null and _boss.ground_marker.visible:
+		_boss_marker_seen = true
+	if _boss_long_window:
+		_boss_long_samples += 1
+		if state != &"Pattern" or _boss.hitbox.monitoring:
+			_boss_long_violations += 1
+
+
+## Humbaba real, con el ciclo del .tres acelerado (mismo orden, tiempos cortos) y sin caminar.
+func _boss_spawn() -> void:
+	_reset_player_spot()
+	var fast := (load("res://data/enemies/humbaba.tres") as HumbabaData).duplicate() as HumbabaData
+	fast.move_speed = 0.0
+	fast.opening_delay = 0.2
+	fast.cycle_pause = 0.8
+	var steps: Array[HumbabaStepData] = []
+	for step in fast.steps:
+		var s := step.duplicate() as HumbabaStepData
+		s.attack = step.attack.duplicate() as EnemyAttackData
+		s.attack.windup = 0.2
+		s.attack.active = 0.05
+		s.attack.recovery = 0.1
+		s.pause_after = 0.15
+		steps.append(s)
+	fast.steps = steps
+	_boss = (load("res://actors/enemies/nephilim_humbaba.tscn") as PackedScene).instantiate() as Humbaba
+	_boss.data = fast
+	_level.get_node("Enemies").add_child(_boss)
+	_boss.global_position = _player.global_position + Vector3(0.0, 0.0, -20.0)
+	_boss.step_started.connect(func(index: int, attack: EnemyAttackData) -> void:
+		_boss_steps.append(index)
+		_boss_ids.append(attack.id)
+		_boss_pauses.append(_boss_clock - _boss_pause_start)
+		_boss_long_window = false)
+	_boss.long_pause_started.connect(func(_duration: float) -> void: _boss_long_window = true)
+
+
+func _boss_hit_armor() -> void:
+	_boss_state_before_hit = _boss.state_machine.current_state.name
+	_boss_hp_before_hit = _boss.health.current
+	_player_stub.damage = 5.0
+	_boss.hurtbox.receive_hit(_player_stub)
+
+
+func _boss_verify_armor() -> void:
+	print("--- Humbaba: armadura")
+	_check(_boss.health.current < _boss_hp_before_hit, "el golpe del MECA le quitó vida (%.0f -> %.0f)" % [_boss_hp_before_hit, _boss.health.current])
+	_check(_boss.state_machine.current_state.name != &"Dead" and not _boss_states.has(&"Hurt"), "el golpe no lo aturde ni interrumpe el ciclo")
+	_check(_boss.state_machine.get_node_or_null("Hurt") == null, "Humbaba no tiene estado Hurt")
+
+
+func _boss_verify_cycle() -> void:
+	print("--- Humbaba: ciclo fijo")
+	var expected_ids: Array[StringName] = [&"humbaba_slam", &"humbaba_sweep", &"humbaba_stomp"]
+	_check(_boss_steps.size() >= 6, "completó al menos dos ciclos (%d ataques)" % _boss_steps.size())
+	var in_order := true
+	for i in mini(_boss_steps.size(), 6):
+		if _boss_steps[i] != i % 3 or _boss_ids[i] != expected_ids[i % 3]:
+			in_order = false
+	_check(in_order, "repite golpe vertical -> barrido -> pisotón en ese orden (índices %s)" % str(_boss_steps.slice(0, 6)))
+	var long_gap := _boss_pauses[3] if _boss_pauses.size() > 3 else 0.0
+	var short_max := maxf(_boss_pauses[1] if _boss_pauses.size() > 1 else 0.0, _boss_pauses[2] if _boss_pauses.size() > 2 else 0.0)
+	_check(long_gap >= _boss.data.cycle_pause - 0.05, "la pausa larga del final del ciclo existe (%.2fs, datos %.2fs)" % [long_gap, (_boss.data as HumbabaData).cycle_pause])
+	_check(long_gap > short_max + 0.3, "la pausa larga es bastante mayor que las cortas (%.2fs vs %.2fs)" % [long_gap, short_max])
+	_check(_boss_long_samples >= 20, "la pausa larga se muestreó (%d ticks)" % _boss_long_samples)
+	_check(_boss_long_violations == 0, "no ataca durante la pausa larga (%d violaciones)" % _boss_long_violations)
+	_check(not _boss_token_seen, "nunca pidió ni tuvo ficha del Director")
+	_check(not _boss_states.has(&"Circle") and not _boss_states.has(&"Chase"), "no usa Circle ni Chase (estados: %s)" % str(_boss_states.keys()))
+	_check(_boss_marker_seen, "el telegrafiado muestra el marcador de suelo")
+	_check(_director().enemies.has(_boss), "el Director lo registró (cuenta en el HUD y en el auto-apuntado)")
+	_boss.free()
+	_boss = null
+
+
+func _boss_verify_data() -> void:
+	print("--- Humbaba: datos reales")
+	var d := load("res://data/enemies/humbaba.tres") as HumbabaData
+	var ids: Array[StringName] = []
+	var longest_pause := 0.0
+	var min_windup := 99.0
+	for i in d.steps.size():
+		ids.append(d.steps[i].attack.id)
+		min_windup = minf(min_windup, d.steps[i].attack.windup)
+		if i < d.steps.size() - 1:
+			longest_pause = maxf(longest_pause, d.steps[i].pause_after)
+	_check(ids == [&"humbaba_slam", &"humbaba_sweep", &"humbaba_stomp"], "el .tres define golpe vertical, barrido, pisotón (%s)" % str(ids))
+	_check(d.cycle_pause > longest_pause, "la pausa larga (%.1fs) supera a toda pausa corta (%.1fs)" % [d.cycle_pause, longest_pause])
+	_check(min_windup >= 1.0, "telegrafiado largo: windup mínimo %.2fs (el soldado usa %.2fs)" % [min_windup, (load("res://data/enemy_attacks/soldier_slash.tres") as EnemyAttackData).windup])
+
+
+func _slow_tint_apply() -> void:
+	_reset_player_spot()
+	_player.apply_slow(0.65, 0.8)
+
+
+func _slow_tint_verify_on() -> void:
+	print("--- Slow: indicador")
+	var mesh := _player.get_node("Visual").get_child(0) as MeshInstance3D
+	_check(_player.is_slow_tint_visible(), "con slow activo el MECA muestra el tinte")
+	var overlay := mesh.material_overlay as StandardMaterial3D
+	_check(overlay != null, "el tinte es un overlay sobre el modelo")
+	var want := _player.reaction.slow_tint_color
+	if overlay != null:
+		_tint_color_ok = absf(overlay.albedo_color.r - want.r) < 0.01 and absf(overlay.albedo_color.b - want.b) < 0.01
+	_check(_tint_color_ok, "el color del tinte viene de reaction.tres")
+
+
+func _slow_tint_verify_off() -> void:
+	var mesh := _player.get_node("Visual").get_child(0) as MeshInstance3D
+	_check(_player.get_speed_multiplier() == 1.0, "el slow expiró")
+	_check(not _player.is_slow_tint_visible() and mesh.material_overlay == null, "el tinte se apaga al expirar el slow")
 
 
 func _sweep_data() -> EnemyAttackData:

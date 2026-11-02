@@ -23,6 +23,8 @@ var is_flanking := false
 ## Marcador plano del telegrafiado GROUND_MARKER (solo existe si algún ataque lo usa).
 var ground_marker: MeshInstance3D
 var _marker_material: StandardMaterial3D
+## false = ignora el empuje de separación del Director (jefes).
+var apply_separation := true
 ## Instante (msec) desde el cual puede volver a atacar.
 var attack_ready_at_msec := 0
 
@@ -43,7 +45,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _alive and director != null:
+	if _alive and director != null and apply_separation:
 		separation = separation.move_toward(separation_goal, director.data.separation_response * delta)
 	super._physics_process(delta)
 
@@ -151,6 +153,16 @@ func set_telegraph(amount: float, color: Color) -> void:
 	_material.emission_energy_multiplier = amount * 4.0
 
 
+## Estado al que vuelve el enemigo cuando termina un ataque.
+func state_after_attack() -> StringName:
+	return &"Circle"
+
+
+## Ataques que pueden telegrafiarse con marcador de suelo (los de `data.attacks` salvo que la subclase cambie la fuente).
+func _telegraph_attacks() -> Array[EnemyAttackData]:
+	return data.attacks
+
+
 ## Hook para subclases: se llama al empezar cualquier ataque (inicio del windup).
 func _on_attack_started(_attack: EnemyAttackData) -> void:
 	pass
@@ -177,7 +189,7 @@ func hide_ground_marker() -> void:
 
 func _setup_ground_marker() -> void:
 	var needed := false
-	for attack in data.attacks:
+	for attack in _telegraph_attacks():
 		if attack.telegraph_style == EnemyAttackData.TelegraphStyle.GROUND_MARKER:
 			needed = true
 	if not needed:
