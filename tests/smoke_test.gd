@@ -23,6 +23,9 @@ var _track_flank := false
 var _flanked := false
 var _attack_outside_front := false
 var _max_attacking := 0
+var _watch_iframes := false
+var _iframe_window_seen := false
+var _iframe_window_blocked := false
 var _hitstop_t0 := -1
 var _hitstop_seen_slow := false
 var _hitstop_ms := -1
@@ -57,6 +60,10 @@ func _physics_process(_delta: float) -> void:
 	_frame += 1
 	if _soldier != null and is_instance_valid(_soldier) and _soldier.state_machine.current_state != null:
 		_soldier_states[_soldier.state_machine.current_state.name] = true
+	if _watch_iframes and not _iframe_window_seen and _player_state() == &"Move" and _player.hurtbox.invulnerable:
+		# Ventana buscada: terminó el aturdimiento pero los i-frames siguen.
+		_iframe_window_seen = true
+		_iframe_window_blocked = not _hit_player(20.0)
 	if _track_tokens:
 		_sample_tokens()
 	if _track_flank:
@@ -81,8 +88,11 @@ func _physics_process(_delta: float) -> void:
 			_dummy.global_position = _player.global_position + Vector3(0, 0, -2.0)
 		215:
 			_hit_player(20.0)
+			_watch_iframes = true
 		217:
 			_verify_hurt()
+		290:
+			_verify_iframes_outlast_stagger()
 		300:
 			_verify_recovered()
 		305:
@@ -191,14 +201,25 @@ func _verify_hurt() -> void:
 	_check(health.current == health.max_health - 20.0, "el golpe enemigo bajó la vida del MECA (%.0f)" % health.current)
 	_check(_player_state() == &"Hurt", "el MECA entró en Hurt (estado: %s)" % _player_state())
 	_check(_player.hurtbox.invulnerable, "Hurt da invulnerabilidad breve")
+	_check(_player.get_node("Visual/Torso").material_overlay != null, "el MECA muestra el destello al recibir el golpe")
 	_check(not _hit_player(20.0), "un segundo golpe durante Hurt es ignorado")
 	_check(health.current == health.max_health - 20.0, "la vida no cambió por el golpe ignorado")
+
+
+func _verify_iframes_outlast_stagger() -> void:
+	print("--- Invulnerabilidad más larga que el aturdimiento")
+	_watch_iframes = false
+	var r := _player.reaction
+	_check(r.invulnerable_time > r.stagger_time, "los datos piden i-frames (%.2fs) más largos que el aturdimiento (%.2fs)" % [r.invulnerable_time, r.stagger_time])
+	_check(_iframe_window_seen, "hubo una ventana en Move con el MECA aún invulnerable")
+	_check(_iframe_window_blocked, "un golpe en esa ventana no entra")
 
 
 func _verify_recovered() -> void:
 	print("--- Recuperación")
 	_check(_player_state() == &"Move", "el MECA volvió a Move tras el aturdimiento (estado: %s)" % _player_state())
 	_check(not _player.hurtbox.invulnerable, "se apagó la invulnerabilidad")
+	_check(_player.get_node("Visual/Torso").material_overlay == null, "se apagó el destello")
 	_check(Engine.time_scale == 1.0, "el hitstop del golpe recibido restauró el time_scale")
 
 

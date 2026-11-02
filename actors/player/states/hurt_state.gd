@@ -1,7 +1,7 @@
 class_name HurtState
 extends PlayerState
-## Aturdimiento al recibir un golpe. Empuja al MECA, da invulnerabilidad breve
-## y permite cancelar con esquiva pasado `dodge_cancel_time`.
+## Aturdimiento al recibir un golpe. Empuja al MECA, arranca la invulnerabilidad breve
+## (que sigue corriendo en el Player aunque el aturdimiento termine antes) y permite cancelar con esquiva pasado `dodge_cancel_time`.
 ## msg: {"knockback": Vector3} velocidad horizontal inicial del empuje.
 
 var _time := 0.0
@@ -12,19 +12,13 @@ func enter(msg: Dictionary = {}) -> void:
 	_time = 0.0
 	_push = msg.get("knockback", Vector3.ZERO)
 	_push.y = 0.0
-	player.hurtbox.invulnerable = true
+	player.start_hurt_invulnerability()
 	EventBus.hitstop_requested.emit(player.reaction.hurt_hitstop)
 	EventBus.camera_shake_requested.emit(player.reaction.hurt_shake, 0.25)
 
 
-func exit() -> void:
-	player.hurtbox.invulnerable = false
-
-
 func physics_update(delta: float) -> void:
 	_time += delta
-	if _time >= player.reaction.invulnerable_time:
-		player.hurtbox.invulnerable = false
 	_push = _push.move_toward(Vector3.ZERO, player.reaction.knockback_friction * delta)
 	player.apply_gravity(delta)
 	player.velocity.x = _push.x

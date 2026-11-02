@@ -18,14 +18,69 @@ extends CharacterBody3D
 @onready var camera_rig: CameraRig = $CameraRig
 @onready var state_machine: StateMachine = $StateMachine
 
+var _hurt_iframes_left := 0.0
+var _flash_material: StandardMaterial3D
+var _flash_tween: Tween
+var _visual_meshes: Array[MeshInstance3D] = []
+
 
 func _ready() -> void:
 	add_to_group(&"player")
 	hitbox.source = self
 	health.health_changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
+	_setup_flash()
 	hurtbox.hit_received.connect(_on_hit_received)
 	_on_health_changed.call_deferred(health.current, health.max_health)
+
+
+func _physics_process(delta: float) -> void:
+	if _hurt_iframes_left <= 0.0:
+		return
+	_hurt_iframes_left -= delta
+	if _hurt_iframes_left <= 0.0:
+		# La esquiva y la muerte manejan su propia invulnerabilidad.
+		var current := state_machine.current_state.name
+		if current != &"Dodge" and current != &"Dead":
+			hurtbox.invulnerable = false
+
+
+## Invulnerabilidad tras un golpe: dura `reaction.invulnerable_time` aunque el aturdimiento termine antes.
+func start_hurt_invulnerability() -> void:
+	hurtbox.invulnerable = true
+	_hurt_iframes_left = reaction.invulnerable_time
+
+
+## Destello breve sobre todo el modelo del MECA (material_overlay con alfa decreciente).
+func play_hit_flash() -> void:
+	if _flash_material == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_flash_material.albedo_color = reaction.hurt_flash_color
+	for mesh in _visual_meshes:
+		mesh.material_overlay = _flash_material
+	var faded := reaction.hurt_flash_color
+	faded.a = 0.0
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_flash_material, "albedo_color", faded, reaction.hurt_flash_time)
+	_flash_tween.tween_callback(_clear_flash)
+
+
+func _setup_flash() -> void:
+	_flash_material = StandardMaterial3D.new()
+	_flash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_flash_material.no_depth_test = false
+	for child in $Visual.get_children():
+		var mesh := child as MeshInstance3D
+		if mesh != null:
+			_visual_meshes.append(mesh)
+
+
+func _clear_flash() -> void:
+	for mesh in _visual_meshes:
+		mesh.material_overlay = null
 
 
 ## Dirección de movimiento en el mundo, relativa a la cámara. Cero si no hay input.
@@ -68,6 +123,7 @@ func _on_died() -> void:
 
 
 func _on_hit_received(incoming: Hitbox) -> void:
+	play_hit_flash()
 	if health.is_dead():
 		return
 	var push := Vector3.ZERO

@@ -64,8 +64,9 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
     supera `max_total_hitstop` (0,15 s). Hitbox enemigos sin feedback global.
   - Neo-Babylon con 4 soldados. El smoke test cubre fichas, desempate, devolución, hitstop y flanqueo.
 - Pendiente Fase 2: Oni (invisibilidad, piernas), Humbaba (patrón fijo), auto-apuntado.
-- Pendiente a revisar: la invulnerabilidad de Hurt se corta a los 0,35 s (diseñada para 0,45 s);
-  la muerte es un corte seco (sin cámara lenta ni fundido) y el MECA no tiene destello visual al ser golpeado.
-- Sin verificar a mano: lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
+- MECA al ser golpeado: destello rojo breve (`hurt_flash_*` en `reaction.tres`) e invulnerabilidad de 0,45 s
+  que sigue corriendo aunque el aturdimiento (0,35 s) termine antes.
+- Pendiente a revisar: la muerte es un corte seco (sin cámara lenta ni fundido).
+- Sin verificar a mano: cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
   la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
   encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.

@@ -12,6 +12,9 @@ extends Resource
 @export var knockback_friction := 30.0
 ## Multiplicador del knockback del golpe al aplicarlo al MECA (el MECA es pesado).
 @export var knockback_scale := 0.6
+## Destello del MECA al recibir un golpe (color con alfa inicial y duración).
+@export var hurt_flash_color := Color(1.0, 0.25, 0.15, 0.55)
+@export var hurt_flash_time := 0.25
 @export var hurt_hitstop := 0.06
 @export var hurt_shake := 0.18
 @export var death_shake := 0.35
