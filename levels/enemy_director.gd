@@ -102,10 +102,28 @@ func _assign_tokens() -> void:
 			best = enemy
 		if best == null:
 			return
+		_assign_flank_slot(best)
 		best.has_token = true
 		best.wants_token = false
 		best.token_granted_msec = Time.get_ticks_msec()
 		holders.append(best)
+
+
+## Reparte los lados entre portadores de ficha: cada nuevo flanqueador va al lado menos cargado.
+func _assign_flank_slot(enemy: AIEnemy) -> void:
+	var left := 0
+	var right := 0
+	for holder in holders:
+		if holder.flank_side > 0.0:
+			left += 1
+		else:
+			right += 1
+	if left <= right:
+		enemy.flank_side = 1.0
+		enemy.flank_rank = left
+	else:
+		enemy.flank_side = -1.0
+		enemy.flank_rank = right
 
 
 func _update_separation() -> void:

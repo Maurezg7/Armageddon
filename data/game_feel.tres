@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GameFeelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/game_feel_data.gd" id="1_feel"]
+
+[resource]
+script = ExtResource("1_feel")
+max_total_hitstop = 0.15
+frozen_scale = 0.04

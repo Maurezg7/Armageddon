@@ -13,3 +13,7 @@ hurt_hitstop = 0.06
 hurt_shake = 0.18
 death_shake = 0.35
 restart_delay = 2.0
+dodge_duration = 0.3
+dodge_speed = 18.0
+dodge_invulnerable_time = 0.22
+dodge_cooldown = 0.5

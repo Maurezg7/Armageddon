@@ -17,3 +17,10 @@ extends Resource
 @export var death_shake := 0.35
 ## Segundos entre la muerte y el reinicio del nivel.
 @export var restart_delay := 2.0
+
+@export_group("Dodge")
+@export var dodge_duration := 0.30
+@export var dodge_speed := 18.0
+## Tramo inicial de la esquiva con invulnerabilidad total.
+@export var dodge_invulnerable_time := 0.22
+@export var dodge_cooldown := 0.50

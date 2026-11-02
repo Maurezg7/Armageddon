@@ -51,17 +51,21 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
 ## Progreso (rama `develop`)
 - Fase 1: combate base (MECA, combos, esquiva, hitstop, cámara). Probada a mano, fluida.
 - Fase 2, hecho:
-  - Jugador: estados Hurt/Dead con reinicio (balance en `data/player/reaction.tres`). El aturdimiento
-    de 0,35 s se queda: al usuario le gusta.
-  - Soldado Nephilim: IA con estados Circle/Chase/Attack/Hurt/Dead, `EnemyAttackData`, `EnemyData`.
-  - `EnemyDirector` (`data/director/director.tres`): fichas de ataque (máx. 3 por defecto), el que más
-    espera la recibe primero, revocación por timeout, anillo de espera y separación con grilla espacial.
-  - Fichas devueltas al terminar Recover, al ser aturdido y al morir. HUD cuenta enemigos con IA vía
-    `EventBus.enemies_alive_changed` (ya sin `get_nodes_in_group`; los dummies no se cuentan).
-  - Hitstop: `GameFeel` ignora pedidos mientras hay uno activo; hitbox enemigos sin feedback global.
-  - Neo-Babylon con 4 soldados. Smoke test cubre fichas, desempate, devolución y time_scale.
-- Pendiente Fase 2: flanqueo del Soldado si el MECA está dañado, Oni (invisibilidad, piernas),
-  Humbaba (patrón fijo), auto-apuntado.
-- Pendiente a revisar: la invulnerabilidad de Hurt se corta a los 0,35 s (diseñada para 0,45 s).
-- Sin verificar a mano: lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera
-  y la separación se ven naturales, que no te encierren, rendimiento con muchos enemigos, recaptura del mouse.
+  - Jugador: estados Hurt/Dead con reinicio. Todo en `data/player/reaction.tres` (aturdimiento, i-frames,
+    knockback, esquiva). El aturdimiento de 0,35 s se queda: al usuario le gusta.
+  - Soldado Nephilim: IA con estados Circle/Chase/Attack/Hurt/Dead; datos en `data/enemies/soldier.tres`
+    y `data/enemy_attacks/`.
+  - `EnemyDirector` (`data/director/director.tres`): fichas de ataque (máx. 3), el que más espera la recibe,
+    timeout, anillo de espera, separación con grilla espacial. HUD cuenta vía `enemies_alive_changed`.
+  - Flanqueo: con la vida del MECA <= `flank_health_threshold` (50 %) los soldados con ficha van a una
+    posición lateral/trasera (ángulo, paso entre flanqueadores y distancia en `soldier.tres`). El Director
+    reparte lados. Solo atacan una vez fuera del arco frontal (`flank_min_attack_angle_deg`).
+  - Hitstop (`data/game_feel.tres`): gana el pedido de mayor duración restante y una cadena continua no
+    supera `max_total_hitstop` (0,15 s). Hitbox enemigos sin feedback global.
+  - Neo-Babylon con 4 soldados. El smoke test cubre fichas, desempate, devolución, hitstop y flanqueo.
+- Pendiente Fase 2: Oni (invisibilidad, piernas), Humbaba (patrón fijo), auto-apuntado.
+- Pendiente a revisar: la invulnerabilidad de Hurt se corta a los 0,35 s (diseñada para 0,45 s);
+  la muerte es un corte seco (sin cámara lenta ni fundido) y el MECA no tiene destello visual al ser golpeado.
+- Sin verificar a mano: lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
+  la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
+  encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.

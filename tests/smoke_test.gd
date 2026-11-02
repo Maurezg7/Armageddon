@@ -18,6 +18,10 @@ var _pack: Array[AIEnemy] = []
 var _track_tokens := false
 var _max_holders := 0
 var _ever_held := {}
+var _pack_flanked := false
+var _track_flank := false
+var _flanked := false
+var _attack_outside_front := false
 var _max_attacking := 0
 var _hitstop_t0 := -1
 var _hitstop_seen_slow := false
@@ -55,6 +59,8 @@ func _physics_process(_delta: float) -> void:
 		_soldier_states[_soldier.state_machine.current_state.name] = true
 	if _track_tokens:
 		_sample_tokens()
+	if _track_flank:
+		_sample_flank()
 	var sm := _player.get_node("StateMachine") as StateMachine
 	if sm.current_state != null:
 		_states_seen[sm.current_state.name] = true
@@ -100,27 +106,41 @@ func _physics_process(_delta: float) -> void:
 			_double_hit()
 		600:
 			_verify_double_hit()
-		620:
+		603:
+			_heavy_over_short_hitstop()
+		615:
+			_verify_heavy_over_short()
+		618:
+			_hitstop_cap()
+		630:
+			_verify_hitstop_cap()
+		640:
 			_verify_soldier_freed()
 			_start_pack()
-		900:
+		920:
 			_verify_pack_cap()
 			_kill_a_holder()
-		905:
+		925:
 			_verify_token_returned_on_death()
-		960:
-			_stun_a_holder()
-		962:
-			_verify_token_returned_on_stun()
 		980:
+			_stun_a_holder()
+		982:
+			_verify_token_returned_on_stun()
+		1000:
 			_end_pack()
-		1010:
+		1005:
+			_start_flank_phase()
+		1290:
+			_verify_flank()
+		1295:
+			_end_flank_phase()
+		1320:
 			_player.health.max_health = 200.0
 			_player.health.reset()
 			_hit_player(9999.0)
-		1015:
+		1325:
 			_verify_dead()
-		1160:
+		1470:
 			_finish()
 
 
@@ -237,6 +257,9 @@ func _sample_tokens() -> void:
 	_max_holders = maxi(_max_holders, dir.holders.size())
 	for h in dir.holders:
 		_ever_held[h.get_instance_id()] = true
+	for e in dir.enemies:
+		if e.is_flanking:
+			_pack_flanked = true
 	var attacking := 0
 	for e in dir.enemies:
 		if e.state_machine.current_state != null and e.state_machine.current_state.name == &"Attack":
@@ -252,6 +275,7 @@ func _verify_pack_cap() -> void:
 	_check(_max_attacking <= cap, "nunca más de %d atacantes a la vez (máx. observado: %d)" % [cap, _max_attacking])
 	_check(_max_holders <= cap, "nunca más de %d fichas en uso (máx. observado: %d)" % [cap, _max_holders])
 	_check(_ever_held.size() == 4, "los 4 soldados llegaron a tener ficha: sin starvation (%d)" % _ever_held.size())
+	_check(not _pack_flanked, "con vida alta ningún soldado flanquea")
 	_check(_max_holders == cap, "las fichas se llegaron a usar todas (%d)" % _max_holders)
 
 
@@ -296,6 +320,81 @@ func _verify_token_returned_on_stun() -> void:
 
 func _end_pack() -> void:
 	_track_tokens = false
+	for e in _pack:
+		if is_instance_valid(e) and not e.health.is_dead():
+			e.hurtbox.receive_hit(_kill_stub())
+
+
+func _begin_hitstop_measure() -> void:
+	_hitstop_t0 = Time.get_ticks_msec()
+	_hitstop_seen_slow = false
+	_hitstop_ms = -1
+
+
+## Un golpe pesado del jugador cae sobre un hitstop corto: el pesado sí debe congelar.
+func _heavy_over_short_hitstop() -> void:
+	_begin_hitstop_measure()
+	EventBus.hitstop_requested.emit(0.06)
+	EventBus.hitstop_requested.emit((load("res://data/attacks/heavy_1.tres") as AttackData).hitstop)
+
+
+func _verify_heavy_over_short() -> void:
+	print("--- Hitstop: pesado sobre corto")
+	var heavy_ms := int((load("res://data/attacks/heavy_1.tres") as AttackData).hitstop * 1000.0)
+	_check(_hitstop_ms >= heavy_ms - 15, "el pesado extendió el congelamiento (%d ms, esperado ~%d ms)" % [_hitstop_ms, heavy_ms])
+	_check(_hitstop_ms < 190, "sin pasarse del tope (%d ms)" % _hitstop_ms)
+	_check(Engine.time_scale == 1.0, "time_scale volvió a 1.0")
+
+
+## Dos pedidos largos seguidos: el congelamiento total queda limitado por data/game_feel.tres.
+func _hitstop_cap() -> void:
+	_begin_hitstop_measure()
+	EventBus.hitstop_requested.emit(0.10)
+	EventBus.hitstop_requested.emit(0.30)
+
+
+func _verify_hitstop_cap() -> void:
+	print("--- Hitstop: tope acumulado")
+	var cap_ms := int(GameFeel.DATA.max_total_hitstop * 1000.0)
+	_check(_hitstop_ms >= cap_ms - 15, "el congelamiento llegó al tope (%d ms, tope %d ms)" % [_hitstop_ms, cap_ms])
+	_check(_hitstop_ms < cap_ms + 45, "y no lo superó (%d ms)" % _hitstop_ms)
+	_check(Engine.time_scale == 1.0, "time_scale volvió a 1.0")
+
+
+func _start_flank_phase() -> void:
+	# MECA al 30 % de vida (bajo el umbral del soldado). Vida enorme para que no muera en la fase.
+	_player.health.max_health = 100000.0
+	_player.health.reset()
+	_player.health.current = 30000.0
+	_ever_held.clear()
+	_pack.clear()
+	for i in 3:
+		var e := (load("res://actors/enemies/nephilim_soldier.tscn") as PackedScene).instantiate() as AIEnemy
+		_level.get_node("Enemies").add_child(e)
+		e.global_position = _player.global_position + Vector3(-3.0 + 3.0 * i, 0.0, -6.0)
+		_pack.append(e)
+	_track_flank = true
+
+
+func _sample_flank() -> void:
+	for e in _director().enemies:
+		if e.is_flanking:
+			_flanked = true
+		if e.state_machine.current_state != null and e.state_machine.current_state.name == &"Attack":
+			if e.angle_from_player_front() >= e.data.flank_min_attack_angle_deg:
+				_attack_outside_front = true
+
+
+func _verify_flank() -> void:
+	print("--- Flanqueo con el MECA dañado")
+	var threshold := (load("res://data/enemies/soldier.tres") as EnemyData).flank_health_threshold
+	_check(_player.health.current < _player.health.max_health * threshold, "el MECA está bajo el umbral de flanqueo (%.0f%%)" % (100.0 * _player.health.current / _player.health.max_health))
+	_check(_flanked, "con vida baja los soldados con ficha flanquean")
+	_check(_attack_outside_front, "al menos un soldado atacó fuera del arco frontal del MECA")
+
+
+func _end_flank_phase() -> void:
+	_track_flank = false
 	for e in _pack:
 		if is_instance_valid(e) and not e.health.is_dead():
 			e.hurtbox.receive_hit(_kill_stub())

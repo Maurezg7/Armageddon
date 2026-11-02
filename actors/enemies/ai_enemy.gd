@@ -15,6 +15,11 @@ var wants_token := false
 var wait_since_msec := 0
 var token_granted_msec := 0
 var separation_goal := Vector3.ZERO
+## Lado (1 o -1) y posición dentro del lado que le asigna el Director al dar la ficha.
+var flank_side := 1.0
+var flank_rank := 0
+## true mientras el estado Chase lo está llevando a una posición de flanqueo.
+var is_flanking := false
 ## Instante (msec) desde el cual puede volver a atacar.
 var attack_ready_at_msec := 0
 
@@ -70,6 +75,37 @@ func flat_direction_to_target() -> Vector3:
 	var dir := target.global_position - global_position
 	dir.y = 0.0
 	return dir.normalized() if dir.length_squared() > 0.0001 else Vector3.ZERO
+
+
+## ¿El MECA está lo bastante dañado como para flanquearlo?
+func should_flank() -> bool:
+	var player := target as Player
+	if player == null:
+		return false
+	return player.health.current <= player.health.max_health * data.flank_health_threshold
+
+
+## Posición lateral/trasera asignada, relativa al frente actual del MECA.
+func flank_slot() -> Vector3:
+	var player := target as Player
+	var front := -player.global_basis.z
+	front.y = 0.0
+	front = front.normalized()
+	var angle := minf(data.flank_angle_deg + data.flank_angle_step_deg * flank_rank, 175.0)
+	var offset := front.rotated(Vector3.UP, deg_to_rad(angle) * flank_side) * data.flank_distance
+	return player.global_position + offset
+
+
+## Ángulo (grados) entre el frente del MECA y la dirección hacia este enemigo.
+func angle_from_player_front() -> float:
+	var player := target as Player
+	var front := -player.global_basis.z
+	front.y = 0.0
+	var from_player := global_position - player.global_position
+	from_player.y = 0.0
+	if front.length_squared() < 0.0001 or from_player.length_squared() < 0.0001:
+		return 0.0
+	return rad_to_deg(front.normalized().angle_to(from_player.normalized()))
 
 
 func turn_toward(dir: Vector3, delta: float) -> void:
