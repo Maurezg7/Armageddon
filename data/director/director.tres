@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DirectorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/director_data.gd" id="1_dir"]
+
+[resource]
+script = ExtResource("1_dir")
+max_attackers = 3
+assign_interval = 0.1
+token_request_range = 9.0
+token_timeout = 4.0
+wait_distance = 5.5
+wait_tolerance = 0.8
+separation_radius = 1.8
+separation_speed = 3.0
+separation_response = 14.0
+separation_interval = 0.1

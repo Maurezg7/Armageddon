@@ -12,7 +12,7 @@ func enter(msg: Dictionary = {}) -> void:
 	_attack = msg.get("attack") as EnemyAttackData
 	if _attack == null:
 		push_error("EnemyAttackState: falta el ataque en el mensaje de entrada")
-		machine.transition_to(&"Chase")
+		machine.transition_to(&"Circle")
 		return
 	_time = 0.0
 	_hit_active = false
@@ -23,6 +23,8 @@ func exit() -> void:
 	enemy.hitbox.deactivate()
 	enemy.set_telegraph(0.0, Color.BLACK)
 	_hit_active = false
+	# Fin de Recover, aturdimiento o muerte: la ficha vuelve al Director.
+	enemy.release_token()
 	if _attack != null:
 		enemy.attack_ready_at_msec = Time.get_ticks_msec() + int(enemy.data.attack_cooldown * 1000.0)
 
@@ -47,4 +49,4 @@ func physics_update(delta: float) -> void:
 			enemy.hitbox.deactivate()
 		enemy.move_velocity = enemy.move_velocity.move_toward(Vector3.ZERO, 40.0 * delta)
 	if _time >= _attack.total_time():
-		machine.transition_to(&"Chase")
+		machine.transition_to(&"Circle")

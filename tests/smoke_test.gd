@@ -14,6 +14,11 @@ var _enemy_hitbox: Hitbox
 var _died_signals := 0
 var _soldier: AIEnemy
 var _soldier_hp_before := 0.0
+var _pack: Array[AIEnemy] = []
+var _track_tokens := false
+var _max_holders := 0
+var _ever_held := {}
+var _max_attacking := 0
 var _hitstop_t0 := -1
 var _hitstop_seen_slow := false
 var _hitstop_ms := -1
@@ -38,7 +43,7 @@ func _ready() -> void:
 	_player_stub.damage = 5.0
 	_player_stub.knockback = 3.0
 	# Los soldados del nivel se retiran: la fase del Soldado spawnea el suyo, controlado.
-	for node_name in ["Soldier1", "Soldier2"]:
+	for node_name in ["Soldier1", "Soldier2", "Soldier3", "Soldier4"]:
 		var extra := _level.get_node_or_null("Enemies/" + node_name)
 		if extra != null:
 			extra.free()
@@ -48,6 +53,8 @@ func _physics_process(_delta: float) -> void:
 	_frame += 1
 	if _soldier != null and is_instance_valid(_soldier) and _soldier.state_machine.current_state != null:
 		_soldier_states[_soldier.state_machine.current_state.name] = true
+	if _track_tokens:
+		_sample_tokens()
 	var sm := _player.get_node("StateMachine") as StateMachine
 	if sm.current_state != null:
 		_states_seen[sm.current_state.name] = true
@@ -95,10 +102,25 @@ func _physics_process(_delta: float) -> void:
 			_verify_double_hit()
 		620:
 			_verify_soldier_freed()
+			_start_pack()
+		900:
+			_verify_pack_cap()
+			_kill_a_holder()
+		905:
+			_verify_token_returned_on_death()
+		960:
+			_stun_a_holder()
+		962:
+			_verify_token_returned_on_stun()
+		980:
+			_end_pack()
+		1010:
+			_player.health.max_health = 200.0
+			_player.health.reset()
 			_hit_player(9999.0)
-		625:
+		1015:
 			_verify_dead()
-		770:
+		1160:
 			_finish()
 
 
@@ -194,6 +216,91 @@ func _verify_double_hit() -> void:
 	_check(Engine.time_scale == 1.0, "time_scale está en 1.0")
 
 
+func _director() -> EnemyDirector:
+	return _level.get_node("EnemyDirector") as EnemyDirector
+
+
+func _start_pack() -> void:
+	# 4 soldados contra el MECA (con vida de sobra para no morir en esta fase).
+	_player.health.max_health = 100000.0
+	_player.health.reset()
+	for i in 4:
+		var e := (load("res://actors/enemies/nephilim_soldier.tscn") as PackedScene).instantiate() as AIEnemy
+		_level.get_node("Enemies").add_child(e)
+		e.global_position = _player.global_position + Vector3(-4.5 + 3.0 * i, 0.0, -7.0)
+		_pack.append(e)
+	_track_tokens = true
+
+
+func _sample_tokens() -> void:
+	var dir := _director()
+	_max_holders = maxi(_max_holders, dir.holders.size())
+	for h in dir.holders:
+		_ever_held[h.get_instance_id()] = true
+	var attacking := 0
+	for e in dir.enemies:
+		if e.state_machine.current_state != null and e.state_machine.current_state.name == &"Attack":
+			attacking += 1
+	_max_attacking = maxi(_max_attacking, attacking)
+
+
+func _verify_pack_cap() -> void:
+	print("--- 4 soldados: fichas de ataque")
+	var cap := _director().data.max_attackers
+	_check(_director().enemies.size() == 4, "el Director tiene 4 soldados registrados (%d)" % _director().enemies.size())
+	_check(_max_attacking >= 1, "hubo atacantes (máx. simultáneos: %d)" % _max_attacking)
+	_check(_max_attacking <= cap, "nunca más de %d atacantes a la vez (máx. observado: %d)" % [cap, _max_attacking])
+	_check(_max_holders <= cap, "nunca más de %d fichas en uso (máx. observado: %d)" % [cap, _max_holders])
+	_check(_ever_held.size() == 4, "los 4 soldados llegaron a tener ficha: sin starvation (%d)" % _ever_held.size())
+	_check(_max_holders == cap, "las fichas se llegaron a usar todas (%d)" % _max_holders)
+
+
+var _victim: AIEnemy
+var _holders_before := 0
+
+
+func _kill_a_holder() -> void:
+	var holders := _director().holders
+	if holders.is_empty():
+		return
+	_victim = holders[0]
+	_holders_before = holders.size()
+	_victim.hurtbox.receive_hit(_kill_stub())
+
+
+func _verify_token_returned_on_death() -> void:
+	print("--- Ficha devuelta al morir")
+	_check(_victim != null, "había un portador de ficha para matar")
+	_check(not _director().holders.has(_victim), "el portador muerto ya no figura con ficha")
+	_check(not _victim.has_token, "el enemigo muerto no conserva la ficha")
+	_check(_director().holders.size() <= _director().data.max_attackers, "no hay más fichas que el máximo")
+	_check(not _director().enemies.has(_victim), "el Director lo sacó del registro")
+
+
+func _stun_a_holder() -> void:
+	_victim = null
+	for e in _director().holders:
+		_victim = e
+		break
+	if _victim != null:
+		_player_stub.damage = 1.0
+		_victim.hurtbox.receive_hit(_player_stub)
+
+
+func _verify_token_returned_on_stun() -> void:
+	print("--- Ficha devuelta al ser aturdido")
+	_check(_victim != null, "había un portador de ficha para aturdir")
+	_check(not _victim.has_token, "el aturdido devolvió la ficha")
+	_check(_victim.state_machine.current_state.name == &"Hurt", "el aturdido está en Hurt")
+
+
+func _end_pack() -> void:
+	_track_tokens = false
+	for e in _pack:
+		if is_instance_valid(e) and not e.health.is_dead():
+			e.hurtbox.receive_hit(_kill_stub())
+
+
 func _kill_stub() -> Hitbox:
 	_player_stub.damage = 9999.0
 	return _player_stub
@@ -244,6 +351,7 @@ func _verify_soldier_freed() -> void:
 
 
 func _finish() -> void:
+	_check(Engine.time_scale == 1.0, "time_scale vuelve a 1.0 al final de la prueba")
 	print("--- Reinicio")
 	_check(_restart_requests == 1, "el nivel pidió reiniciarse una vez (%d)" % _restart_requests)
 	_check(_player_state() == &"Dead", "Dead es terminal")

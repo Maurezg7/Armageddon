@@ -14,6 +14,8 @@ extends CharacterBody3D
 var _spawn_position := Vector3.ZERO
 ## Velocidad horizontal propia (la fija la IA). Se suma al knockback. Los dummies la dejan en cero.
 var move_velocity := Vector3.ZERO
+## Empuje de separación entre enemigos (lo fija el EnemyDirector). Los dummies lo dejan en cero.
+var separation := Vector3.ZERO
 var _knockback := Vector3.ZERO
 var _material: StandardMaterial3D
 var _alive := true
@@ -40,8 +42,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= gravity * delta
 	_knockback = _knockback.move_toward(Vector3.ZERO, knockback_friction * delta)
-	velocity.x = _knockback.x + move_velocity.x
-	velocity.z = _knockback.z + move_velocity.z
+	velocity.x = _knockback.x + move_velocity.x + separation.x
+	velocity.z = _knockback.z + move_velocity.z + separation.z
 	move_and_slide()
 
 

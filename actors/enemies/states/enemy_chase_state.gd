@@ -1,20 +1,17 @@
 class_name EnemyChaseState
 extends EnemyState
-## Persigue al MECA y, al tener un ataque en rango, lo inicia.
-
-func enter(_msg: Dictionary = {}) -> void:
-	pass
-
+## Con ficha de ataque: se acerca al MECA y, al tener un ataque en rango, lo inicia.
+## Si el Director le revoca la ficha vuelve a circular.
 
 func physics_update(delta: float) -> void:
 	var data := enemy.data
 	if enemy.target == null:
 		_decelerate(delta)
 		return
-	var distance_sq := enemy.flat_distance_sq_to_target()
-	if distance_sq > data.aggro_range * data.aggro_range:
-		_decelerate(delta)
+	if not enemy.has_token:
+		machine.transition_to(&"Circle")
 		return
+	var distance_sq := enemy.flat_distance_sq_to_target()
 	var dir := enemy.flat_direction_to_target()
 	enemy.turn_toward(dir, delta)
 	if enemy.can_attack():

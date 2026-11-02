@@ -14,9 +14,10 @@ func _ready() -> void:
 
 
 func _on_hitstop_requested(duration: float) -> void:
-	if duration <= 0.0:
+	# Un hitstop activo no se extiende: evita que golpes seguidos encadenen congelamientos.
+	if duration <= 0.0 or Time.get_ticks_msec() < _until_msec:
 		return
-	_until_msec = maxi(_until_msec, Time.get_ticks_msec() + int(duration * 1000.0))
+	_until_msec = Time.get_ticks_msec() + int(duration * 1000.0)
 	Engine.time_scale = FROZEN_SCALE
 	set_process(true)
 

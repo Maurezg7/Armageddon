@@ -6,6 +6,15 @@ extends BaseEnemy
 @export var data: EnemyData
 
 var target: Node3D
+var director: EnemyDirector
+## Sentido en el que circula alrededor del MECA mientras espera (1 o -1).
+var circle_sign := 1.0
+## Fichas de ataque (las reparte el EnemyDirector).
+var has_token := false
+var wants_token := false
+var wait_since_msec := 0
+var token_granted_msec := 0
+var separation_goal := Vector3.ZERO
 ## Instante (msec) desde el cual puede volver a atacar.
 var attack_ready_at_msec := 0
 
@@ -19,8 +28,31 @@ func _ready() -> void:
 	health.reset()
 	hitbox.source = self
 	hitbox.broadcast_feedback = false
+	circle_sign = 1.0 if randf() < 0.5 else -1.0
 	# Diferido: el EnemyDirector ya terminó su _ready y está escuchando.
 	_announce.call_deferred()
+
+
+func _physics_process(delta: float) -> void:
+	if _alive and director != null:
+		separation = separation.move_toward(separation_goal, director.data.separation_response * delta)
+	super._physics_process(delta)
+
+
+## Devuelve la ficha de ataque (si la tiene) y deja de pedirla. Es idempotente.
+func release_token() -> void:
+	if director != null:
+		director.release_token(self)
+	else:
+		has_token = false
+		wants_token = false
+
+
+## Se pone en la cola de espera de fichas conservando el instante si ya estaba esperando.
+func queue_for_token() -> void:
+	if not wants_token:
+		wants_token = true
+		wait_since_msec = Time.get_ticks_msec()
 
 
 func _announce() -> void:

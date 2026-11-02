@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://actors/enemies/ai_enemy.gd" id="1_ai"]
 [ext_resource type="Script" path="res://components/health_component.gd" id="2_health"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://actors/enemies/states/enemy_hurt_state.gd" id="8_hurt"]
 [ext_resource type="Script" path="res://actors/enemies/states/enemy_dead_state.gd" id="9_dead"]
 [ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="10_data"]
+[ext_resource type="Script" path="res://actors/enemies/states/enemy_circle_state.gd" id="11_circle"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.55
@@ -82,7 +83,10 @@ mesh = SubResource("BoxMesh_swing")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("5_machine")
-initial_state = NodePath("Chase")
+initial_state = NodePath("Circle")
+
+[node name="Circle" type="Node" parent="StateMachine"]
+script = ExtResource("11_circle")
 
 [node name="Chase" type="Node" parent="StateMachine"]
 script = ExtResource("6_chase")
