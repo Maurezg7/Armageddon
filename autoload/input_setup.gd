@@ -1,0 +1,35 @@
+extends Node
+## Registra las acciones de entrada por código (teclado y mouse).
+## Usa teclas físicas: WASD funciona igual en QWERTY, AZERTY o Dvorak.
+## Q y F quedan registradas para la Fase 4 (Habilidad Divina y Ejecución).
+
+func _ready() -> void:
+	_bind_keys(&"move_forward", [KEY_W, KEY_UP])
+	_bind_keys(&"move_back", [KEY_S, KEY_DOWN])
+	_bind_keys(&"move_left", [KEY_A, KEY_LEFT])
+	_bind_keys(&"move_right", [KEY_D, KEY_RIGHT])
+	_bind_keys(&"dodge", [KEY_SPACE, KEY_SHIFT])
+	_bind_keys(&"divine_skill", [KEY_Q])
+	_bind_keys(&"execute", [KEY_F])
+	_bind_mouse(&"attack_light", MOUSE_BUTTON_LEFT)
+	_bind_mouse(&"attack_heavy", MOUSE_BUTTON_RIGHT)
+
+
+func _ensure_action(action: StringName) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action, 0.2)
+
+
+func _bind_keys(action: StringName, keys: Array[Key]) -> void:
+	_ensure_action(action)
+	for key in keys:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		InputMap.action_add_event(action, event)
+
+
+func _bind_mouse(action: StringName, button: MouseButton) -> void:
+	_ensure_action(action)
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	InputMap.action_add_event(action, event)

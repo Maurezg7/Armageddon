@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/attack_data.gd" id="1_aeogt"]
+
+[resource]
+script = ExtResource("1_aeogt")
+id = &"light_3"
+display_name = "Tajo de gloria"
+damage = 20.0
+windup = 0.12
+active = 0.14
+recovery = 0.32
+lunge_speed = 6.0
+hitbox_offset = Vector3(0, 1, -1.8)
+hitbox_size = Vector3(3.6, 1.8, 2.8)
+knockback = 8.0
+hitstop = 0.08
+shake = 0.12
+is_heavy = false
+next_on_light = &""
+next_on_heavy = &"heavy_1"

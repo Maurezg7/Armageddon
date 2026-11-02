@@ -1,0 +1,67 @@
+class_name Hitbox
+extends Area3D
+## Zona que inflige daño. Se activa solo durante los frames activos de un ataque
+## y golpea una única vez a cada Hurtbox por activación.
+
+signal hit_landed(hurtbox: Hurtbox)
+
+## Si es true, cada golpe conectado pide hitstop y temblor de cámara.
+@export var broadcast_feedback := true
+
+var source: Node3D
+var damage := 0.0
+var knockback := 0.0
+var hitstop := 0.0
+var shake := 0.0
+var is_heavy := false
+
+var _already_hit := {}
+
+@onready var _shape_node: CollisionShape3D = $CollisionShape3D
+@onready var _swing_fx: MeshInstance3D = $SwingFx
+
+
+func _ready() -> void:
+	if source == null:
+		source = owner as Node3D
+	# Cada hitbox necesita su propia forma y malla: se redimensionan por ataque.
+	_shape_node.shape = _shape_node.shape.duplicate()
+	_swing_fx.mesh = _swing_fx.mesh.duplicate()
+	_swing_fx.visible = false
+	monitoring = false
+	area_entered.connect(_on_area_entered)
+
+
+func activate(data: AttackData) -> void:
+	damage = data.damage
+	knockback = data.knockback
+	hitstop = data.hitstop
+	shake = data.shake
+	is_heavy = data.is_heavy
+	position = data.hitbox_offset
+	(_shape_node.shape as BoxShape3D).size = data.hitbox_size
+	(_swing_fx.mesh as BoxMesh).size = data.hitbox_size
+	_already_hit.clear()
+	_swing_fx.visible = true
+	set_deferred(&"monitoring", true)
+
+
+func deactivate() -> void:
+	_swing_fx.visible = false
+	set_deferred(&"monitoring", false)
+
+
+func _on_area_entered(area: Area3D) -> void:
+	var hurtbox := area as Hurtbox
+	if hurtbox == null:
+		return
+	var id := hurtbox.get_instance_id()
+	if _already_hit.has(id):
+		return
+	_already_hit[id] = true
+	if not hurtbox.receive_hit(self):
+		return
+	if broadcast_feedback:
+		EventBus.hitstop_requested.emit(hitstop)
+		EventBus.camera_shake_requested.emit(shake, 0.2)
+	hit_landed.emit(hurtbox)

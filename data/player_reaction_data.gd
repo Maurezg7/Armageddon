@@ -1,0 +1,19 @@
+class_name PlayerReactionData
+extends Resource
+## Reacciones del MECA al recibir daño y al morir. Todo el balance vive en el .tres.
+
+## Duración del aturdimiento (estado Hurt).
+@export var stagger_time := 0.35
+## Tramo inicial del aturdimiento en el que el MECA es invulnerable (evita stunlock).
+@export var invulnerable_time := 0.45
+## Desde qué momento del aturdimiento se puede cancelar con una esquiva.
+@export var dodge_cancel_time := 0.22
+## Qué tan rápido se frena el empuje del golpe recibido.
+@export var knockback_friction := 30.0
+## Multiplicador del knockback del golpe al aplicarlo al MECA (el MECA es pesado).
+@export var knockback_scale := 0.6
+@export var hurt_hitstop := 0.06
+@export var hurt_shake := 0.18
+@export var death_shake := 0.35
+## Segundos entre la muerte y el reinicio del nivel.
+@export var restart_delay := 2.0

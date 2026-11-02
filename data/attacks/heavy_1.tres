@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/attack_data.gd" id="1_dfuy1"]
+
+[resource]
+script = ExtResource("1_dfuy1")
+id = &"heavy_1"
+display_name = "Golpe del juicio"
+damage = 32.0
+windup = 0.26
+active = 0.16
+recovery = 0.42
+lunge_speed = 7.5
+hitbox_offset = Vector3(0, 1, -2)
+hitbox_size = Vector3(3.6, 2, 3.4)
+knockback = 12.0
+hitstop = 0.11
+shake = 0.2
+is_heavy = true
+next_on_light = &""
+next_on_heavy = &""

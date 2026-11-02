@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://actors/enemies/base_enemy.gd" id="1_wf1b3"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="2_1a3ta"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="3_s2bpk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4apxh"]
+radius = 0.55
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dimja"]
+albedo_color = Color(0.24, 0.3, 0.24, 1)
+metallic = 0.1
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_w7k44"]
+radius = 0.55
+height = 1.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ungy"]
+radius = 0.7
+
+[node name="TrainingDummy" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_wf1b3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_4apxh")
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+material_override = SubResource("StandardMaterial3D_dimja")
+mesh = SubResource("CapsuleMesh_w7k44")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_1a3ta")
+max_health = 120.0
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_s2bpk")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_5ungy")

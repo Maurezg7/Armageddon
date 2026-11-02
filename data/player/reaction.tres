@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PlayerReactionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/player_reaction_data.gd" id="1_react"]
+
+[resource]
+script = ExtResource("1_react")
+stagger_time = 0.35
+invulnerable_time = 0.45
+dodge_cancel_time = 0.22
+knockback_friction = 30.0
+knockback_scale = 0.6
+hurt_hitstop = 0.06
+hurt_shake = 0.18
+death_shake = 0.35
+restart_delay = 2.0

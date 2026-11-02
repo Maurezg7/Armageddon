@@ -1,0 +1,26 @@
+class_name MoveState
+extends PlayerState
+## Idle + correr. Desde acá se inician los ataques y la esquiva.
+
+func physics_update(delta: float) -> void:
+	player.apply_gravity(delta)
+	var dir := player.get_move_input()
+	var has_input := dir.length_squared() > 0.01
+	var target := dir * player.move_speed
+	var rate := player.acceleration if has_input else player.deceleration
+	player.velocity.x = move_toward(player.velocity.x, target.x, rate * delta)
+	player.velocity.z = move_toward(player.velocity.z, target.z, rate * delta)
+	if has_input:
+		player.turn_toward(dir.normalized(), delta)
+	player.move_and_slide()
+
+
+func handle_input(event: InputEvent) -> void:
+	if not player.is_input_enabled():
+		return
+	if event.is_action_pressed(&"attack_light"):
+		machine.transition_to(&"Attack", {"attack_id": &"light_1"})
+	elif event.is_action_pressed(&"attack_heavy"):
+		machine.transition_to(&"Attack", {"attack_id": &"heavy_1"})
+	else:
+		try_start_dodge(event)
