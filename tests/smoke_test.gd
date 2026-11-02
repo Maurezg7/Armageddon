@@ -14,6 +14,9 @@ var _enemy_hitbox: Hitbox
 var _died_signals := 0
 var _soldier: AIEnemy
 var _soldier_hp_before := 0.0
+var _hitstop_t0 := -1
+var _hitstop_seen_slow := false
+var _hitstop_ms := -1
 var _soldier_states := {}
 var _player_stub: Hitbox
 var _restart_requests := 0
@@ -86,6 +89,10 @@ func _physics_process(_delta: float) -> void:
 			_soldier.hurtbox.receive_hit(_kill_stub())
 		490:
 			_verify_soldier_dead()
+		560:
+			_double_hit()
+		600:
+			_verify_double_hit()
 		620:
 			_verify_soldier_freed()
 			_hit_player(9999.0)
@@ -160,6 +167,31 @@ func _verify_dead() -> void:
 	_check(_died_signals == 1, "EventBus.player_died se emitió una vez (%d)" % _died_signals)
 	_check(not _hit_player(20.0), "un MECA muerto no recibe más golpes")
 	_check(_restart_requests == 0, "el reinicio espera su delay")
+
+
+func _process(_delta: float) -> void:
+	# Se mide en _process (tiempo real): durante el hitstop los ticks de física casi no avanzan.
+	if _hitstop_t0 < 0 or _hitstop_ms >= 0:
+		return
+	if Engine.time_scale < 1.0:
+		_hitstop_seen_slow = true
+	elif _hitstop_seen_slow:
+		_hitstop_ms = Time.get_ticks_msec() - _hitstop_t0
+
+
+## Dos soldados golpean en el mismo frame: el hitstop no debe encadenarse ni extenderse.
+func _double_hit() -> void:
+	_hitstop_t0 = Time.get_ticks_msec()
+	var first := _hit_player(10.0)
+	var second := _hit_player(10.0)
+	_check(first and not second, "dos golpes en el mismo frame: el segundo lo absorben los i-frames")
+
+
+func _verify_double_hit() -> void:
+	print("--- Hitstop con dos golpes simultáneos")
+	_check(_hitstop_seen_slow, "el golpe recibido pidió hitstop")
+	_check(_hitstop_ms >= 0 and _hitstop_ms < 200, "time_scale volvió a 1.0 en menos de 0,2 s (%d ms)" % _hitstop_ms)
+	_check(Engine.time_scale == 1.0, "time_scale está en 1.0")
 
 
 func _kill_stub() -> Hitbox:
