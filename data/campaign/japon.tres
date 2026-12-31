@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/japon_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/japon_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/japon_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"japon"
+title = "Puertas de Shuten · Las voces falsas"
+briefing = "Gacela y Lobo reciben mensajes de rescate contradictorios entre puertas de hierro. El enemigo copia voces de pilotos caídos para desorientar a la unidad."
+objective = "Identifica a los Oni camuflados y derrota al custodio."
+debriefing = "Lobo reconoce la voz de su antiguo compañero y elige no perseguirla. La coalición aprende a autenticar recuerdos mediante testimonios compartidos. Adán acepta que también puede equivocarse."
+allies = "Gacela · Lobo"
+landmark = "gates"
+sky_color = Color(0.0902, 0.1490, 0.1451, 1)
+horizon_color = Color(0.3922, 0.3647, 0.3804, 1)
+stone_color = Color(0.2039, 0.2235, 0.2118, 1)
+accent_color = Color(0.8039, 0.3843, 0.3098, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(18.35, 0, 4.92, 1.5, 2.75, 1.5, 13.44, 0, 13.44, 1.5, 2.75, 1.5, 4.92, 0, 18.35, 1.5, 2.75, 1.5, -4.92, 0, 18.35, 1.5, 2.75, 1.5, -13.44, 0, 13.44, 1.5, 2.75, 1.5, -18.35, 0, 4.92, 1.5, 2.75, 1.5, -18.35, 0, -4.92, 1.5, 2.75, 1.5, -13.44, 0, -13.44, 1.5, 2.75, 1.5, -4.92, 0, -18.35, 1.5, 2.75, 1.5, 4.92, 0, -18.35, 1.5, 2.75, 1.5, 13.44, 0, -13.44, 1.5, 2.75, 1.5, 18.35, 0, -4.92, 1.5, 2.75, 1.5)
+radio = "KILLA    No es él. Esa voz no sabe quién soy.\nEIRA    Volvamos juntos."

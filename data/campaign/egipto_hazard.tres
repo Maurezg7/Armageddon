@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HazardData" format=3]
+[ext_resource type="Script" path="res://data/hazard_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+title = "ARENA · evita la zona"
+interval = 14
+warning_time = 2.0
+footprint = Vector2(8, 8)
+height = 1.5
+damage = 10.0
+slow_multiplier = 0.65
+slow_time = 1.5
+alternate_axis = false

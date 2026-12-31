@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/grecia_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/grecia_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/grecia_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"grecia"
+title = "Laberinto de Tifón · El corazón de bronce"
+briefing = "Una fragua enterrada fabrica cuerpos de combate sin pilotos. Celo busca a Legión entre columnas quebradas; el laberinto cambia cada vez que suena la alarma."
+objective = "Sobrevive a los autómatas y derrota al custodio de la fragua."
+debriefing = "Legión elige derrumbar la fragua antes que conservar su tecnología. Adán comprende que un recurso no vale más que quienes lo construyeron. Una transmisión revela el acceso al norte."
+allies = "Celo · Legión"
+landmark = "forge"
+sky_color = Color(0.1608, 0.0941, 0.1529, 1)
+horizon_color = Color(0.7373, 0.3961, 0.2941, 1)
+stone_color = Color(0.3294, 0.3020, 0.2941, 1)
+accent_color = Color(0.9216, 0.6627, 0.3882, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(-19, 0, -18, 5, 1.55, 7, -19, 0, -9, 5, 1.55, 7, -19, 0, 0, 5, 3.1, 7, -19, 0, 9, 5, 1.55, 7, -19, 0, 18, 5, 1.55, 7, 19, 0, -18, 5, 1.55, 7, 19, 0, -9, 5, 1.55, 7, 19, 0, 0, 5, 3.1, 7, 19, 0, 9, 5, 1.55, 7, 19, 0, 18, 5, 1.55, 7)
+radio = "IONA    Podríamos usar esta fragua.\nLUC    ¿Y construir otras jaulas?"

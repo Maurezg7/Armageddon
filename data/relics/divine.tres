@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://data/relic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Rayo del Sinaí"
+description = "+25 % de potencia divina"
+stat = &"divine"
+amount = 0.25

@@ -1,0 +1,178 @@
+[gd_resource type="Resource" script_class="OgData" format=3]
+
+[ext_resource type="Script" path="res://data/og_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
+
+[sub_resource type="Resource" id="cleave"]
+script = ExtResource("attack")
+id = &"og_cleave"
+damage = 30.0
+active = 0.18
+recovery = 0.9
+track_ratio = 0.5
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.64, 0.11, 0.06, 1)
+telegraph_style = 1
+display_name = "Hielo negro"
+hitbox_offset = Vector3(0, 1.2, -7.0)
+hitbox_size = Vector3(3.6, 2.4, 12)
+lunge_speed = 0.0
+windup = 1.212
+knockback = 10.0
+on_hit_slow_multiplier = 0.72
+on_hit_slow_time = 1.5
+
+[sub_resource type="Resource" id="quake"]
+script = ExtResource("attack")
+id = &"og_quake"
+damage = 22.0
+active = 0.2
+recovery = 0.8
+track_ratio = 0.0
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.95, 0.6, 0.1, 1)
+telegraph_style = 1
+display_name = "Falla térmica"
+hitbox_offset = Vector3(0, 0.32, 0)
+hitbox_size = Vector3(5, 0.64, 26)
+lunge_speed = 0.0
+windup = 1.382
+knockback = 10.0
+on_hit_slow_multiplier = 0.72
+on_hit_slow_time = 1.5
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+id = &"og_charge"
+damage = 28.0
+active = 0.6
+recovery = 1.1
+track_ratio = 0.85
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.55, 0.1, 0.45, 1)
+telegraph_style = 1
+display_name = "Ruptura del fiordo"
+hitbox_offset = Vector3(0, 1.2, -2.3)
+hitbox_size = Vector3(3.3200000000000003, 2.4, 3.6)
+lunge_speed = 17.0
+windup = 1.012
+knockback = 10.0
+
+[sub_resource type="Resource" id="p0_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.41
+
+[sub_resource type="Resource" id="p0_1"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.41
+
+[sub_resource type="Resource" id="p0_2"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.41
+
+[sub_resource type="Resource" id="p1_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.04
+
+[sub_resource type="Resource" id="p1_1"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.04
+
+[sub_resource type="Resource" id="p1_2"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.04
+
+[sub_resource type="Resource" id="p1_3"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.04
+
+[sub_resource type="Resource" id="p2_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.67
+
+[sub_resource type="Resource" id="p2_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.67
+
+[sub_resource type="Resource" id="p2_2"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.67
+
+[sub_resource type="Resource" id="p2_3"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.67
+
+[sub_resource type="Resource" id="art_1"]
+script = ExtResource("art")
+title = "Aguja polar"
+tint = Color(0.3333, 0.8078, 1.0, 1)
+size = Vector3(2.2, 3.1, 22)
+strokes = PackedVector4Array(0, 0, 45, 0)
+warning = 1.6
+damage = 17.0
+push = 0.0
+slow = 0.64
+slow_time = 1.35
+
+[sub_resource type="Resource" id="art_2"]
+script = ExtResource("art")
+title = "Deshielo"
+tint = Color(0.3333, 0.8078, 1.0, 1)
+size = Vector3(3.5, 0.7, 23)
+strokes = PackedVector4Array(0, 0, 90, 0, 0, 5, 90, 0.42, 0, -5, 90, 0.42)
+warning = 1.45
+damage = 20.0
+push = 0.0
+slow = 0.64
+slow_time = 1.35
+
+[sub_resource type="Resource" id="art_3"]
+script = ExtResource("art")
+title = "Fisuras gemelas"
+tint = Color(0.3333, 0.8078, 1.0, 1)
+size = Vector3(2, 2.7, 16)
+strokes = PackedVector4Array(0, 0, 45.0, 0, 0, 0, 135.0, 0, -7, 0, -45, 0.56, 7, 0, 45, 0.56)
+warning = 1.35
+damage = 23.0
+push = 0.0
+slow = 0.64
+slow_time = 1.35
+
+[resource]
+script = ExtResource("1")
+id = &"og"
+display_name = "SURT, LA BRASA DEL FIORDO"
+max_health = 900.0
+move_speed = 2.4
+acceleration = 9.0
+turn_speed = 4.0
+aggro_range = 70.0
+stop_distance = 4.0
+stagger_time = 0.0
+opening_delay = 2.0
+cycle_pause = 3.12
+armor_color = Color(0.2196, 0.3059, 0.3451, 1)
+motif = "ice"
+steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])
+phase_two_steps = Array[ExtResource("2")]([SubResource("p1_0"), SubResource("p1_1"), SubResource("p1_2"), SubResource("p1_3")])
+phase_three_steps = Array[ExtResource("2")]([SubResource("p2_0"), SubResource("p2_1"), SubResource("p2_2"), SubResource("p2_3")])
+arts = Array[ExtResource("art")]([SubResource("art_1"), SubResource("art_2"), SubResource("art_3")])
+orbit = 0.42
+spacing = 4.6

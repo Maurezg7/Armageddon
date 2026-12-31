@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/mesopotamia_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/mesopotamia_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/mesopotamia_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"mesopotamia"
+title = "Mesopotamia · El viento sin nombre"
+briefing = "La tormenta transporta voces de quienes quedaron atrapados en las ruinas. Aguas y Sierpe han aislado el origen, una máquina que Pazuzu custodia como si fuera su propio corazón."
+objective = "Rompe la vanguardia y vence al guardián de tormenta."
+debriefing = "El viento recupera nombres: los primeros Vigilantes prometieron proteger a la humanidad, pero aprendieron a convertir el miedo en combustible. Adán comparte por primera vez las coordenadas de una misión."
+allies = "Aguas · Sierpe"
+landmark = "storm"
+sky_color = Color(0.0902, 0.1569, 0.1961, 1)
+horizon_color = Color(0.4902, 0.4078, 0.3137, 1)
+stone_color = Color(0.2353, 0.2078, 0.1686, 1)
+accent_color = Color(0.8667, 0.6706, 0.4157, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(-16.1, 0, -14, 3.1, 2.3, 3.5, -17.55, 0, -7, 3.1, 2.9, 3.5, -19.0, 0, 0, 3.1, 3.5, 3.5, -17.55, 0, 7, 3.1, 2.9, 3.5, -16.1, 0, 14, 3.1, 2.3, 3.5, 16.1, 0, -14, 3.1, 2.3, 3.5, 17.55, 0, -7, 3.1, 2.9, 3.5, 19.0, 0, 0, 3.1, 3.5, 3.5, 17.55, 0, 7, 3.1, 2.9, 3.5, 16.1, 0, 14, 3.1, 2.3, 3.5)
+radio = "ANAHIT    No podemos contenerlo todo.\nNAIRA    Entonces elegimos a quién ayudar primero."

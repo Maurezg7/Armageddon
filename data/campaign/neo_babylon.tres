@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/survival.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/og.tres" id="3"]
+[resource]
+script = ExtResource("1")
+id = &"neo_babylon"
+title = "Neo-Babylon · El primer despertar"
+briefing = "Babel despierta por séptima vez. El MECA Adán David es el último en línea y su piloto se niega a esperar ayuda. Mara, la operadora de señales, detecta a Og sosteniendo el transmisor de los sellos."
+objective = "Cierra los siete sellos y derriba al rey de Basán."
+debriefing = "Og cae, pero la torre responde con siete señales. No eran puertas que se abrían: eran llamadas de auxilio. Adán descubre que el enemigo usa memorias humanas para mantener abierto el cielo."
+allies = "Adán David · Mara"
+landmark = "babel"
+sky_color = Color(0.1098, 0.0784, 0.1569, 1)
+horizon_color = Color(0.5961, 0.2941, 0.2549, 1)
+stone_color = Color(0.2000, 0.1765, 0.2235, 1)
+accent_color = Color(0.8275, 0.6392, 0.3647, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+radio = "MARA    Esperá a que confirme el corredor.\nELÍAS    No hace falta."

@@ -90,3 +90,11 @@ Contraste: Yehudá Libre = líneas rectas y geometría sagrada; Monte Hermón = 
   y si el barrido bajo es justo, cómo se siente el slow, cómo se ve el destello del MECA, lectura del telegrafiado, balance (12 de daño, 3 atacantes), si el círculo de espera,
   la separación y el flanqueo se ven naturales (el flanqueador puede rozar al MECA al rodearlo), que no te
   encierren, rendimiento con muchos enemigos, recaptura real del mouse tras reiniciar.
+- Fase 3-4 (rama `mejoras/vertical-slice`): movilidad aérea, Gracia, Lanza de Belén, ejecuciones,
+  Supervivencia de 7 sellos, Og en 3 fases, modelos y escenario procedurales. Controles: Espacio salta,
+  Shift hace dash. Pruebas en `tests/feature_test.tscn`. Sin verificar a mano: sensación de la movilidad,
+  balance de oleadas y de Og, legibilidad de la cámara y FPS en GPU real.
+
+## Expansión de campaña
+La escena principal ahora es `levels/campaign/campaign.tscn` (nueve capítulos de arena, briefing con ilustración, jefe, debriefing y checkpoint local). La escena Supervivencia sigue disponible directamente.
+La expansión se rige por la versión de canon en `docs/GUION_CAMPANA.md` y el estado/roadmap en `docs/PLAN_PRODUCCION.md`. Los archivos `data/campaign/*.tres` son la fuente de verdad del prototipo jugable; los documentos de arte y niveles describen el objetivo final. Correr `tests/campaign_test.tscn` además de los tests existentes.

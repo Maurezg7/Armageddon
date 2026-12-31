@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/americas_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/americas_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/americas_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"americas"
+title = "Espalda de Cipactli · La tierra que recuerda"
+briefing = "Nave sostiene la conexión a través de terrazas construidas sobre una entidad mineral. El terreno entero es un archivo y la última baliza se está hundiendo."
+objective = "Resiste el asedio y neutraliza la armadura de Cipactli."
+debriefing = "La memoria no pertenece a los Vigilantes ni a los MECAS. Los pilotos devuelven el archivo a sus comunidades. Con once aliados y las siete llaves, Adán ya puede subir a Hermón."
+allies = "Nave"
+landmark = "terraces"
+sky_color = Color(0.1294, 0.1882, 0.2118, 1)
+horizon_color = Color(0.6510, 0.4196, 0.3098, 1)
+stone_color = Color(0.3176, 0.2667, 0.2275, 1)
+accent_color = Color(0.8471, 0.7098, 0.4824, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(-14, 0, -13, 4, 1.45, 11, -18, 0, -13, 4, 2.9, 11, -22, 0, -13, 4, 4.35, 11, -14, 0, 13, 4, 1.45, 11, -18, 0, 13, 4, 2.9, 11, -22, 0, 13, 4, 4.35, 11, 14, 0, -13, 4, 1.45, 11, 18, 0, -13, 4, 2.9, 11, 22, 0, -13, 4, 4.35, 11, 14, 0, 13, 4, 1.45, 11, 18, 0, 13, 4, 2.9, 11, 22, 0, 13, 4, 4.35, 11)
+radio = "LIA    No es nuestro archivo. Devolvámoslo."

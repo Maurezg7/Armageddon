@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/aguas.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"aguas"
+title = "Aguas"
+avatar = ExtResource("2")
+ability = "Diluvio"
+description = "Arrastra a los rivales hacia vos."
+speed = 0.96
+power = 1.06
+skill_power = 0.64
+tint = Color(0.5176, 0.8667, 0.8549, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Kusarigamajutsu"
+technique = "Cadena envolvente"
+aerial = "Rueda de marea"
+form_time = 0.93
+form_height = 1.45
+travel = 2.8
+form_damage = 22
+form_width = 6
+form_effect = &"pull"
+form_cooldown = 2.8
+rush_moves = PackedStringArray("frame", "knee", "trip")
+rush_title = "Encuadre → Rodillazo → Barrido"

@@ -15,9 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="ARMAGEDDON"
-config/description="Hack and slash de MECHAS bíblicos contra gigantes Nephilim. Fase 1: prototipo de combate."
-run/main_scene="res://levels/neo_babylon.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="La última alianza · Campaña de nueve capítulos y Supervivencia."
+run/main_scene="res://levels/campaign/campaign.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -25,6 +25,7 @@ config/icon="res://icon.svg"
 EventBus="*res://autoload/event_bus.gd"
 InputSetup="*res://autoload/input_setup.gd"
 GameFeel="*res://autoload/game_feel.gd"
+Soundscape="*res://autoload/soundscape.gd"
 
 [display]
 

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/pectoral.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pectoral"
+title = "Pectoral"
+avatar = ExtResource("2")
+ability = "Urim y Tumim"
+description = "Repara el blindaje y libera una onda."
+speed = 0.96
+power = 1
+skill_power = 0.45
+tint = Color(0.5098, 0.6824, 0.9529, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Bōjutsu"
+technique = "Rueda de bastón"
+aerial = "Pértiga celeste"
+form_time = 0.9
+form_height = 1.85
+travel = 4.6
+form_damage = 26
+form_width = 4
+form_effect = &"launch"
+form_cooldown = 2.6
+rush_moves = PackedStringArray("front", "cross", "knee")
+rush_title = "Patada frontal → Directo → Rodillazo"

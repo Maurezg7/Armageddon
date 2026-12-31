@@ -1,0 +1,175 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Vida del dummy: 78.0 / 120.0
+Estados vistos: [&"Move", &"Attack", &"Dodge"]
+  OK   el dummy recibió daño
+  OK   el jugador entró en estado Attack
+  OK   el jugador entró en estado Dodge
+  OK   el jugador volvió a Move
+  OK   el hitstop restauró el time_scale
+  OK   la cámara está detrás del jugador (dz=6.95)
+--- Hurt
+  OK   el golpe enemigo bajó la vida del MECA (180)
+  OK   el MECA entró en Hurt (estado: Hurt)
+  OK   Hurt da invulnerabilidad breve
+  OK   el MECA muestra el destello al recibir el golpe
+  OK   un segundo golpe durante Hurt es ignorado
+  OK   la vida no cambió por el golpe ignorado
+--- Invulnerabilidad más larga que el aturdimiento
+  OK   los datos piden i-frames (0.45s) más largos que el aturdimiento (0.35s)
+  OK   hubo una ventana en Move con el MECA aún invulnerable
+  OK   un golpe en esa ventana no entra
+--- Recuperación
+  OK   el MECA volvió a Move tras el aturdimiento (estado: Move)
+  OK   se apagó la invulnerabilidad
+  OK   se apagó el destello
+  OK   el hitstop del golpe recibido restauró el time_scale
+--- Soldado: ataque
+  OK   el Director registró al soldado
+  OK   el Director le asignó el MECA como objetivo
+  OK   el soldado persiguió al MECA
+  OK   el soldado atacó al llegar a rango
+  OK   el ataque del soldado dañó al MECA (180 -> 168)
+  OK   el hitbox enemigo no emite hitstop global
+  OK   el hitbox enemigo solo ve al hurtbox del jugador
+  OK   el ataque tiene telegrafiado (windup 0.55s)
+--- Soldado: Hurt
+  OK   el golpe del MECA dañó al soldado
+  OK   el soldado entró en Hurt (estado: Hurt)
+  OK   Hurt apagó el hitbox del soldado
+--- Soldado: recuperación
+  OK   el soldado salió de Hurt
+--- Soldado: muerte
+  OK   el soldado entró en Dead
+  OK   el Director lo sacó de la lista
+  OK   dos golpes en el mismo frame: el segundo lo absorben los i-frames
+--- Hitstop con dos golpes simultáneos
+  OK   el golpe recibido pidió hitstop
+  OK   time_scale volvió a 1.0 en menos de 0,2 s (63 ms)
+  OK   time_scale está en 1.0
+--- Hitstop: pesado sobre corto
+  OK   el pesado extendió el congelamiento (110 ms, esperado ~110 ms)
+  OK   sin pasarse del tope (110 ms)
+  OK   time_scale volvió a 1.0
+--- Hitstop: tope acumulado
+  OK   el congelamiento llegó al tope (153 ms, tope 150 ms)
+  OK   y no lo superó (153 ms)
+  OK   time_scale volvió a 1.0
+  OK   el soldado muerto se liberó de la escena
+--- 4 soldados: fichas de ataque
+  OK   el Director tiene 4 soldados registrados (4)
+  OK   hubo atacantes (máx. simultáneos: 3)
+  OK   nunca más de 3 atacantes a la vez (máx. observado: 3)
+  OK   nunca más de 3 fichas en uso (máx. observado: 3)
+  OK   los 4 soldados llegaron a tener ficha: sin starvation (4)
+  OK   con vida alta ningún soldado flanquea
+  OK   las fichas se llegaron a usar todas (3)
+--- Ficha devuelta al morir
+  OK   había un portador de ficha para matar
+  OK   el portador muerto ya no figura con ficha
+  OK   el enemigo muerto no conserva la ficha
+  OK   no hay más fichas que el máximo
+  OK   el Director lo sacó del registro
+--- Ficha devuelta al ser aturdido
+  OK   había un portador de ficha para aturdir
+  OK   el aturdido devolvió la ficha
+  OK   el aturdido está en Hurt
+--- Flanqueo con el MECA dañado
+  OK   el MECA está bajo el umbral de flanqueo (30%)
+  OK   con vida baja los soldados con ficha flanquean
+  OK   al menos un soldado atacó fuera del arco frontal del MECA
+  OK   el MECA está listo para recibir el barrido
+  OK   el barrido conectó
+--- Slow del barrido
+  OK   el barrido aplicó slow x0.65 (datos: x0.65)
+  OK   con la duración de los datos (1.48s)
+  OK   el slow del primer golpe seguía activo
+  OK   el segundo barrido conectó (ya sin i-frames)
+--- Slow: sin acumular
+  OK   el multiplicador no se acumuló (x0.650, no x0.423)
+  OK   la duración se refrescó (1.48s)
+--- Slow: velocidad
+  OK   con slow corre a 4.88 m/s (esperado 4.88)
+--- Slow: expira
+  OK   el slow expiró
+  OK   tras 1.50s de juego desde el último golpe (datos: 1.50s)
+  OK   sin slow vuelve a correr a 7.50 m/s
+--- Slow: la esquiva no se ve afectada
+  OK   ambas esquivas duraron lo mismo (17 y 17 ticks)
+  OK   la velocidad tick a tick es idéntica con slow activo y con slow aplicado en plena esquiva
+--- Oni: marcador y elección por peso
+  OK   el marcador del suelo se ve durante el windup
+  OK   con la huella del hitbox (2.8 x 2.2)
+  OK   ubicado en el offset del hitbox
+  OK   el Oni usa marcador de suelo
+  OK   el Soldado sigue usando brillo en el cuerpo
+  OK   prioriza las piernas sin ser exclusivo (433 barridos, 167 zarpazos)
+  OK   el Soldado siempre elige su único tajo
+--- Oni: el barrido conecta y aplica slow
+  OK   el barrido dañó al MECA una sola vez (9.0 de daño)
+  OK   y le aplicó el slow de los datos (x0.65)
+  OK   el marcador se apagó al terminar el ataque
+--- Oni: camuflaje y revelado
+  OK   la secuencia completa de camuflaje se ejecutó (paso 5, 155 ticks)
+  OK   camuflado se vuelve casi transparente
+  OK   camuflado sigue siendo golpeable
+  OK   se revela al recibir un golpe
+  OK   vuelve a camuflarse tras el revelado
+  OK   se revela al empezar un ataque
+  OK   y su marcador de suelo se ve en ese momento
+  OK   los Onis muertos salieron del registro
+  OK   y no conservan fichas
+--- Auto-apuntado: selección
+  OK   los soldados están en el registro del Director
+  OK   elige el enemigo más alineado dentro del cono (10° gana a 20°)
+  OK   ignora los que están fuera del cono (60° y a la espalda)
+  OK   el cono sigue a la dirección de input (hacia c sí lo elige)
+  OK   no apunta a enemigos muertos
+  OK   ignora los que están fuera del rango
+  OK   con input opuesto (hacia atrás) no elige a los que quedan al frente, a su espalda
+  OK   y sí elige al que está en la dirección del input
+  OK   el registro no conserva al muerto
+--- Auto-apuntado: corrección parcial
+  OK   giró -12.0° hacia el objetivo (esperado -12.0° = 60% de 20.0°)
+  OK   es una corrección parcial: no es cero ni un snap
+--- Auto-apuntado: input opuesto
+  OK   con input hacia atrás no gira hacia el enemigo que está al frente
+--- Auto-apuntado: distancia mínima
+  OK   el avance frena a 1.80 m del objetivo (mínimo 1.80 m)
+  OK   sin distancia mínima el mismo avance llega más cerca (1.26 m): el freno es el del dato
+--- Humbaba: armadura
+  OK   el golpe del MECA le quitó vida (400 -> 395)
+  OK   el golpe no lo aturde ni interrumpe el ciclo
+  OK   Humbaba no tiene estado Hurt
+--- Humbaba: ciclo fijo
+  OK   completó al menos dos ciclos (10 ataques)
+  OK   repite golpe vertical -> barrido -> pisotón en ese orden (índices [0, 1, 2, 0, 1, 2])
+  OK   la pausa larga del final del ciclo existe (0.78s, datos 0.80s)
+  OK   la pausa larga es bastante mayor que las cortas (0.78s vs 0.15s)
+  OK   la pausa larga se muestreó (144 ticks)
+  OK   no ataca durante la pausa larga (0 violaciones)
+  OK   nunca pidió ni tuvo ficha del Director
+  OK   no usa Circle ni Chase (estados: [&"Pattern", &"Attack"])
+  OK   el telegrafiado muestra el marcador de suelo
+  OK   el Director lo registró (cuenta en el HUD y en el auto-apuntado)
+--- Humbaba: datos reales
+  OK   el .tres define golpe vertical, barrido, pisotón ([&"humbaba_slam", &"humbaba_sweep", &"humbaba_stomp"])
+  OK   la pausa larga (3.5s) supera a toda pausa corta (1.2s)
+  OK   telegrafiado largo: windup mínimo 1.10s (el soldado usa 0.55s)
+--- Slow: indicador
+  OK   con slow activo el MECA muestra el tinte
+  OK   el tinte es un overlay sobre el modelo
+  OK   el color del tinte viene de reaction.tres
+  OK   el slow expiró
+  OK   el tinte se apaga al expirar el slow
+--- Dead
+  OK   el MECA murió
+  OK   el MECA entró en Dead (estado: Dead)
+  OK   EventBus.player_died se emitió una vez (1)
+  OK   un MECA muerto no recibe más golpes
+  OK   el reinicio espera su delay
+  OK   time_scale vuelve a 1.0 al final de la prueba
+--- Reinicio
+  OK   el nivel pidió reiniciarse una vez (1)
+  OK   Dead es terminal
+RESULTADO: PASS

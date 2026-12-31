@@ -28,13 +28,19 @@ func _ready() -> void:
 ## Toma el próximo paso del ciclo y fija la pausa que sigue. Lo llama el estado Pattern.
 func begin_step() -> EnemyAttackData:
 	var boss := data as HumbabaData
-	var step := boss.steps[step_index]
-	var is_last := step_index == boss.steps.size() - 1
+	var steps := active_steps()
+	var step := steps[step_index]
+	var is_last := step_index == steps.size() - 1
 	pending_long = is_last
 	pending_pause = boss.cycle_pause if is_last else step.pause_after
 	step_started.emit(step_index, step.attack)
 	step_index = 0 if is_last else step_index + 1
 	return step.attack
+
+
+## Ciclo en uso. Los jefes con fases lo sobreescriben.
+func active_steps() -> Array[HumbabaStepData]:
+	return (data as HumbabaData).steps
 
 
 func has_pattern() -> bool:

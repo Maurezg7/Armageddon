@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/olivo.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"olivo"
+title = "Olivo"
+avatar = ExtResource("2")
+ability = "Aceite"
+description = "Despliega un escudo temporal y repara la coraza."
+speed = 0.91
+power = 1.1
+skill_power = 0.36
+tint = Color(0.7255, 0.8588, 0.5137, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Pankration"
+technique = "Golpe de escudo"
+aerial = "Plancha de ónice"
+form_time = 0.91
+form_height = 1.38
+travel = 3.1
+form_damage = 25
+form_width = 4.1
+form_effect = &"guard"
+form_cooldown = 3
+rush_moves = PackedStringArray("frame", "elbow", "drive")
+rush_title = "Encuadre → Codo → Entrada de lucha"

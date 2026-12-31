@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="OgData" format=3]
+
+[ext_resource type="Script" path="res://data/og_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
+
+[sub_resource type="Resource" id="cleave"]
+script = ExtResource("attack")
+id = &"og_cleave"
+damage = 30.0
+active = 0.18
+recovery = 0.9
+track_ratio = 0.5
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.64, 0.11, 0.06, 1)
+telegraph_style = 1
+display_name = "Mandíbula fósil"
+hitbox_offset = Vector3(0, 1.2, -5.0)
+hitbox_size = Vector3(5, 2.4, 8)
+lunge_speed = 0.0
+windup = 1.164
+knockback = 10.0
+
+[sub_resource type="Resource" id="quake"]
+script = ExtResource("attack")
+id = &"og_quake"
+damage = 22.0
+active = 0.2
+recovery = 0.8
+track_ratio = 0.0
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.95, 0.6, 0.1, 1)
+telegraph_style = 1
+display_name = "Fractura mineral"
+hitbox_offset = Vector3(0, 0.32, 0)
+hitbox_size = Vector3(19, 0.64, 14)
+lunge_speed = 0.0
+windup = 1.334
+knockback = 10.0
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+id = &"og_charge"
+damage = 28.0
+active = 0.6
+recovery = 1.1
+track_ratio = 0.85
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.55, 0.1, 0.45, 1)
+telegraph_style = 1
+display_name = "Carga tectónica"
+hitbox_offset = Vector3(0, 1.2, -2.3)
+hitbox_size = Vector3(3.95, 2.4, 3.6)
+lunge_speed = 14.0
+windup = 0.964
+knockback = 10.0
+
+[sub_resource type="Resource" id="p0_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.30
+
+[sub_resource type="Resource" id="p0_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 1.30
+
+[sub_resource type="Resource" id="p0_2"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.30
+
+[sub_resource type="Resource" id="p1_0"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.94
+
+[sub_resource type="Resource" id="p1_1"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.94
+
+[sub_resource type="Resource" id="p1_2"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.94
+
+[sub_resource type="Resource" id="p1_3"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 0.94
+
+[sub_resource type="Resource" id="p2_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.57
+
+[sub_resource type="Resource" id="p2_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.57
+
+[sub_resource type="Resource" id="p2_2"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.57
+
+[sub_resource type="Resource" id="p2_3"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.57
+
+[sub_resource type="Resource" id="art_1"]
+script = ExtResource("art")
+title = "Diente de piedra"
+tint = Color(1.0, 0.8314, 0.3569, 1)
+size = Vector3(4.2, 2.5, 6)
+strokes = PackedVector4Array(0, 0, 45, 0, 0, -6, 45, 0.38)
+warning = 1.6
+damage = 17.0
+push = 14.0
+slow = 0.79
+slow_time = 1.35
+
+[sub_resource type="Resource" id="art_2"]
+script = ExtResource("art")
+title = "Mandíbula del valle"
+tint = Color(1.0, 0.8314, 0.3569, 1)
+size = Vector3(2.6, 3, 13)
+strokes = PackedVector4Array(0, 0, 90, 0, -4, -3, -18, 0.42, 4, -3, 18, 0.42)
+warning = 1.45
+damage = 20.0
+push = 14.0
+slow = 0.79
+slow_time = 1.35
+
+[sub_resource type="Resource" id="art_3"]
+script = ExtResource("art")
+title = "Placas en deriva"
+tint = Color(1.0, 0.8314, 0.3569, 1)
+size = Vector3(3, 0.85, 15)
+strokes = PackedVector4Array(0, 0, 40, 0, -5, 0, 40, 0.35, 5, 0, 40, 0.35, 0, 0, -40, 0.82)
+warning = 1.35
+damage = 23.0
+push = 14.0
+slow = 0.79
+slow_time = 1.35
+
+[resource]
+script = ExtResource("1")
+id = &"og"
+display_name = "CIPACTLI, LA MEMORIA MINERAL"
+max_health = 1080.0
+move_speed = 2.4
+acceleration = 9.0
+turn_speed = 4.0
+aggro_range = 70.0
+stop_distance = 4.0
+stagger_time = 0.0
+opening_delay = 2.0
+cycle_pause = 2.76
+armor_color = Color(0.3176, 0.2667, 0.2275, 1)
+motif = "beast"
+steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])
+phase_two_steps = Array[ExtResource("2")]([SubResource("p1_0"), SubResource("p1_1"), SubResource("p1_2"), SubResource("p1_3")])
+phase_three_steps = Array[ExtResource("2")]([SubResource("p2_0"), SubResource("p2_1"), SubResource("p2_2"), SubResource("p2_3")])
+arts = Array[ExtResource("art")]([SubResource("art_1"), SubResource("art_2"), SubResource("art_3")])
+orbit = 0.12
+spacing = 3.3

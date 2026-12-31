@@ -3,6 +3,8 @@ extends CharacterBody3D
 ## MECA jugable (Adán David). Acá solo viven los datos y utilidades de movimiento;
 ## las acciones (mover, atacar, esquivar) son estados de la StateMachine.
 
+@export var avatar_scene: PackedScene
+
 @export var move_speed := 7.5
 @export var acceleration := 48.0
 @export var deceleration := 60.0
@@ -11,6 +13,10 @@ extends CharacterBody3D
 
 ## Reacciones al daño y a la muerte (balance en data/player/reaction.tres).
 @export var reaction: PlayerReactionData
+## Salto, dash aéreo y caída (data/player/mobility.tres).
+@export var mobility: MobilityData
+## Gracia, Lanza de Belén y ejecuciones (data/skills/divine.tres).
+@export var skills: SkillData
 ## Auto-apuntado de los ataques (data/player/aim_assist.tres).
 @export var aim_assist: AimAssistData
 
@@ -23,6 +29,18 @@ var enemy_registry: EnemyDirector
 @onready var camera_rig: CameraRig = $CameraRig
 @onready var state_machine: StateMachine = $StateMachine
 
+var mech: MechaData = Arsenal.MECAS[0]
+var shield_left := 0.0
+var attack_multiplier := 1.0
+var motion: ActorMotion
+var form_left := 0.0
+var form_used_air := false
+var grace := 0.0
+## Enemigo que se puede ejecutar ahora (null si ninguno).
+var execute_candidate: AIEnemy
+
+var _execute_scan_left := 0.0
+var _execute_marker: Label3D
 var _hurt_iframes_left := 0.0
 var _slow_multiplier := 1.0
 var _slow_left := 0.0
@@ -36,15 +54,64 @@ var _visual_meshes: Array[MeshInstance3D] = []
 
 func _ready() -> void:
 	add_to_group(&"player")
+	skills = skills.duplicate()
+	reaction = reaction.duplicate()
+	mobility = mobility.duplicate()
+	move_speed *= mech.speed
+	attack_multiplier = mech.power
+	hurtbox.blocked.connect(_on_blocked)
+	hitbox.hit_landed.connect(_on_melee_hit)
+	state_machine.state_changed.connect(_sound_state)
 	hitbox.source = self
+	hitbox.hit_landed.connect(func(_hurtbox: Hurtbox) -> void: add_grace(skills.grace_per_hit))
+	EventBus.enemy_died.connect(func(_enemy: Node3D) -> void: add_grace(skills.grace_per_kill))
+	if avatar_scene == null:
+		MechaModel.build($Visual)
+	else:
+		# Cambia solo la presentación. No modifica colisión, cámaras, ataques ni estados.
+		for child in $Visual.get_children():
+			$Visual.remove_child(child)
+			child.free()
+		var model := avatar_scene.instantiate() as Node3D
+		$Visual.add_child(model)
+		motion = ActorMotion.new(model)
+		state_machine.state_changed.connect(_animate_state)
+	_setup_execute_marker()
 	health.health_changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
 	_setup_flash()
 	hurtbox.hit_received.connect(_on_hit_received)
 	_on_health_changed.call_deferred(health.current, health.max_health)
+	add_grace.call_deferred(0.0)
+
+
+func _sound_state(previous: StringName, current: StringName) -> void:
+	if current == &"Execute":
+		Soundscape.cue(&"Attack", 0.72)
+	elif current != &"Hurt" and not (previous == &"Dodge" and current == &"Air"):
+		Soundscape.cue(current)
+
+
+func _animate_state(previous: StringName, current: StringName) -> void:
+	if current == &"Move" and previous in [&"Air", &"Discipline"] and is_on_floor():
+		motion.play(&"land", 0.16 if get_move_input().length_squared() > 0.01 else 0.25, true)
+		return
+	motion.player_state(self, current)
 
 
 func _physics_process(delta: float) -> void:
+	form_left = maxf(0.0, form_left - delta)
+	if is_on_floor() and not state_machine.current_state is DisciplineState:
+		form_used_air = false
+	if motion != null and state_machine.current_state != null:
+		match state_machine.current_state.name:
+			&"Move", &"Air":
+				motion.player_state(self, state_machine.current_state.name)
+	if shield_left > 0.0:
+		shield_left = maxf(0.0, shield_left - delta)
+		if shield_left == 0.0 and _hurt_iframes_left <= 0.0 and state_machine.current_state.name not in [&"Dodge", &"Execute", &"Dead"]:
+			set_invulnerable(false)
+	_update_execute_candidate(delta)
 	if _slow_left > 0.0:
 		_slow_left -= delta
 		_update_slow_tint()
@@ -54,13 +121,70 @@ func _physics_process(delta: float) -> void:
 	if _hurt_iframes_left <= 0.0:
 		# La esquiva y la muerte manejan su propia invulnerabilidad.
 		var current := state_machine.current_state.name
-		if current != &"Dodge" and current != &"Dead":
+		if current not in [&"Dodge", &"Dead", &"Execute"]:
 			set_invulnerable(false)
+
+
+func add_grace(amount: float) -> void:
+	grace = clampf(grace + amount, 0.0, skills.max_grace)
+	EventBus.grace_changed.emit(grace, skills.max_grace)
+
+
+func spend_grace(amount: float) -> void:
+	add_grace(-amount)
+
+
+## Onda expansiva visual (sin daño: el daño lo hace el hitbox).
+func spawn_shockwave(radius: float) -> void:
+	Shockwave.spawn(get_parent(), global_position, radius, Color(1.0, 0.75, 0.3))
+
+
+func _setup_execute_marker() -> void:
+	_execute_marker = Label3D.new()
+	_execute_marker.text = "F"
+	_execute_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_execute_marker.no_depth_test = true
+	_execute_marker.font_size = 120
+	_execute_marker.outline_size = 24
+	_execute_marker.pixel_size = 0.006
+	_execute_marker.modulate = Color(1.0, 0.8, 0.25)
+	_execute_marker.top_level = true
+	_execute_marker.visible = false
+	add_child(_execute_marker)
+
+
+## Recorre el registro 10 veces por segundo (no por frame). Los jefes no se ejecutan.
+func _update_execute_candidate(delta: float) -> void:
+	_execute_scan_left -= delta
+	if _execute_scan_left <= 0.0:
+		_execute_scan_left = 0.1
+		execute_candidate = find_execute_target()
+	var shown := is_instance_valid(execute_candidate) and not execute_candidate.health.is_dead()
+	_execute_marker.visible = shown
+	if shown:
+		_execute_marker.global_position = execute_candidate.global_position + Vector3.UP * 2.7
+
+
+func find_execute_target() -> AIEnemy:
+	if enemy_registry == null:
+		return null
+	var best: AIEnemy = null
+	var best_sq := skills.execute_range * skills.execute_range
+	for enemy in enemy_registry.enemies:
+		if enemy is Humbaba or enemy.health.is_dead():
+			continue
+		if enemy.health.current > enemy.health.max_health * skills.execute_threshold:
+			continue
+		var distance_sq := global_position.distance_squared_to(enemy.global_position)
+		if distance_sq <= best_sq:
+			best_sq = distance_sq
+			best = enemy
+	return best
 
 
 ## Único punto de escritura de la invulnerabilidad del MECA. Los estados no tocan el hurtbox.
 func set_invulnerable(value: bool) -> void:
-	hurtbox.invulnerable = value
+	hurtbox.invulnerable = value or shield_left > 0.0
 
 
 func is_invulnerable() -> bool:
@@ -122,7 +246,7 @@ func _setup_flash() -> void:
 	_slow_material = StandardMaterial3D.new()
 	_slow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_slow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	for child in $Visual.get_children():
+	for child in $Visual.find_children("*", "MeshInstance3D", true, false):
 		var mesh := child as MeshInstance3D
 		if mesh != null:
 			_visual_meshes.append(mesh)
@@ -224,3 +348,33 @@ func _on_hit_received(incoming: Hitbox) -> void:
 
 func _on_health_changed(current: float, max_value: float) -> void:
 	EventBus.player_health_changed.emit(current, max_value)
+
+
+func _on_blocked(incoming: Hitbox) -> void:
+	var dodge := state_machine.current_state as DodgeState
+	var enemy := incoming.source as AIEnemy
+	if dodge == null or enemy == null or not dodge.consume_parry():
+		return
+	if not enemy is Humbaba:
+		enemy.stun(reaction.parry_stun)
+	add_grace(reaction.parry_grace)
+	spawn_shockwave(2.5)
+	EventBus.hitstop_requested.emit(0.08)
+	EventBus.banner_requested.emit("DESVÍO PERFECTO", "+%d Gracia" % int(reaction.parry_grace))
+
+
+func _on_melee_hit(zone: Hurtbox) -> void:
+	var enemy := zone.owner as AIEnemy
+	if enemy == null or enemy is Humbaba or enemy.health.is_dead():
+		return
+	var state := state_machine.current_state
+	if state is AttackState and (state as AttackState).rush_move in ["trip", "drive"]:
+		enemy.stun(0.95)
+	elif state is AttackState and (state as AttackState).rush_move in ["upper", "knee"]:
+		enemy.launch(mobility.launch_velocity * 0.85)
+		(state as AttackState).can_follow = true
+	elif state is AttackState and (state as AttackState).current_attack.id == &"heavy_1":
+		enemy.launch(mobility.launch_velocity)
+		(state as AttackState).can_follow = true
+	elif state is AirState:
+		enemy.launch(mobility.aerial_lift)

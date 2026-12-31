@@ -1,0 +1,67 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OK   checkpoint 0
+OK   datos: neo_babylon
+OK   paisaje: babel
+OK   peligro del frente: neo_babylon
+OK   MECA GLB con cinco lotes
+OK   jefe: OG, REY DE BASÁN
+OK   todas las oleadas: neo_babylon
+OK   checkpoint 1
+OK   datos: mesopotamia
+OK   paisaje: storm
+OK   peligro del frente: mesopotamia
+OK   MECA GLB con cinco lotes
+OK   jefe: PAZUZU, EL VIENTO CAUTIVO
+OK   todas las oleadas: mesopotamia
+OK   checkpoint 2
+OK   datos: egipto
+OK   paisaje: obelisk
+OK   peligro del frente: egipto
+OK   MECA GLB con cinco lotes
+OK   jefe: APOFIS, LA SOMBRA DEL ECLIPSE
+OK   todas las oleadas: egipto
+OK   checkpoint 3
+OK   datos: grecia
+OK   paisaje: forge
+OK   peligro del frente: grecia
+OK   MECA GLB con cinco lotes
+OK   jefe: TIFÓN, EL CORAZÓN DE BRONCE
+OK   todas las oleadas: grecia
+OK   checkpoint 4
+OK   datos: norte
+OK   paisaje: fjord
+OK   peligro del frente: norte
+OK   MECA GLB con cinco lotes
+OK   jefe: SURT, LA BRASA DEL FIORDO
+OK   todas las oleadas: norte
+OK   checkpoint 5
+OK   datos: japon
+OK   paisaje: gates
+OK   peligro del frente: japon
+OK   MECA GLB con cinco lotes
+OK   jefe: SHUTEN, EL GUARDIÁN DE LAS VOCES
+OK   todas las oleadas: japon
+OK   checkpoint 6
+OK   datos: india
+OK   paisaje: dam
+OK   peligro del frente: india
+OK   MECA GLB con cinco lotes
+OK   jefe: VRITRA, EL MURO VIVIENTE
+OK   todas las oleadas: india
+OK   checkpoint 7
+OK   datos: americas
+OK   paisaje: terraces
+OK   peligro del frente: americas
+OK   MECA GLB con cinco lotes
+OK   jefe: CIPACTLI, LA MEMORIA MINERAL
+OK   todas las oleadas: americas
+OK   checkpoint 8
+OK   datos: hermon
+OK   paisaje: hermon
+OK   peligro del frente: hermon
+OK   MECA GLB con cinco lotes
+OK   jefe: EL REACTOR DE SEMYAZA Y AZAZEL
+OK   todas las oleadas: hermon
+OK   epílogo desbloqueado
+CAMPAÑA: PASS

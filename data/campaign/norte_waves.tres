@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SurvivalData" format=3]
+
+[ext_resource type="Script" path="res://data/survival_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/wave_data.gd" id="2"]
+
+[sub_resource type="Resource" id="w0"]
+script = ExtResource("2")
+title = "RUPTURA 1"
+subtitle = "Contén la vanguardia"
+soldiers = 5
+onis = 2
+humbabas = 1
+bosses = 0
+
+[sub_resource type="Resource" id="w1"]
+script = ExtResource("2")
+title = "RUPTURA 2"
+subtitle = "Neutraliza las élites"
+soldiers = 6
+onis = 3
+humbabas = 0
+bosses = 0
+
+[sub_resource type="Resource" id="w2"]
+script = ExtResource("2")
+title = "GUARDIÁN"
+subtitle = "Surt, la brasa del fiordo"
+soldiers = 0
+onis = 0
+humbabas = 0
+bosses = 1
+
+[resource]
+script = ExtResource("1")
+waves = Array[ExtResource("2")]([SubResource("w0"), SubResource("w1"), SubResource("w2")])
+heal_between_waves = 60.0
+between_waves = 4.0

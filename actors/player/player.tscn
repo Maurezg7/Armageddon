@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="Script" path="res://actors/player/player.gd" id="1_k67x5"]
 [ext_resource type="Script" path="res://components/health_component.gd" id="2_12xki"]
@@ -12,12 +12,21 @@
 [ext_resource type="Resource" path="res://data/attacks/light_2.tres" id="10_lj3dd"]
 [ext_resource type="Resource" path="res://data/attacks/light_3.tres" id="11_nsxbo"]
 [ext_resource type="Resource" path="res://data/attacks/heavy_1.tres" id="12_yeioo"]
+[ext_resource type="Script" path="res://actors/player/states/discipline_state.gd" id="martial"]
 [ext_resource type="Script" path="res://actors/player/states/dodge_state.gd" id="13_qct7d"]
 [ext_resource type="Script" path="res://actors/player/camera_rig.gd" id="14_2vokq"]
 [ext_resource type="Script" path="res://actors/player/states/hurt_state.gd" id="15_hurt"]
 [ext_resource type="Script" path="res://actors/player/states/dead_state.gd" id="16_dead"]
 [ext_resource type="Resource" path="res://data/player/reaction.tres" id="17_react"]
 [ext_resource type="Resource" path="res://data/player/aim_assist.tres" id="18_aim"]
+
+[ext_resource type="Resource" path="res://data/player/mobility.tres" id="19_mob"]
+[ext_resource type="Resource" path="res://data/skills/divine.tres" id="20_skill"]
+[ext_resource type="Resource" path="res://data/attacks/air_slam.tres" id="21_slam"]
+[ext_resource type="Script" path="res://actors/player/states/air_state.gd" id="22_air"]
+[ext_resource type="Script" path="res://actors/player/states/plunge_state.gd" id="23_plunge"]
+[ext_resource type="Script" path="res://actors/player/states/lance_state.gd" id="24_lance"]
+[ext_resource type="Script" path="res://actors/player/states/execute_state.gd" id="25_exec"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tpopl"]
 radius = 0.45
@@ -110,6 +119,8 @@ collision_mask = 5
 script = ExtResource("1_k67x5")
 reaction = ExtResource("17_react")
 aim_assist = ExtResource("18_aim")
+mobility = ExtResource("19_mob")
+skills = ExtResource("20_skill")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
@@ -197,6 +208,9 @@ script = ExtResource("6_dqf5y")
 script = ExtResource("7_otn2r")
 attacks = Array[ExtResource("8_ctwkf")]([ExtResource("9_icg72"), ExtResource("10_lj3dd"), ExtResource("11_nsxbo"), ExtResource("12_yeioo")])
 
+[node name="Discipline" type="Node" parent="StateMachine"]
+script = ExtResource("martial")
+
 [node name="Dodge" type="Node" parent="StateMachine"]
 script = ExtResource("13_qct7d")
 
@@ -205,6 +219,19 @@ script = ExtResource("15_hurt")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("16_dead")
+
+[node name="Air" type="Node" parent="StateMachine"]
+script = ExtResource("22_air")
+
+[node name="Plunge" type="Node" parent="StateMachine"]
+script = ExtResource("23_plunge")
+attack = ExtResource("21_slam")
+
+[node name="Lance" type="Node" parent="StateMachine"]
+script = ExtResource("24_lance")
+
+[node name="Execute" type="Node" parent="StateMachine"]
+script = ExtResource("25_exec")
 
 [node name="CameraRig" type="Node3D" parent="."]
 script = ExtResource("14_2vokq")

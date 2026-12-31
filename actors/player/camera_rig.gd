@@ -24,6 +24,7 @@ var _shake_strength := 0.0
 
 
 func _ready() -> void:
+	mouse_sensitivity = Soundscape.sensitivity
 	top_level = true
 	if target == null:
 		target = get_parent() as Node3D
@@ -95,6 +96,8 @@ func _set_captured(value: bool) -> void:
 
 
 func _on_shake_requested(strength: float, duration: float) -> void:
+	if not Soundscape.shake:
+		return
 	_shake_strength = maxf(_shake_strength * clampf(_shake_time / _shake_duration, 0.0, 1.0), strength)
 	_shake_duration = maxf(duration, 0.01)
 	_shake_time = _shake_duration

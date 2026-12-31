@@ -5,12 +5,17 @@ extends BaseEnemy
 
 @export var data: EnemyData
 
+var mark_left := 0.0
+var _unmarked_color: Color
+var motion: ActorMotion
+var footwork := EnemyFootwork.new()
 var target: Node3D
 var director: EnemyDirector
 ## Sentido en el que circula alrededor del MECA mientras espera (1 o -1).
 var circle_sign := 1.0
 ## Fichas de ataque (las reparte el EnemyDirector).
 var has_token := false
+var wait_radius := 0.0
 var wants_token := false
 var wait_since_msec := 0
 var token_granted_msec := 0
@@ -40,14 +45,31 @@ func _ready() -> void:
 	hitbox.broadcast_feedback = false
 	circle_sign = 1.0 if randf() < 0.5 else -1.0
 	_setup_ground_marker()
+	motion = EnemyModel.build(visual, _material, data)
+	_unmarked_color = _material.albedo_color
+	state_machine.state_changed.connect(_animate_state)
 	# Diferido: el EnemyDirector ya terminó su _ready y está escuchando.
 	_announce.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
+	if mark_left > 0.0:
+		mark_left = maxf(0.0, mark_left - delta)
+		if mark_left == 0.0:
+			set_mark(false)
 	if _alive and director != null and apply_separation:
 		separation = separation.move_toward(separation_goal, director.data.separation_response * delta)
 	super._physics_process(delta)
+	if _alive:
+		footwork.update(self, delta)
+
+
+func _animate_state(_previous: StringName, current: StringName) -> void:
+	match current:
+		&"Hurt":
+			motion.play(&"hurt", data.stagger_time, true)
+		&"Dead":
+			motion.play(&"dead", 0.30)
 
 
 ## Devuelve la ficha de ataque (si la tiene) y deja de pedirla. Es idempotente.
@@ -172,14 +194,16 @@ func _on_attack_started(_attack: EnemyAttackData) -> void:
 func show_ground_marker(attack: EnemyAttackData, amount: float) -> void:
 	if ground_marker == null:
 		return
+	var charge := attack.id == &"og_charge"
 	if not ground_marker.visible:
-		(ground_marker.mesh as BoxMesh).size = Vector3(attack.hitbox_size.x, 0.02, attack.hitbox_size.z)
-		ground_marker.position = Vector3(attack.hitbox_offset.x, 0.04, attack.hitbox_offset.z)
+		var travel := attack.lunge_speed * attack.active if charge else 0.0
+		(ground_marker.mesh as BoxMesh).size = Vector3(attack.hitbox_size.x, 0.02, attack.hitbox_size.z + travel)
+		ground_marker.position = Vector3(attack.hitbox_offset.x, 0.04, attack.hitbox_offset.z - travel * .5)
 		ground_marker.visible = true
 	var color := attack.telegraph_color
 	color.a = lerpf(0.15, 0.75, amount)
 	_marker_material.albedo_color = color
-	ground_marker.scale = Vector3.ONE * lerpf(0.6, 1.0, amount)
+	ground_marker.scale = Vector3.ONE if charge else Vector3.ONE * lerpf(0.6, 1.0, amount)
 
 
 func hide_ground_marker() -> void:
@@ -217,3 +241,24 @@ func _on_died() -> void:
 	await super._on_died()
 	if respawn_delay <= 0.0:
 		queue_free()
+
+
+func launch(speed: float) -> void:
+	_knockback = Vector3.ZERO
+	velocity.y = maxf(velocity.y, speed)
+	stun(2.0 * speed / gravity)
+
+
+func push(impulse: Vector3) -> void:
+	_knockback = impulse
+
+
+func stun(duration: float) -> void:
+	state_machine.transition_to(&"Hurt", {"duration": duration})
+
+
+func set_mark(active: bool) -> void:
+	hurtbox.incoming_multiplier = 1.6 if active else 1.0
+	var color := Color(1.0, .46, .21) if active else _unmarked_color
+	color.a = _material.albedo_color.a
+	_material.albedo_color = color

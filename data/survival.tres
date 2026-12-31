@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="SurvivalData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://data/survival_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/wave_data.gd" id="2"]
+
+[sub_resource type="Resource" id="w0"]
+script = ExtResource("2")
+title = "PRIMER SELLO"
+subtitle = "El caballo blanco: la conquista"
+soldiers = 4
+onis = 0
+humbabas = 0
+bosses = 0
+
+[sub_resource type="Resource" id="w1"]
+script = ExtResource("2")
+title = "SEGUNDO SELLO"
+subtitle = "El caballo rojo: la guerra"
+soldiers = 7
+onis = 0
+humbabas = 0
+bosses = 0
+
+[sub_resource type="Resource" id="w2"]
+script = ExtResource("2")
+title = "TERCER SELLO"
+subtitle = "El caballo negro: el hambre"
+soldiers = 6
+onis = 2
+humbabas = 0
+bosses = 0
+
+[sub_resource type="Resource" id="w3"]
+script = ExtResource("2")
+title = "CUARTO SELLO"
+subtitle = "El caballo pálido: la muerte"
+soldiers = 6
+onis = 4
+humbabas = 0
+bosses = 0
+
+[sub_resource type="Resource" id="w4"]
+script = ExtResource("2")
+title = "QUINTO SELLO"
+subtitle = "Las almas bajo el altar"
+soldiers = 8
+onis = 3
+humbabas = 1
+bosses = 0
+
+[sub_resource type="Resource" id="w5"]
+script = ExtResource("2")
+title = "SEXTO SELLO"
+subtitle = "El sol se vuelve negro"
+soldiers = 10
+onis = 5
+humbabas = 1
+bosses = 0
+
+[sub_resource type="Resource" id="w6"]
+script = ExtResource("2")
+title = "SÉPTIMO SELLO"
+subtitle = "Og, rey de Basán"
+soldiers = 0
+onis = 0
+humbabas = 0
+bosses = 1
+
+[resource]
+script = ExtResource("1")
+waves = Array[ExtResource("2")]([SubResource("w0"), SubResource("w1"), SubResource("w2"), SubResource("w3"), SubResource("w4"), SubResource("w5"), SubResource("w6")])

@@ -13,14 +13,20 @@ func physics_update(delta: float) -> void:
 	if has_input:
 		player.turn_toward(dir.normalized(), delta)
 	player.move_and_slide()
+	# Caída desde una cornisa: conserva el doble salto y el dash.
+	if not player.is_on_floor() and player.velocity.y < -4.0:
+		machine.transition_to(&"Air")
 
 
 func handle_input(event: InputEvent) -> void:
 	if not player.is_input_enabled():
 		return
+	if try_discipline(event):
+		return
 	if event.is_action_pressed(&"attack_light"):
-		machine.transition_to(&"Attack", {"attack_id": &"light_1"})
+		var running := Vector2(player.velocity.x, player.velocity.z).length() > player.move_speed * 0.68
+		machine.transition_to(&"Attack", {"attack_id": &"light_1", "rush": running})
 	elif event.is_action_pressed(&"attack_heavy"):
 		machine.transition_to(&"Attack", {"attack_id": &"heavy_1"})
-	else:
+	elif not try_start_jump(event) and not try_divine(event):
 		try_start_dodge(event)

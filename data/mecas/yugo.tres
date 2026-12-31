@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/yugo.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"yugo"
+title = "Yugo"
+avatar = ExtResource("2")
+ability = "Ruptura"
+description = "Aplasta todo a corta distancia."
+speed = 0.84
+power = 1.22
+skill_power = 1.6
+tint = Color(1.0, 0.7451, 0.3294, 1)
+radius = 5
+duration = 3.0
+impulse = 16
+discipline = "Shuai jiao"
+technique = "Vuelco de hierro"
+aerial = "Martillo orbital"
+form_time = 1.02
+form_height = 1.9
+travel = 3.2
+form_damage = 42
+form_width = 4.6
+form_effect = &"stun"
+form_cooldown = 3.5
+rush_moves = PackedStringArray("body", "hook", "drive")
+rush_title = "Golpe al cuerpo → Gancho → Entrada de lucha"

@@ -21,3 +21,6 @@ dodge_duration = 0.3
 dodge_speed = 18.0
 dodge_invulnerable_time = 0.22
 dodge_cooldown = 0.5
+parry_window = 0.09
+parry_stun = 1.1
+parry_grace = 16.0

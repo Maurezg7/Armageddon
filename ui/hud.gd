@@ -1,27 +1,88 @@
 class_name Hud
 extends CanvasLayer
-## HUD mínimo de la Fase 1: integridad del MECA, FPS y contador de enemigos.
+## HUD: integridad, Gracia, jefe, anuncios de oleada y contador.
 
 @onready var _health_bar: ProgressBar = $HealthBar
 @onready var _health_label: Label = $HealthLabel
 @onready var _debug_label: Label = $DebugLabel
 
+var fighter: Player
+var _form_label: Label
+var _last_form := -1
+var _last_air := false
+var ability := "Lanza de Belén"
 var _kills := 0
 var _enemies_alive := 0
+var _displayed_fps := -1
+var _debug_dirty := true
+var _grace_bar: ProgressBar
+var _grace_label: Label
+var _boss_bar: ProgressBar
+var _boss_label: Label
+var _art_label: Label
+var _title: Label
+var _subtitle: Label
+var _banner: VBoxContainer
+var _banner_tween: Tween
 
 
 func _ready() -> void:
+	_build_grace()
+	_form_label = _label(16)
+	_form_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_form_label.offset_left = 32
+	_form_label.offset_top = -121
+	_form_label.hide()
+	_build_boss()
+	_build_banner()
 	EventBus.player_health_changed.connect(_on_player_health_changed)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.enemies_alive_changed.connect(_on_enemies_alive_changed)
+	EventBus.grace_changed.connect(_on_grace_changed)
+	EventBus.boss_health_changed.connect(_on_boss_health_changed)
+	EventBus.banner_requested.connect(show_banner)
+	EventBus.guardian_art.connect(_show_art)
 
 
 func _process(_delta: float) -> void:
+	if is_instance_valid(fighter):
+		var tenth := ceili(fighter.form_left * 10.0)
+		var state := fighter.state_machine.current_state
+		var aerial: bool = state is AirState or (state is DisciplineState and (state as DisciplineState).aerial)
+		if tenth != _last_form or _last_air != aerial:
+			_last_form = tenth
+			_last_air = aerial
+			var skill := fighter.mech.aerial if aerial else fighter.mech.technique
+			var wait := "   ·   %.1f s" % (tenth * 0.1) if tenth > 0 else ""
+			if aerial and fighter.form_used_air and tenth == 0:
+				wait = "   ·   Aterrizá"
+			_form_label.text = "[E]  " + skill + wait
+			_form_label.modulate = Color.WHITE if wait.is_empty() else Color(0.76, 0.81, 0.88)
+			_form_label.show()
+	var fps := Engine.get_frames_per_second()
+	if fps == _displayed_fps and not _debug_dirty:
+		return
+	_displayed_fps = fps
+	_debug_dirty = false
 	_debug_label.text = "FPS %d   ·   Enemigos: %d   ·   Eliminados: %d" % [
-		Engine.get_frames_per_second(),
+		fps,
 		_enemies_alive,
 		_kills,
 	]
+
+
+func show_banner(title: String, subtitle: String) -> void:
+	if _art_label.visible:
+		return
+	_title.text = title
+	_subtitle.text = subtitle
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	_banner.modulate.a = 0.0
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(_banner, "modulate:a", 1.0, 0.25)
+	_banner_tween.tween_interval(2.2)
+	_banner_tween.tween_property(_banner, "modulate:a", 0.0, 0.6)
 
 
 func _on_player_health_changed(current: float, max_value: float) -> void:
@@ -30,9 +91,115 @@ func _on_player_health_changed(current: float, max_value: float) -> void:
 	_health_label.text = "INTEGRIDAD   %d / %d" % [int(current), int(max_value)]
 
 
+func _on_grace_changed(current: float, max_value: float) -> void:
+	_grace_bar.max_value = max_value
+	_grace_bar.value = current
+	_grace_label.text = "GRACIA   %d / %d   [Q] %s" % [int(current), int(max_value), ability]
+
+
+func _on_boss_health_changed(boss_name: String, current: float, max_value: float) -> void:
+	_boss_bar.max_value = max_value
+	_boss_bar.value = current
+	_boss_label.text = boss_name
+	_boss_bar.visible = current > 0.0
+	_boss_label.visible = current > 0.0
+
+
 func _on_enemies_alive_changed(count: int) -> void:
 	_enemies_alive = count
+	_debug_dirty = true
 
 
 func _on_enemy_died(_enemy: Node3D) -> void:
 	_kills += 1
+	_debug_dirty = true
+
+
+func _build_grace() -> void:
+	_grace_bar = _bar(Color(0.55, 0.8, 1.0))
+	_grace_bar.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_grace_bar.position = Vector2.ZERO
+	_grace_bar.offset_left = 32.0
+	_grace_bar.offset_right = 332.0
+	_grace_bar.offset_top = -30.0
+	_grace_bar.offset_bottom = -18.0
+	_grace_label = _label(13)
+	_grace_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_grace_label.offset_left = 342.0
+	_grace_label.offset_top = -34.0
+	_grace_label.offset_right = 700.0
+	_grace_label.offset_bottom = -14.0
+
+
+func _build_boss() -> void:
+	_boss_bar = _bar(Color(0.64, 0.11, 0.06))
+	_boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_boss_bar.offset_left = -320.0
+	_boss_bar.offset_right = 320.0
+	_boss_bar.offset_top = 52.0
+	_boss_bar.offset_bottom = 70.0
+	_boss_label = _label(20)
+	_boss_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_boss_label.offset_left = -320.0
+	_boss_label.offset_right = 320.0
+	_boss_label.offset_top = 22.0
+	_boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_art_label = _label(17)
+	_art_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_art_label.offset_left = -390.0
+	_art_label.offset_right = 390.0
+	_art_label.offset_top = 76.0
+	_art_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_art_label.hide()
+	_boss_bar.visible = false
+	_boss_label.visible = false
+
+
+func _show_art(title: String, hint: String) -> void:
+	_art_label.visible = not title.is_empty()
+	if _art_label.visible:
+		if _banner_tween != null and _banner_tween.is_valid():
+			_banner_tween.kill()
+		_banner.modulate.a = 0.0
+	_art_label.text = title.to_upper() + "    /    " + hint
+
+
+func _build_banner() -> void:
+	_banner = VBoxContainer.new()
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_banner)
+	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner.offset_left = -500.0
+	_banner.offset_right = 500.0
+	_banner.offset_top = 110.0
+	_title = _label(46, _banner)
+	_subtitle = _label(20, _banner)
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.modulate.a = 0.0
+
+
+func _bar(color: Color) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.07, 0.04, 0.04, 0.85)
+	back.border_color = Color(0.72, 0.53, 0.18)
+	back.set_border_width_all(1)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = color
+	bar.add_theme_stylebox_override(&"background", back)
+	bar.add_theme_stylebox_override(&"fill", fill)
+	add_child(bar)
+	return bar
+
+
+func _label(size: int, parent: Node = self) -> Label:
+	var label := Label.new()
+	label.add_theme_font_size_override(&"font_size", size)
+	label.add_theme_color_override(&"font_color", Color(0.93, 0.84, 0.6))
+	label.add_theme_color_override(&"font_outline_color", Color(0.05, 0.0, 0.0))
+	label.add_theme_constant_override(&"outline_size", 6)
+	parent.add_child(label)
+	return label

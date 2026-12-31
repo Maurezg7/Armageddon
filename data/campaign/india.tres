@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/india_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/india_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/india_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"india"
+title = "Río de Vritra · El precio del agua"
+briefing = "Yugo y Arquero protegen una represa que controla miles de refugios. Vritra concentra la fuerza de la crecida en una armadura artificial."
+objective = "Abre espacio entre las tropas y neutraliza el núcleo."
+debriefing = "Yugo y Arquero descubren que las señales de los siete frentes convergen bajo Hermón. Una voz ofrece a Adán una victoria inmediata si entrega la red; él la rechaza sin consultar el precio."
+allies = "Yugo · Arquero"
+landmark = "dam"
+sky_color = Color(0.0706, 0.1490, 0.1725, 1)
+horizon_color = Color(0.3137, 0.4863, 0.4863, 1)
+stone_color = Color(0.2039, 0.2941, 0.2863, 1)
+accent_color = Color(0.4706, 0.8431, 0.7529, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(-17, 0, -15, 5, 1.6, 11, -17, 0, 0, 5, 1.6, 11, -17, 0, 15, 5, 1.6, 11, 17, 0, -15, 5, 1.6, 11, 17, 0, 0, 5, 1.6, 11, 17, 0, 15, 5, 1.6, 11)
+radio = "DAMI    Llegamos tarde al agua.\nARUN    Pero no a quienes todavía esperan."

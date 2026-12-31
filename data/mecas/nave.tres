@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/nave.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"nave"
+title = "Nave"
+avatar = ExtResource("2")
+ability = "Andanada"
+description = "Dispara tres arpones en abanico."
+speed = 1
+power = 1
+skill_power = 0.68
+tint = Color(0.4863, 0.851, 1.0, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Sōjutsu"
+technique = "Rueda de arpón"
+aerial = "Estocada giratoria"
+form_time = 0.84
+form_height = 1.68
+travel = 5.6
+form_damage = 31
+form_width = 3
+form_effect = &"pierce"
+form_cooldown = 2.4
+rush_moves = PackedStringArray("front", "jab", "cross")
+rush_title = "Patada frontal → Jab → Directo"

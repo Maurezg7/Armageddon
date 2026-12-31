@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/gacela.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gacela"
+title = "Gacela"
+avatar = ExtResource("2")
+ability = "Mensajera"
+description = "Recarga los saltos y dispara dos haces."
+speed = 1.15
+power = 0.88
+skill_power = 0.77
+tint = Color(0.7608, 0.9686, 0.4745, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Taekwondo"
+technique = "Talón descendente"
+aerial = "Patada tornado"
+form_time = 0.74
+form_height = 2.05
+travel = 5.1
+form_damage = 29
+form_width = 3.3
+form_effect = &"launch"
+form_cooldown = 1.95
+rush_moves = PackedStringArray("side", "cross", "spin")
+rush_title = "Patada lateral → Directo → Patada giratoria"

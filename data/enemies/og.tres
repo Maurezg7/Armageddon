@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="OgData" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://data/og_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/og_cleave.tres" id="cleave"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/og_quake.tres" id="quake"]
+[ext_resource type="Resource" path="res://data/enemy_attacks/og_charge.tres" id="charge"]
+
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("2")
+attack = ExtResource("cleave")
+pause_after = 1.3
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("2")
+attack = ExtResource("quake")
+pause_after = 1.3
+
+[sub_resource type="Resource" id="b1"]
+script = ExtResource("2")
+attack = ExtResource("charge")
+pause_after = 1.0
+
+[sub_resource type="Resource" id="b2"]
+script = ExtResource("2")
+attack = ExtResource("cleave")
+pause_after = 0.8
+
+[sub_resource type="Resource" id="b3"]
+script = ExtResource("2")
+attack = ExtResource("quake")
+pause_after = 1.0
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+attack = ExtResource("quake")
+pause_after = 0.5
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+attack = ExtResource("charge")
+pause_after = 0.6
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+attack = ExtResource("quake")
+pause_after = 0.5
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+attack = ExtResource("cleave")
+pause_after = 0.6
+
+[sub_resource type="Resource" id="art_1"]
+script = ExtResource("art")
+title = "La vara del rey"
+tint = Color(1.0, 0.6157, 0.2235, 1)
+size = Vector3(4, 0.74, 18)
+strokes = PackedVector4Array(0, 0, 0, 0)
+warning = 1.6
+damage = 17.0
+push = 0.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_2"]
+script = ExtResource("art")
+title = "Puertas de Basán"
+tint = Color(1.0, 0.6157, 0.2235, 1)
+size = Vector3(3, 2.6, 16)
+strokes = PackedVector4Array(0, 0, 0, 0, -5, 0, 0, 0.42, 5, 0, 0, 0.42)
+warning = 1.45
+damage = 20.0
+push = 0.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_3"]
+script = ExtResource("art")
+title = "Corona quebrada"
+tint = Color(1.0, 0.6157, 0.2235, 1)
+size = Vector3(2.6, 0.75, 24)
+strokes = PackedVector4Array(0, 0, 0.0, 0.0, 0, 0, 45.0, 0.18, 0, 0, 90.0, 0.36, 0, 0, 135.0, 0.54)
+warning = 1.35
+damage = 23.0
+push = 0.0
+slow = 1
+slow_time = 0.0
+
+[resource]
+script = ExtResource("1")
+id = &"og"
+display_name = "OG, REY DE BASÁN"
+max_health = 1200.0
+move_speed = 2.4
+acceleration = 9.0
+turn_speed = 4.0
+aggro_range = 70.0
+stop_distance = 4.0
+stagger_time = 0.0
+opening_delay = 2.0
+cycle_pause = 3.0
+steps = Array[ExtResource("2")]([SubResource("a1"), SubResource("a2")])
+phase_two_steps = Array[ExtResource("2")]([SubResource("b1"), SubResource("b2"), SubResource("b3")])
+phase_three_steps = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4")])
+arts = Array[ExtResource("art")]([SubResource("art_1"), SubResource("art_2"), SubResource("art_3")])
+orbit = 0.39
+spacing = 3.5

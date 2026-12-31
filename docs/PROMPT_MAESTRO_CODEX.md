@@ -1,0 +1,9 @@
+# Prompt para continuar ARMAGEDDON en Codex o Claude Code
+
+Actuá como equipo senior de producción de videojuego para ARMAGEDDON, hack and slash 3D original en Godot 4.x. No generes un proyecto nuevo: trabajá sobre este repositorio, leé AGENTS.md y CLAUDE.md antes de cambiar archivos. Cargá la skill .agents/skills/armageddon-production/SKILL.md y el perfil local de .claude/agents correspondiente a la tarea. Consultá docs/PLAN_PRODUCCION.md, docs/GUION_CAMPANA.md, docs/DIRECCION_ARTISTICA.md, docs/PERSONAJES.md y docs/NIVELES_Y_MISIONES.md.
+
+Objetivo: convertir el prototipo de nueve capítulos en un videojuego realmente terminado, iterando una feature pequeña y verificada por PR. Mantener la estética tecnoarqueología sacra de los conceptos originales de art/concepts; conservar la narrativa canónica y los 12 MECAS. Mantener renderer GL Compatibility y el combate existente basado en StateMachine, EventBus y recursos .tres. Distinguir conceptos, placeholders y arte de producción. No copiar franquicias ni descargar assets sin licencia; verificar cada fuente en docs/REFERENCIAS_PROFESIONALES.md y fijar versión antes de instalar.
+
+Primera tarea: identificar el primer gate pendiente del roadmap. Proponer plan de archivos, prueba y riesgos, y ejecutar solamente ese gate. No comenzar el siguiente si el anterior falla. Si falta un recurso externo o decisión de autoría, detenerse e indicar exactamente cuál. Agregar tests que fallen antes del comportamiento nuevo y pasen después. Ejecutar import, smoke, feature y campaign. En cada entrega incluí: qué cambió, evidencia, screenshots si disponibles, qué no verificaste, y siguiente gate. Mantener PRs revisables y no publicar ni fusionar sin autorización.
+
+No prometer 60 FPS sin mediciones en GPU real. No declarar terminado ningún guardián si todavía comparte malla o patrón provisional ni declarar jugables los MECAS que no estén implementados.

@@ -22,18 +22,17 @@ func physics_update(delta: float) -> void:
 	enemy.queue_for_token()
 	var dir := enemy.flat_direction_to_target()
 	enemy.turn_toward(dir, delta)
-	var wait := enemy.director.data.wait_distance
+	var wait := maxf(enemy.wait_radius, enemy.director.data.wait_distance)
 	var tolerance := enemy.director.data.wait_tolerance
 	var dist := sqrt(distance_sq)
-	var goal := Vector3.ZERO
-	if dist > wait + tolerance:
-		goal = dir * data.move_speed
-	elif dist < wait - tolerance:
-		goal = -dir * data.move_speed * 0.6
-	else:
-		goal = Vector3(-dir.z, 0.0, dir.x) * enemy.circle_sign * data.move_speed * data.circle_speed_ratio
-	enemy.move_velocity.x = move_toward(enemy.move_velocity.x, goal.x, data.acceleration * delta)
-	enemy.move_velocity.z = move_toward(enemy.move_velocity.z, goal.z, data.acceleration * delta)
+	var side := Vector3(-dir.z, 0.0, dir.x) * enemy.circle_sign
+	var error := (dist - wait) / maxf(tolerance, .1)
+	var radial := clampf(error * .83, -.72, 1.0)
+	var orbit := data.circle_speed_ratio * clampf(1.18 - absf(error) * .32, .10, 1.0)
+	if enemy is Oni:
+		orbit *= 1.35 if (enemy as Oni).is_cloaked() else 1.08
+	var goal := (dir * radial + side * orbit).limit_length() * data.move_speed
+	enemy.footwork.steer(enemy, goal, delta)
 
 
 func _decelerate(delta: float) -> void:

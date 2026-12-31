@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/lobo.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"lobo"
+title = "Lobo"
+avatar = ExtResource("2")
+ability = "Aullido"
+description = "Marca a los rivales para que reciban más daño."
+speed = 1.11
+power = 0.93
+skill_power = 0.59
+tint = Color(0.9843, 0.6314, 0.4157, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Boxeo"
+technique = "Gancho en giro"
+aerial = "Zarpazo mortal"
+form_time = 0.69
+form_height = 1.55
+travel = 4.7
+form_damage = 17
+form_width = 3.4
+form_effect = &"double"
+form_cooldown = 1.9
+rush_moves = PackedStringArray("body", "cross", "upper")
+rush_title = "Golpe al cuerpo → Directo → Uppercut"

@@ -15,6 +15,7 @@ var holders: Array[AIEnemy] = []
 
 var _assign_timer := 0.0
 var _separation_timer := 0.0
+var _crowded := false
 var _grid := {}
 var _next := PackedInt32Array()
 
@@ -29,6 +30,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if enemies.is_empty():
 		return
+	if _crowded != (enemies.size() >= data.crowd_threshold):
+		_crowded = not _crowded
+		for member in enemies:
+			_set_crowd_collision(member)
 	_assign_timer -= delta
 	if _assign_timer <= 0.0:
 		_assign_timer = data.assign_interval
@@ -38,6 +43,15 @@ func _physics_process(delta: float) -> void:
 	if _separation_timer <= 0.0:
 		_separation_timer = data.separation_interval
 		_update_separation()
+
+
+func _set_crowd_collision(member: AIEnemy) -> void:
+	if member is Humbaba:
+		return
+	if _crowded:
+		member.collision_mask &= ~Layers.ENEMY_BODY
+	else:
+		member.collision_mask |= Layers.ENEMY_BODY
 
 
 func release_token(enemy: AIEnemy) -> void:
@@ -62,6 +76,8 @@ func _on_enemy_spawned(enemy: Node3D) -> void:
 		return
 	enemies.append(ai)
 	ai.director = self
+	if _crowded:
+		_set_crowd_collision(ai)
 	ai.target = player
 	ai.tree_exiting.connect(_unregister.bind(ai))
 	EventBus.enemies_alive_changed.emit(enemies.size())
@@ -143,6 +159,9 @@ func _update_separation() -> void:
 	for i in count:
 		var enemy := enemies[i]
 		var pos := enemy.global_position
+		enemy.wait_radius = data.wait_distance
+		if _crowded:
+			enemy.wait_radius += minf(3.0, floorf(float(i) / data.ring_capacity)) * radius
 		var cx := floori(pos.x / radius)
 		var cz := floori(pos.z / radius)
 		var push := Vector3.ZERO

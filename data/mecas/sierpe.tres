@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/sierpe.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sierpe"
+title = "Sierpe"
+avatar = ExtResource("2")
+ability = "Emboscada"
+description = "Inmoviliza a los enemigos cercanos."
+speed = 1.06
+power = 0.96
+skill_power = 0.65
+tint = Color(0.9451, 0.6627, 0.4353, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Wushu"
+technique = "Barrido serpentino"
+aerial = "Espiral de seda"
+form_time = 0.81
+form_height = 1.65
+travel = 4.8
+form_damage = 23
+form_width = 5
+form_effect = &"stun"
+form_cooldown = 2.5
+rush_moves = PackedStringArray("low", "elbow", "spin")
+rush_title = "Patada baja → Codo → Patada giratoria"

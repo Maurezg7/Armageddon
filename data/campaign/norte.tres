@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/norte_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/norte_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/norte_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"norte"
+title = "Fiordo de Surt · Hielo bajo fuego"
+briefing = "Olivo sostiene los pasos de evacuación mientras las luces del fiordo se apagan. Surt funde el hielo negro para alimentar un núcleo de calor."
+objective = "Interrumpe sus embestidas y esquiva los temblores bajos."
+debriefing = "Olivo sacrifica su escudo para sostener el último puente. Adán se queda a cubrir la retirada en vez de correr hacia el siguiente jefe. La coalición lo reconoce como compañero, no salvador."
+allies = "Olivo"
+landmark = "fjord"
+sky_color = Color(0.0784, 0.1608, 0.2353, 1)
+horizon_color = Color(0.4706, 0.5922, 0.6784, 1)
+stone_color = Color(0.2196, 0.3059, 0.3451, 1)
+accent_color = Color(0.9804, 0.4667, 0.2431, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(-16, 0, -18, 7.5, 0.72, 6, -8, 0, -18, 7.5, 1.45, 6, 0, 0, -18, 7.5, 0.72, 6, 8, 0, -18, 7.5, 1.45, 6, 16, 0, -18, 7.5, 0.72, 6, -16, 0, 18, 7.5, 0.72, 6, -8, 0, 18, 7.5, 1.45, 6, 0, 0, 18, 7.5, 0.72, 6, 8, 0, 18, 7.5, 1.45, 6, 16, 0, 18, 7.5, 0.72, 6)
+radio = "MILA    Necesito relevo, no una estatua.\nELÍAS    Voy con vos."

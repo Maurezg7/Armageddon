@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyAttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"og_quake"
+display_name = "Temblor (saltalo)"
+damage = 22.0
+windup = 1.2
+active = 0.2
+recovery = 0.8
+track_ratio = 0.0
+lunge_speed = 0.0
+trigger_range = 9.0
+hitbox_offset = Vector3(0, 0.3, 0)
+hitbox_size = Vector3(15, 0.6, 15)
+knockback = 8.0
+is_heavy = true
+telegraph_color = Color(0.95, 0.6, 0.1, 1)
+telegraph_style = 1

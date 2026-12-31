@@ -23,15 +23,18 @@ func physics_update(delta: float) -> void:
 	var can_strike := true
 	if enemy.is_flanking:
 		can_strike = enemy.angle_from_player_front() >= data.flank_min_attack_angle_deg
-	if can_strike and enemy.can_attack():
+	if can_strike and enemy.can_attack() and not enemy.footwork.navigating_air():
 		var attack := enemy.pick_attack(distance_sq)
 		if attack != null:
 			machine.transition_to(&"Attack", {"attack": attack})
 			return
-	if enemy.is_flanking:
+	if not enemy.can_attack() and distance_sq < 16.0 and not enemy.is_flanking:
+		var side := Vector3(-dir.z, 0, dir.x) * enemy.flank_side
+		_accelerate((side * .42 - dir * .6) * data.move_speed, delta)
+	elif enemy.is_flanking:
 		_move_to_flank_slot(delta)
 	elif distance_sq > data.stop_distance * data.stop_distance:
-		_accelerate(dir * data.move_speed, delta)
+		_accelerate(enemy.footwork.pursuit(enemy, dir, sqrt(distance_sq)), delta)
 	else:
 		_decelerate(delta)
 
@@ -46,9 +49,7 @@ func _move_to_flank_slot(delta: float) -> void:
 
 
 func _accelerate(goal: Vector3, delta: float) -> void:
-	var rate := enemy.data.acceleration * delta
-	enemy.move_velocity.x = move_toward(enemy.move_velocity.x, goal.x, rate)
-	enemy.move_velocity.z = move_toward(enemy.move_velocity.z, goal.z, rate)
+	enemy.footwork.steer(enemy, goal, delta)
 
 
 func _decelerate(delta: float) -> void:

@@ -1,0 +1,28 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+--- Movilidad
+  OK    el salto despega (y=1.91)
+  OK    hay doble salto
+  OK    no hay triple salto
+  OK    hay un dash aéreo
+  OK    tras el dash vuelve al aire (Air)
+  OK    el dash no se recarga en el aire
+  OK    la caída demoledora termina en el suelo
+--- Lanza de Belén
+  OK    consume Gracia y recupera por la baja (90)
+  OK    la lanza daña a distancia
+--- Ejecución
+  OK    no se ejecuta a un enemigo sano
+  OK    enemigo debilitado es ejecutable
+  OK    la ejecución mata
+  OK    la ejecución cura
+--- Oleadas
+  OK    el primer sello trae 4 soldados (4)
+  OK    al caer todos se cierra el sello
+--- Og
+  OK    arranca en fase 1
+  OK    fase 2 bajo el 66 %
+  OK    fase 3 bajo el 33 % con su propio ciclo
+  OK    el jefe no se ejecuta
+  OK    el temblor es bajo: se salta
+RESULTADO: PASS

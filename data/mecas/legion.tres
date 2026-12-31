@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/legion.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"legion"
+title = "Legión"
+avatar = ExtResource("2")
+ability = "Muro de Gad"
+description = "Repele a los enemigos con una onda pesada."
+speed = 0.91
+power = 1.12
+skill_power = 1.05
+tint = Color(1.0, 0.8157, 0.549, 1)
+radius = 10
+duration = 3.0
+impulse = 26
+discipline = "Naginatajutsu"
+technique = "Arco de alabarda"
+aerial = "Media luna invertida"
+form_time = 0.94
+form_height = 1.5
+travel = 3.5
+form_damage = 32
+form_width = 5.8
+form_effect = &"repel"
+form_cooldown = 3
+rush_moves = PackedStringArray("frame", "low", "knee")
+rush_title = "Encuadre → Patada baja → Rodillazo"

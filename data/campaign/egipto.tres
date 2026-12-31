@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/egipto_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/egipto_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/egipto_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"egipto"
+title = "Delta de Apofis · La hora del eclipse"
+briefing = "Bajo un eclipse artificial, Pectoral guía a Adán por un delta convertido en reloj. Una sombra inmensa intenta borrar la señal de un refugio civil."
+objective = "Vence a la sombra sin ceder el centro de la arena."
+debriefing = "Pectoral intercepta un eco de Semyaza: la Torre no quiere conquistar ciudades, quiere reemplazar la memoria de todos por una sola versión. La coalición deja de perseguir la victoria individual."
+allies = "Pectoral"
+landmark = "obelisk"
+sky_color = Color(0.0627, 0.1373, 0.1608, 1)
+horizon_color = Color(0.7098, 0.6118, 0.3804, 1)
+stone_color = Color(0.4000, 0.3294, 0.2627, 1)
+accent_color = Color(0.3059, 0.7647, 0.7373, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(0, 0, -16, 11, 1, 10, -15, 0, 7, 10, 1, 9, 15, 0, 7, 10, 1, 9)
+radio = "SAMIR    La ausencia de una voz también es un testimonio.\nMARA    Conserven las señales."

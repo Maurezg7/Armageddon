@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/adan_david.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"adan_david"
+title = "Adán David"
+avatar = ExtResource("2")
+ability = "Lanza de Belén"
+description = "Perfora una línea de enemigos."
+speed = 1
+power = 1
+skill_power = 1
+tint = Color(1.0, 0.7765, 0.3608, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Kenjutsu"
+technique = "Corte circular"
+aerial = "Tajo en voltereta"
+form_time = 0.8
+form_height = 1.4
+travel = 4
+form_damage = 32
+form_width = 4.2
+form_effect = &"cut"
+form_cooldown = 2.3
+rush_moves = PackedStringArray("jab", "cross", "elbow")
+rush_title = "Jab → Directo → Codo"

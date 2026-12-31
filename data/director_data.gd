@@ -18,3 +18,6 @@ extends Resource
 @export var separation_speed := 3.0
 @export var separation_response := 14.0
 @export var separation_interval := 0.1
+## Las multitudes se separan con la grilla en lugar de resolver cada par en el motor.
+@export var crowd_threshold := 36
+@export var ring_capacity := 24

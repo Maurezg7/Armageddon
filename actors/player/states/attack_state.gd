@@ -7,6 +7,10 @@ extends PlayerState
 @export var attacks: Array[AttackData] = []
 
 var current_attack: AttackData
+var can_follow := false
+var rush_stage := 0
+var rush_move := ""
+var _trail: StrikeTrail
 
 var _by_id := {}
 var _time := 0.0
@@ -25,6 +29,16 @@ func enter(msg: Dictionary = {}) -> void:
 	if current_attack == null:
 		push_error("AttackState: ataque inexistente '%s'" % msg.get("attack_id", ""))
 		current_attack = _by_id.values()[0]
+	rush_stage = 0
+	rush_move = ""
+	if msg.get("rush", false) and player.mech.rush_moves.size() == 3 and current_attack.id != &"heavy_1":
+		rush_stage = int(String(current_attack.id).right(1))
+		rush_move = player.mech.rush_moves[rush_stage - 1]
+		if player.motion != null:
+			_trail = StrikeTrail.new()
+			player.add_child(_trail)
+			_trail.setup(player, false, rush_move)
+	can_follow = false
 	_time = 0.0
 	_hit_active = false
 	_buffered = &""
@@ -39,6 +53,10 @@ func enter(msg: Dictionary = {}) -> void:
 
 
 func exit() -> void:
+	if is_instance_valid(_trail):
+		_trail.hide()
+		_trail.queue_free()
+		_trail = null
 	_end_strike()
 
 
@@ -64,7 +82,7 @@ func physics_update(delta: float) -> void:
 	if _time >= current_attack.strike_end() and _buffered != &"":
 		var next_id := current_attack.next_on_light if _buffered == &"light" else current_attack.next_on_heavy
 		if next_id != &"" and _by_id.has(next_id):
-			machine.transition_to(&"Attack", {"attack_id": next_id})
+			machine.transition_to(&"Attack", {"attack_id": next_id, "rush": rush_stage > 0 and _buffered == &"light"})
 			return
 		_buffered = &""
 
@@ -74,6 +92,10 @@ func physics_update(delta: float) -> void:
 
 func handle_input(event: InputEvent) -> void:
 	if not player.is_input_enabled():
+		return
+	if _time >= current_attack.strike_end() and try_discipline(event):
+		return
+	if can_follow and try_start_jump(event):
 		return
 	if event.is_action_pressed(&"attack_light"):
 		_buffered = &"light"
@@ -85,7 +107,7 @@ func handle_input(event: InputEvent) -> void:
 
 ## Velocidad de avance del ataque, frenada para no pasar de la distancia mínima al objetivo.
 func _limited_lunge_speed(delta: float) -> float:
-	var speed := current_attack.lunge_speed
+	var speed := current_attack.lunge_speed * (1.45 if rush_stage == 1 else 1.0)
 	if _aim_target == null or not is_instance_valid(_aim_target) or _aim_target.health.is_dead():
 		return speed
 	var to_target := _aim_target.global_position - player.global_position
@@ -97,6 +119,16 @@ func _limited_lunge_speed(delta: float) -> float:
 func _begin_strike() -> void:
 	_hit_active = true
 	player.hitbox.activate(current_attack)
+	player.hitbox.damage *= player.attack_multiplier
+	if _trail != null:
+		player.hitbox.get_node("SwingFx").hide()
+	match rush_move:
+		"frame", "drive", "side", "front":
+			player.hitbox.knockback *= 1.35
+		"low", "body":
+			player.hitbox.knockback *= 0.25
+		"knee", "elbow", "hook":
+			player.hitbox.damage *= 1.12
 
 
 func _end_strike() -> void:

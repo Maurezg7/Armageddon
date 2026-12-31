@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/neo_babylon.tscn" id="1"]
+[ext_resource type="Script" path="res://levels/wave_director.gd" id="2"]
+[ext_resource type="Resource" path="res://data/survival.tres" id="3"]
+
+[node name="Survival" instance=ExtResource("1")]
+
+[node name="WaveDirector" type="Node" parent="." node_paths=PackedStringArray("container", "player")]
+script = ExtResource("2")
+data = ExtResource("3")
+container = NodePath("../Enemies")
+player = NodePath("../Player")

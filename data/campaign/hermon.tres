@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/campaign/hermon_waves.tres" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/hermon_boss.tres" id="3"]
+[ext_resource type="Resource" path="res://data/campaign/hermon_hazard.tres" id="4"]
+[resource]
+script = ExtResource("1")
+id = &"hermon"
+title = "Monte Hermón · La última alianza"
+briefing = "Semyaza y Azazel han fusionado sus armaduras en un único reactor, decidido a borrar el desacuerdo humano. Todos los pilotos sincronizan sus memorias sin ceder su voluntad."
+objective = "Enfrenta a la guardia final y destruye el núcleo de los Vigilantes."
+debriefing = "La Torre queda muda. No hay un trono ni un vencedor absoluto: cada casa conserva sus propios recuerdos. Adán deja la espada en la sala de mantenimiento. Mara registra la primera transmisión libre: «Seguimos aquí, juntos»."
+allies = "Los doce MECAS"
+landmark = "hermon"
+sky_color = Color(0.0549, 0.0902, 0.1490, 1)
+horizon_color = Color(0.4431, 0.5059, 0.5608, 1)
+stone_color = Color(0.2353, 0.2549, 0.3020, 1)
+accent_color = Color(0.8824, 0.7412, 0.5098, 1)
+survival = ExtResource("2")
+boss = ExtResource("3")
+hazard = ExtResource("4")
+platforms = PackedVector3Array(22.0, 0, 0.0, 3.5, 1.3, 3.5, 19.05, 0, 11.0, 3.5, 1.3, 3.5, 11.0, 0, 19.05, 3.5, 1.3, 3.5, 0.0, 0, 22.0, 3.5, 1.3, 3.5, -11.0, 0, 19.05, 3.5, 1.3, 3.5, -19.05, 0, 11.0, 3.5, 1.3, 3.5, -22.0, 0, 0.0, 3.5, 1.3, 3.5, -19.05, 0, -11.0, 3.5, 1.3, 3.5, -11.0, 0, -19.05, 3.5, 1.3, 3.5, -0.0, 0, -22.0, 3.5, 1.3, 3.5, 11.0, 0, -19.05, 3.5, 1.3, 3.5, 19.05, 0, -11.0, 3.5, 1.3, 3.5)
+radio = "MARA    Enciendan las doce estaciones.\nELÍAS    Que cada casa conserve su voz."

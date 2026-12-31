@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RelicData" format=3]
+
+[ext_resource type="Script" path="res://data/relic_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Sandalias de bronce"
+description = "+15 % de velocidad"
+stat = &"speed"
+amount = 0.15

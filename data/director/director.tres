@@ -14,3 +14,5 @@ separation_radius = 1.8
 separation_speed = 3.0
 separation_response = 14.0
 separation_interval = 0.1
+crowd_threshold = 36
+ring_capacity = 24

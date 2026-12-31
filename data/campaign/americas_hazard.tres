@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HazardData" format=3]
+[ext_resource type="Script" path="res://data/hazard_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+title = "FRACTURA · despega del suelo"
+interval = 11
+warning_time = 1.85
+footprint = Vector2(10, 10)
+height = 0.65
+damage = 19.0
+slow_multiplier = 1
+slow_time = 0
+alternate_axis = false
+push_speed = 8.0

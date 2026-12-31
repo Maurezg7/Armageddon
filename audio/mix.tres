@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AudioSettings" format=3]
+
+[ext_resource type="Script" path="res://data/audio_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+music_db = -13.0
+effects_db = -9.0
+warning_db = -14.0

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/celo.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"celo"
+title = "Celo"
+avatar = ExtResource("2")
+ability = "Juicio"
+description = "Golpea alrededor y activa una guardia breve."
+speed = 1.04
+power = 0.97
+skill_power = 0.78
+tint = Color(1.0, 0.8118, 0.4902, 1)
+radius = 10
+duration = 1.2
+impulse = 16
+discipline = "Eskrima"
+technique = "Aspas gemelas"
+aerial = "Tijera inversa"
+form_time = 0.65
+form_height = 1.35
+travel = 4.3
+form_damage = 18
+form_width = 3.9
+form_effect = &"double"
+form_cooldown = 2
+rush_moves = PackedStringArray("jab", "hook", "elbow")
+rush_title = "Jab → Gancho → Codo"

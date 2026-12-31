@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HazardData" format=3]
+[ext_resource type="Script" path="res://data/hazard_data.gd" id="1"]
+[resource]
+script = ExtResource("1")
+title = "RESONANCIA · abandona el corredor"
+interval = 10.5
+warning_time = 1.75
+footprint = Vector2(6, 20)
+height = 1.6
+damage = 20.0
+slow_multiplier = 1
+slow_time = 0
+alternate_axis = true

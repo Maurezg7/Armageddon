@@ -13,6 +13,8 @@ func enter(_msg: Dictionary = {}) -> void:
 	_left = boss.pending_pause
 	_walk = not boss.pending_long
 	if boss.pending_long:
+		boss.move_velocity = Vector3.ZERO
+		boss.motion.play(&"brace", _left, true)
 		boss.long_pause_started.emit(_left)
 
 
@@ -27,15 +29,20 @@ func physics_update(delta: float) -> void:
 	if _walk:
 		var dir := boss.flat_direction_to_target()
 		boss.turn_toward(dir, delta)
-		if boss.flat_distance_sq_to_target() > data.stop_distance * data.stop_distance:
-			goal = dir * data.move_speed
+		var distance := sqrt(boss.flat_distance_sq_to_target())
+		if boss is Og:
+			goal = boss.footwork.guardian_goal(boss as Og, dir, distance, _left)
+		elif distance > data.stop_distance:
+			var side := Vector3(-dir.z, 0, dir.x) * boss.circle_sign
+			goal = (dir + side * (.26 if boss.step_index == 1 else -.14)).normalized() * data.move_speed
 	_move(boss, goal, delta)
 	_left -= delta
-	if _left <= 0.0:
+	if _left <= 0.0 and not boss.footwork.navigating_air():
+		if boss is Og and (boss as Og).has_art_ready():
+			machine.transition_to(&"GuardianArt")
+			return
 		machine.transition_to(&"Attack", {"attack": boss.begin_step()})
 
 
 func _move(boss: Humbaba, goal: Vector3, delta: float) -> void:
-	var rate := boss.data.acceleration * delta
-	boss.move_velocity.x = move_toward(boss.move_velocity.x, goal.x, rate)
-	boss.move_velocity.z = move_toward(boss.move_velocity.z, goal.z, rate)
+	boss.footwork.steer(boss, goal, delta)

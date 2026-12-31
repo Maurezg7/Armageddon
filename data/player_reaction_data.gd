@@ -31,3 +31,7 @@ extends Resource
 ## Tramo inicial de la esquiva con invulnerabilidad total.
 @export var dodge_invulnerable_time := 0.22
 @export var dodge_cooldown := 0.50
+
+@export var parry_window := 0.09
+@export var parry_stun := 1.1
+@export var parry_grace := 16.0

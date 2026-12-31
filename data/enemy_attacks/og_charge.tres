@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyAttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"og_charge"
+display_name = "Embestida del rey"
+damage = 28.0
+windup = 0.9
+active = 0.6
+recovery = 1.1
+; Fija el rumbo 0.36 s antes de avanzar.
+track_ratio = 0.6
+lunge_speed = 15.0
+trigger_range = 9.0
+hitbox_offset = Vector3(0, 1.2, -2.4)
+hitbox_size = Vector3(4, 2.4, 3)
+knockback = 14.0
+is_heavy = true
+telegraph_color = Color(0.55, 0.1, 0.45, 1)
+telegraph_style = 1

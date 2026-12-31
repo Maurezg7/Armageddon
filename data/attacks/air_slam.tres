@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"air_slam"
+display_name = "Caída de Jericó"
+damage = 40.0
+windup = 0.0
+active = 0.14
+recovery = 0.3
+lunge_speed = 0.0
+hitbox_offset = Vector3(0, 0.8, 0)
+hitbox_size = Vector3(7, 1.6, 7)
+knockback = 14.0
+hitstop = 0.1
+shake = 0.3
+is_heavy = true

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="MechaData" format=3]
+
+[ext_resource type="Script" path="res://data/mecha_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://art/models/mecas/arquero.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"arquero"
+title = "Arquero"
+avatar = ExtResource("2")
+ability = "Siete espigas"
+description = "Dispara siete flechas en un arco amplio."
+speed = 1.08
+power = 0.92
+skill_power = 0.35
+tint = Color(0.6078, 0.9569, 0.7098, 1)
+radius = 10
+duration = 3.0
+impulse = 16
+discipline = "Savate"
+technique = "Salto de reversa"
+aerial = "Fouetté aéreo"
+form_time = 0.83
+form_height = 1.7
+travel = -3.4
+form_damage = 25
+form_width = 3.7
+form_effect = &"retreat"
+form_cooldown = 2.1
+rush_moves = PackedStringArray("side", "low", "heel")
+rush_title = "Patada lateral → Patada baja → Talón"

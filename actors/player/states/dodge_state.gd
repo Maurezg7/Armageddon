@@ -4,8 +4,10 @@ extends PlayerState
 ## Duración, velocidad, i-frames y cooldown viven en data/player/reaction.tres.
 
 var _time := 0.0
+var _parried := false
 var _direction := Vector3.ZERO
 var _ready_at_msec := 0
+var _airborne := false
 
 
 func can_enter() -> bool:
@@ -14,6 +16,8 @@ func can_enter() -> bool:
 
 func enter(_msg: Dictionary = {}) -> void:
 	_time = 0.0
+	_parried = false
+	_airborne = not player.is_on_floor()
 	var input_dir := player.get_move_input()
 	if input_dir.length_squared() > 0.01:
 		_direction = input_dir.normalized()
@@ -34,9 +38,31 @@ func physics_update(delta: float) -> void:
 		player.set_invulnerable(false)
 	var progress := clampf(_time / player.reaction.dodge_duration, 0.0, 1.0)
 	var current_speed := player.reaction.dodge_speed * lerpf(1.0, 0.3, progress)
-	player.apply_gravity(delta)
+	if _airborne:
+		player.velocity.y = 0.0
+	else:
+		player.apply_gravity(delta)
 	player.velocity.x = _direction.x * current_speed
 	player.velocity.z = _direction.z * current_speed
 	player.move_and_slide()
 	if _time >= player.reaction.dodge_duration:
-		machine.transition_to(&"Move")
+		if player.is_on_floor():
+			machine.transition_to(&"Move")
+		else:
+			machine.transition_to(&"Air", {"keep_charges": _airborne})
+
+
+## Cancelar el dash con salto conserva el impulso (la base de las piruetas).
+func handle_input(event: InputEvent) -> void:
+	if not player.is_input_enabled() or not event.is_action_pressed(&"jump"):
+		return
+	var momentum := _direction * player.reaction.dodge_speed * player.mobility.dash_jump_carry
+	if player.is_on_floor():
+		machine.transition_to(&"Air", {"jump": player.mobility.jump_velocity, "momentum": momentum})
+
+
+func consume_parry() -> bool:
+	if _parried or _time > player.reaction.parry_window:
+		return false
+	_parried = true
+	return true

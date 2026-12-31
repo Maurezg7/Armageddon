@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CampaignData" format=3]
+[ext_resource type="Script" path="res://data/campaign_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/chapter_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/campaign/neo_babylon.tres" id="c0"]
+[ext_resource type="Resource" path="res://data/campaign/mesopotamia.tres" id="c1"]
+[ext_resource type="Resource" path="res://data/campaign/egipto.tres" id="c2"]
+[ext_resource type="Resource" path="res://data/campaign/grecia.tres" id="c3"]
+[ext_resource type="Resource" path="res://data/campaign/norte.tres" id="c4"]
+[ext_resource type="Resource" path="res://data/campaign/japon.tres" id="c5"]
+[ext_resource type="Resource" path="res://data/campaign/india.tres" id="c6"]
+[ext_resource type="Resource" path="res://data/campaign/americas.tres" id="c7"]
+[ext_resource type="Resource" path="res://data/campaign/hermon.tres" id="c8"]
+[resource]
+script = ExtResource("1")
+chapters = Array[ExtResource("2")]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2"), ExtResource("c3"), ExtResource("c4"), ExtResource("c5"), ExtResource("c6"), ExtResource("c7"), ExtResource("c8")])

@@ -18,6 +18,20 @@ func enter(msg: Dictionary = {}) -> void:
 	_hit_active = false
 	enemy.move_velocity = Vector3.ZERO
 	enemy._on_attack_started(_attack)
+	Soundscape.cue(&"Warning")
+	var clip := &"cleave"
+	match _attack.id:
+		&"oni_leg_sweep", &"humbaba_sweep":
+			clip = &"sweep"
+		&"og_charge":
+			clip = &"charge"
+		&"humbaba_slam":
+			clip = &"slam"
+		&"humbaba_stomp", &"og_quake":
+			clip = &"stomp"
+	enemy.motion.play(clip, 0.0, true)
+	# El arma se alza en el 40% inicial y golpea en el 20% siguiente del clip.
+	enemy.motion.animator.speed_scale = 0.4 / maxf(_attack.windup, 0.01)
 
 
 func exit() -> void:
@@ -43,6 +57,7 @@ func physics_update(delta: float) -> void:
 	elif _time < _attack.strike_end():
 		if not _hit_active:
 			_hit_active = true
+			enemy.motion.animator.speed_scale = 0.2 / maxf(_attack.active, 0.01)
 			enemy.set_telegraph(0.0, _attack.telegraph_color)
 			enemy.hide_ground_marker()
 			enemy.hitbox.configure(_attack.damage, _attack.knockback, 0.0, 0.0, _attack.is_heavy, _attack.hitbox_offset, _attack.hitbox_size, _attack.on_hit_slow_multiplier, _attack.on_hit_slow_time)
@@ -52,6 +67,7 @@ func physics_update(delta: float) -> void:
 	else:
 		if _hit_active:
 			_hit_active = false
+			enemy.motion.animator.speed_scale = 0.4 / maxf(_attack.recovery, 0.01)
 			enemy.hitbox.deactivate()
 		enemy.move_velocity = enemy.move_velocity.move_toward(Vector3.ZERO, 40.0 * delta)
 	if _time >= _attack.total_time():
