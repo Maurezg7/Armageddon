@@ -135,3 +135,30 @@ Para comprobar los archivos usá `python3 tools/verify_archives89.py`. El argume
 | escenarios | `norte_1` | [Ficha](prompts/escenarios/norte_1.md) · [Datos](../../data/archives89/story/norte_1.tres) · [Ruta](../../levels/archives89/world/routes.tres) | Integrado · trazado jugable | — | — | — |
 | escenarios | `norte_2` | [Ficha](prompts/escenarios/norte_2.md) · [Datos](../../data/archives89/story/norte_2.tres) · [Ruta](../../levels/archives89/world/routes.tres) | Integrado · trazado jugable | — | — | — |
 | escenarios | `norte_3` | [Ficha](prompts/escenarios/norte_3.md) · [Datos](../../data/archives89/story/norte_3.tres) · [Ruta](../../levels/archives89/world/routes.tres) | Integrado · trazado jugable | — | — | — |
+
+## David · modelo de alta densidad para revisión
+
+La [fuente editable](../../production/blender/models/mecas/reference_edition/david.blend) se generó con Blender 5.3.1 a partir de la ilustración suministrada por el autor y el rig local de David. Incluye corona, peto con relieve leonino, placas biseladas, capa rasgada, espada y honda. El [GLB de revisión](../../production/blender/reviews/david_reference/david.glb) tiene seis mallas, 131 840 triángulos, 17 huesos y 30 clips. La altura en reposo es de 2,51 m con la corona. La fuente conserva dos reducciones de inspección, de 65 920 y 26 362 triángulos. El desgaste y el relieve fino de material se evalúan en Blender.
+
+La [ficha de geometría](../../production/blender/reviews/david_reference/david.json) y las vistas [frontal](../../production/blender/reviews/david_reference/front.png), [lateral](../../production/blender/reviews/david_reference/side.png), [posterior](../../production/blender/reviews/david_reference/back.png) y [tres cuartos](../../production/blender/reviews/david_reference/quarter.png) acompañan al modelo. La referencia frontal guio la edición. Los volúmenes posteriores y la caída lateral de la tela se interpretaron en 3D.
+
+Desde la raíz del proyecto se puede regenerar con:
+
+```bash
+/usr/bin/blender -b --factory-startup --python-exit-code 1 -P tools/blender/david.py -- --reference-edition --out /tmp/david-review-export --review production/blender/reviews/david_reference --skip-render
+/usr/bin/blender -b production/blender/models/mecas/reference_edition/david.blend --python-exit-code 1 -P tools/blender/turntable.py -- --review production/blender/reviews/david_reference --view front --resolution 780 --samples 5
+```
+
+### David · revisión de superficies curvas
+
+La [fuente de superficies curvas](../../production/blender/models/mecas/rounded_edition/david.blend) usa perfiles con arcos en las esquinas y transiciones curvas entre secciones. Las placas en relieve tienen sus propios biseles y los ejes y actuadores usan secciones circulares más densas. Se revisa desde las vistas [frontal](../../production/blender/reviews/david_rounded/front.png), [lateral](../../production/blender/reviews/david_rounded/side.png), [posterior](../../production/blender/reviews/david_rounded/back.png) y [tres cuartos](../../production/blender/reviews/david_rounded/quarter.png). El [GLB](../../production/blender/reviews/david_rounded/david.glb) tiene 204 952 triángulos, 17 huesos y 30 clips. La fuente incluye mallas de revisión de 102 476 y 40 984 triángulos. Para regenerar, usar `--rounded-edition` en lugar de `--reference-edition` y `--review production/blender/reviews/david_rounded`.
+
+El [análisis de referencia y despiece](../../production/blender/reviews/david_reference_analysis/01_DESPIECE.md) fija las cotas de trabajo del nuevo encargo. Pendiente aprobación para comenzar el blockout.
+
+El [blockout revisado](../../production/blender/reviews/david_blockout/david_blockout.blend) se generó con [david_blockout.py](../../tools/blender/david_blockout.py). Incluye los volúmenes traseros de la lámina y una colección independiente para la boleadora, con dos cordones, dos pesos y pivote de suelta. La [lámina frontal](../../production/blender/reviews/david_blockout/silueta_comparada.png) compara su silueta con la referencia recibida.
+
+El [torso maestro de David](../../production/blender/reviews/david_torso/david_torso.blend) se reproduce con [david_torso.py](../../tools/blender/david_torso.py). La fuente conserva perfiles extruidos, rebajes, modificadores editables y materiales de estudio. El [registro de la etapa 3](../../production/blender/reviews/david_torso/03_REVISION.md) describe las correcciones y la validación de mallas. La optimización, el horneado y el GLB final corresponden a la etapa 5.
+
+El [maestro completo de David](../../production/blender/reviews/david_character/david_character.blend) suma 408 mallas y 530 682 triángulos evaluados. Se reproduce con [david_torso.py](../../tools/blender/david_torso.py) en modo `--assemble` y [david_components.py](../../tools/blender/david_components.py). La boleadora tiene su propio pivote y 18 piezas bajo una colección desmontable. Los renders y la [revisión de la etapa 4](../../production/blender/reviews/david_character/04_REVISION.md) documentan el acabado del maestro previo a la preparación de juego.
+
+La malla de juego de David se entrega en [david.glb](../../production/blender/reviews/david_game/david.glb), [david_boleadora.glb](../../production/blender/reviews/david_game/david_boleadora.glb) y la [fuente Blender con texturas empaquetadas](../../production/blender/reviews/david_game/david_game.blend). El [manifiesto](../../production/blender/reviews/david_game/manifest.json) registra 58 286 triángulos entre los dos archivos, 17 huesos, 30 clips, los ejes y el socket. El [script de preparación y horneado](../../tools/blender/david_game.py) mantiene los materiales PBR reproducibles.

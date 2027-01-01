@@ -194,6 +194,11 @@ func start_chapter() -> void:
 	arena.restart_requested.connect(_on_restart)
 	arena.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(arena)
+	if LanSession.session_active:
+		var party := NetworkParty.new()
+		party.name = "NetworkParty"
+		arena.add_child(party)
+		party.setup(player)
 	if simulation:
 		var relay := ArchiveRelay.new()
 		arena.add_child(relay)
@@ -492,6 +497,15 @@ func _confirm_restart() -> void:
 func _start_survival() -> void:
 	_survival = true
 	start_chapter()
+
+
+func open_simulator() -> void:
+	_ensure_legacy_interface()
+	_open_archive()
+
+
+func open_survival() -> void:
+	_start_survival()
 
 
 func _button(value: String, row: Control, callback: Callable) -> Button:

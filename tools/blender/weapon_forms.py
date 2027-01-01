@@ -133,7 +133,7 @@ def author(rig,unit):
                 if b.name=='Hips':
                     b.location=basis.inverted() @ Vector((0,0,p['height']))
                     b.keyframe_insert('location',frame=frame,group=b.name)
-        for curve in action.fcurves:
+        for curve in arm.action_curves(rig, action):
             for key in curve.keyframe_points:key.interpolation='LINEAR'
         arm.keep_above_ground(rig,points,action)
     rig.animation_data.action=bpy.data.actions['idle']

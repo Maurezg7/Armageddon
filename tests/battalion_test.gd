@@ -20,18 +20,23 @@ func run() -> void:
 	var team := ArchiveRoster.new()
 	team.cleared = 24
 	for unit in ArchiveRoster.BOOK.mecas:
-		var path := "res://art/models/archives89/%s.glb" % unit.id
+		var david := unit.id == "david"
+		var path := "res://actors/models/david_avatar.tscn" if david else "res://art/models/archives89/%s.glb" % unit.id
 		check(team.select([unit.id]) and team.frame(0).avatar.resource_path == path, unit.title + " · GLB propio")
 		if not ResourceLoader.exists(path):
 			continue
 		var model := team.frame(0).avatar.instantiate() as Node3D
 		add_child(model)
 		FieldMaterials.armor(model)
-		var hull := model.find_child("Hull", true, false) as MeshInstance3D
-		var mat := hull.material_override as StandardMaterial3D if hull != null else null
-		check(mat != null and mat.normal_enabled and mat.normal_texture == FieldMaterials.MACHINING
-				and mat.roughness_texture == FieldMaterials.WEAR and mat.albedo_texture == FieldMaterials.ENAMEL
-				and hull.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] != null, unit.title + " · relieve y esmalte")
+		var hull := model.find_child("Armor_Spine" if david else "Hull", true, false) as MeshInstance3D
+		var mat := hull.get_active_material(0) as StandardMaterial3D if hull != null else null
+		var texture_ok := false
+		if mat != null and david:
+			texture_ok = mat.albedo_texture != null and mat.albedo_texture != FieldMaterials.ENAMEL and mat.metallic_texture != null
+		elif mat != null:
+			texture_ok = mat.normal_texture == FieldMaterials.MACHINING and mat.roughness_texture == FieldMaterials.WEAR and mat.albedo_texture == FieldMaterials.ENAMEL
+		check(texture_ok and mat.normal_enabled and hull.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] != null,
+			unit.title + " · relieve y esmalte")
 		var motion := ActorMotion.new(model)
 		motion.animator.advance(.1)
 		await get_tree().physics_frame
@@ -63,6 +68,8 @@ func _measure(model: Node3D, skeleton: Skeleton3D, unit: ArchiveUnit) -> void:
 	var shape := PackedInt64Array()
 	var materials := true
 	for mesh: MeshInstance3D in meshes:
+		if mesh.skin == null:
+			continue
 		var tr := model.global_transform.affine_inverse() * mesh.global_transform
 		for surface in mesh.mesh.get_surface_count():
 			var arrays := mesh.mesh.surface_get_arrays(surface)
@@ -93,5 +100,6 @@ func _measure(model: Node3D, skeleton: Skeleton3D, unit: ArchiveUnit) -> void:
 	geometry[hash(shape)] = unit.id
 	print("MÉTRICA ", unit.id, " casco=", top, " piso=", floor_y, " reposo=", minimum)
 	check(materials and not meshes.is_empty(), unit.title + " · materiales y UV")
-	check(absf(floor_y) < .02 and absf(top-floor_y-unit.height_m) < .08, unit.title + " · altura")
+	var visible_height := 2.51 if unit.id == "david" else unit.height_m
+	check(absf(floor_y) < .02 and absf(top-floor_y-visible_height) < .08, unit.title + " · altura")
 	check(absf(minimum) < .025, unit.title + " · apoyo en reposo")

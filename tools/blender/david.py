@@ -24,9 +24,18 @@ cfg.add_argument('--review',required=True,type=Path)
 cfg.add_argument('--out',type=Path,default=root/'art/models/archives89')
 cfg.add_argument('--source',type=Path,default=root/'production/blender/models/mecas')
 cfg.add_argument('--resolution',type=int,default=900)
+cfg.add_argument('--reference-edition',action='store_true')
+cfg.add_argument('--rounded-edition',action='store_true')
 cfg.add_argument('--skip-render',action='store_true')
 opts=cfg.parse_args(sys.argv[sys.argv.index('--')+1:])
 unit=opts.asset
+opts.reference_edition |= opts.rounded_edition
+if opts.reference_edition and unit != 'david':
+    cfg.error('--reference-edition requires David')
+if opts.reference_edition:
+    edition = 'rounded_edition' if opts.rounded_edition else 'reference_edition'
+    opts.source = opts.source / edition
+    opts.out = opts.out / edition
 standard=(unit=='david')
 commander=(unit=='escipion')
 signal=(unit=='juana_de_arco')
@@ -125,11 +134,46 @@ def bridge(rings,c,cap=True):
     add(v,f,colors)
 def shell(c,*sections,cut=.21):
     """Custom folded octagonal profiles, section=(height, centre x/y, span x/y)."""
+    if opts.rounded_edition:
+        rounded_shell(c, sections, cut)
+        return
     rings=[]
     for z,x,y,w,d in sections:
         a=w*.5;b=d*.5;q=min(a,b)*cut*2
         rings.append([(x+i,y+j,z) for i,j in [(-a+q,-b),(a-q,-b),(a,-b+q),(a,b-q),(a-q,b),(-a+q,b),(-a,b-q),(-a,-b+q)]])
     bridge(rings,c)
+def rounded_shell(color, sections, cut):
+    """Rolled corners and eased transitions between stamped armor sections."""
+    profiles, colors = [], []
+    for i, (lower, upper) in enumerate(zip(sections, sections[1:])):
+        color_at_height = color if isinstance(color, str) else color[min(i, len(color)-1)]
+        for t in (0, .12, .33, .67, .88):
+            eased = t*t*(3-2*t)
+            z = lower[0] + t*(upper[0]-lower[0])
+            center = [a + t*(b-a) for a,b in zip(lower[1:3], upper[1:3])]
+            spans = [a + eased*(b-a) for a,b in zip(lower[3:], upper[3:])]
+            profiles.append((z,*center,*spans))
+            colors.append(color_at_height)
+    profiles.append(sections[-1])
+    # Taper the end profiles into the caps instead of leaving a squared lip.
+    for i in (0, len(profiles)-1):
+        z,x,y,w,d = profiles[i]
+        bevel = min(.012, .09*min(w,d))
+        profiles[i] = z,x,y,w-2*bevel,d-2*bevel
+    rings = []
+    for z,x,y,w,d in profiles:
+        a,b = w/2,d/2
+        radius = min(a,b)*min(.96,max(.32,cut*2.6))
+        ring = []
+        for k,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+            for step in range(9):
+                angle = pi/2*(k+step/8)
+                ring.append((x+sx*(a-radius)+radius*cos(angle),
+                             y+sy*(b-radius)+radius*sin(angle), z))
+        rings.append(ring)
+    bridge(rings, colors)
+
+
 def box(p,d,c,r=0):
     x,y,z=p;a,b,h=d
     if r:
@@ -138,13 +182,30 @@ def box(p,d,c,r=0):
         bridge([[(x+i*a/2,y+j*b/2,z+k*h/2) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]] for k in [-1,1]],c)
 def panel(path,y,depth,c,axis='Y'):
     rings=[]
-    for a in (y-depth*.5,y+depth*.5):
-        rings.append([(x,a,z) if axis=='Y' else (a,x,z) for x,z in path])
+    if opts.rounded_edition and depth >= .023:
+        center = V((sum(x for x,z in path)/len(path),sum(z for x,z in path)/len(path)))
+        levels = [(-.5,.009),(-.41,.002),(-.30,0),(.26,0),(.41,.002),(.5,.009)]
+    else:
+        center = V((0,0))
+        levels = [(-.5,0),(.5,0)]
+    for level, inset in levels:
+        a = y+depth*level
+        ring = []
+        for x,z in path:
+            point = V((x,z))
+            if inset:
+                point += (center-point).normalized()*min(inset,depth*.21)
+            ring.append((point.x,a,point.y) if axis=='Y' else (a,point.x,point.y))
+        rings.append(ring)
     bridge(rings,c)
 def pin(a,b,r,c,n=10,r2=None):
+    if opts.rounded_edition and n != 6:
+        n=max(32,n)
     a,b=V(a),V(b);q=(b-a).normalized();x=q.orthogonal().normalized();y=q.cross(x)
     bridge([[u+(x*cos(tau*i/n)+y*sin(tau*i/n))*radius for i in range(n)] for u,radius in [(a,r),(b,r if r2==None else r2)]],c)
 def hose(path,r,c,n=6):
+    if opts.rounded_edition:
+        n=max(16,n)
     path=list(map(V,path));rings=[];x=None
     for i,p in enumerate(path):
         q=(path[min(i+1,len(path)-1)]-path[max(0,i-1)]).normalized()
@@ -189,11 +250,12 @@ for s in [-1,1]:
     hose([(s*.276,-.33,1.54),(s*.359,-.364,1.47),(s*.37,-.314,1.322),(s*.307,-.21,1.25),(s*.20,-.181,1.24)],.022,black)
 box((0,-.40,1.586),(.073,.075,.345),graphite,.16)
 for z in [1.497,1.69]:box((0,-.443,z),(.055,.027,.05),bronze)
-pin((-.284,-.291,1.765),(-.301,-.309,1.962),.034,steel,8)
-pin((-.301,-.309,1.962),(-.351,-.35,2.39),.01,graphite,7,.005)
+if not opts.reference_edition:
+    pin((-.284,-.291,1.765),(-.301,-.309,1.962),.034,steel,8)
+    pin((-.301,-.309,1.962),(-.351,-.35,2.39),.01,graphite,7,.005)
 pin((0,0,1.83),(0,0,1.942),.181,steel,16)
 pin((0,0,1.87),(0,0,1.894),.20,bronze,16)
-if standard:
+if standard and not opts.reference_edition:
     # Layered heraldic relief; mirrored engraved channels between individual locks.
     panel([(-.214,1.77),(-.225,1.614),(-.128,1.406),(0,1.335),(.128,1.406),(.225,1.614),(.214,1.77),(0,1.815)],.326,.032,umber)
     for s in (-1,1):
@@ -406,7 +468,9 @@ for s in [-1,1]:
         box((px,.088,.893),(.034,.046,.031),rubber,.12)
     pin((e-s*.08,.024,.979),(e-s*.065,.104,.936),.032,graphite,7)
 
-if standard:
+if opts.reference_edition:
+    exec(Path(__file__).with_name('david_reference.py').read_text())
+elif standard:
     # Hand-independent weapon meshes retained for future attachment changes.
     joint='Weapon.R';e=.61
     pin((e,.045,.756),(e,.045,1.11),.035,graphite,10)
@@ -506,9 +570,12 @@ def relay_clips(style,guard,stance,bend):
 rig=motion.make_rig(1.0)
 for c in list(rig.users_collection):c.objects.unlink(rig)
 cols['RIG'].objects.link(rig)
+if opts.reference_edition:
+    scene['reference_edition'] = True
+    mats.append(material('Dyed canvas',0,.88))
 objects=[]
 for name,batch in batches.items():
-    o=batch.obj(name,mats[{'Hull':0,'Joints':1,'Optics':2,'Plate sword':1,'Sling':1}[name]],rig)
+    o=batch.obj(name,mats[{'Hull':0,'Joints':1,'Optics':2,'Plate sword':1,'Sling':1,'Cape':3}[name]],rig)
     objects.append(o)
     print('BATCH',name,len(o.data.vertices),sum(len(p.vertices)-2 for p in o.data.polygons),flush=True)
 base_movement=motion.movement
@@ -525,7 +592,16 @@ elif not standard:
     rig.scale=((1.056 if commander else .91)*scale,scale,scale)
 
 scene.frame_set(0)
-finish(objects)
+finish(objects, rounded=opts.rounded_edition)
+if opts.reference_edition:
+    cloth = bpy.data.objects['Cape']
+    for face in cloth.data.polygons:
+        face.use_smooth = True
+    thickness = cloth.modifiers.new('Canvas thickness', 'SOLIDIFY')
+    thickness.thickness = .003
+    bpy.context.view_layer.objects.active = cloth
+    bpy.ops.object.modifier_apply(modifier=thickness.name)
+
 def tri(obj):return sum(len(p.vertices)-2 for p in obj.data.polygons)
 stats={'height_rest':max(p.co.z for o in objects for p in o.data.vertices),'foot_z':min(v.co.z for o in objects for v in o.data.vertices if o.vertex_groups[v.groups[0].group].name.startswith('Foot')),'triangles':[sum(map(tri,objects))],'actions':sorted(a.name for a in bpy.data.actions),'bones':len(rig.data.bones),'batches':len(objects),'vertices':sum(len(o.data.vertices) for o in objects),'forward':'+Y -> -Z','source_units':'m','fps':30}
 stats['height_rest']*=rig.scale.z
@@ -560,6 +636,39 @@ def export():
         export_animation_mode='ACTIONS',export_frame_range=False,export_force_sampling=True,export_anim_single_armature=True,
         export_optimize_animation_size=True,export_skins=True,export_vertex_color='MATERIAL',export_all_vertex_colors=True)
 export()
+if opts.reference_edition:
+    for mat, frequency, amplitude in [(mats[0],165,.0007), (mats[1],230,.0005),
+                                     (mats[3],290,.0012)]:
+        tree = mat.node_tree
+        coordinates = tree.nodes.new('ShaderNodeTexCoord')
+        noise = tree.nodes.new('ShaderNodeTexNoise')
+        noise.inputs['Scale'].default_value = frequency
+        noise.inputs['Detail'].default_value = 2
+        bump = tree.nodes.new('ShaderNodeBump')
+        bump.inputs['Distance'].default_value = amplitude
+        bump.inputs['Strength'].default_value = .25
+        tree.links.new(coordinates.outputs['Object'], noise.inputs['Vector'])
+        tree.links.new(noise.outputs['Fac'], bump.inputs['Height'])
+        tree.links.new(bump.outputs['Normal'], tree.nodes.get('Principled BSDF').inputs['Normal'])
+
+        if mat != mats[3]:
+            wear = tree.nodes.new('ShaderNodeTexNoise')
+            wear.inputs['Scale'].default_value = 14
+            wear.inputs['Detail'].default_value = 5
+            tree.links.new(coordinates.outputs['Object'], wear.inputs['Vector'])
+            ramp = tree.nodes.new('ShaderNodeValToRGB')
+            ramp.color_ramp.elements[0].position = .29
+            ramp.color_ramp.elements[0].color = (.34,.30,.25,1)
+            ramp.color_ramp.elements[1].position = .61
+            ramp.color_ramp.elements[1].color = (1,.96,.87,1)
+            tree.links.new(wear.outputs['Fac'], ramp.inputs[0])
+            multiply = tree.nodes.new('ShaderNodeMixRGB')
+            multiply.blend_type = 'MULTIPLY'
+            multiply.inputs[0].default_value = .62
+            tree.links.new(next(node for node in tree.nodes if node.type == 'VERTEX_COLOR').outputs['Color'], multiply.inputs[1])
+            tree.links.new(ramp.outputs['Color'], multiply.inputs[2])
+            tree.links.new(multiply.outputs[0], tree.nodes.get('Principled BSDF').inputs['Base Color'])
+    mats[2].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value = .35
 print('EXPORTED',opts.out/(unit+'.glb'),flush=True)
 for tier,ratio in [(1,.50),(2,.20)]:
     count=0
@@ -582,7 +691,7 @@ for area in bpy.context.screen.areas:
         space=area.spaces.active;space.overlay.show_overlays=False
         space.shading.color_type='VERTEX';space.shading.show_cavity=True
         space.region_3d.view_location=(0,0,1.22);space.region_3d.view_distance=4.55
-        space.region_3d.view_rotation=V((2,-5,-1)).to_track_quat('-Z','Y')
+        space.region_3d.view_rotation=V((1,-5,-.6) if opts.reference_edition else (2,-5,-1)).to_track_quat('-Z','Y')
 bpy.ops.object.select_all(action='DESELECT');rig.select_set(True);bpy.context.view_layer.objects.active=rig
 print('STATS',json.dumps(stats),flush=True)
 (opts.review/(unit+'.json')).write_text(json.dumps(stats,indent=2))

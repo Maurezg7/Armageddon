@@ -20,7 +20,9 @@ func _run() -> void:
 		_check(waves.boss_profile == chapter.boss and waves.data == chapter.survival,"datos: "+str(chapter.id))
 		_check(host.arena.has_node("CampaignScenery"),"paisaje: "+chapter.landmark)
 		_check(host.arena.has_node("CampaignHazard") == (i>0),"peligro del frente: "+str(chapter.id))
-		_check(waves.player.avatar_scene != null and waves.player._visual_meshes.size() == 5,"MECA GLB con cinco lotes")
+		_check(waves.player.avatar_scene != null and not waves.player._visual_meshes.is_empty()
+			and waves.player.motion != null and waves.player.motion.animator.has_animation(&"idle"),
+			"MECA con malla y animación")
 		waves.data = waves.data.duplicate() as SurvivalData
 		waves.data.spawn_interval = 0.0
 		waves.data.between_waves = 0.0

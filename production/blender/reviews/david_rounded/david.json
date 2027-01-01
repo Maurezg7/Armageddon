@@ -1,0 +1,130 @@
+{
+  "height_rest": 2.5069868564605713,
+  "foot_z": 0.0,
+  "triangles": [
+    204952,
+    102476,
+    40984
+  ],
+  "actions": [
+    "aerial",
+    "dash",
+    "dead",
+    "double_jump",
+    "execute",
+    "fall",
+    "heavy_1",
+    "hurt",
+    "idle",
+    "jump",
+    "lance",
+    "land",
+    "light_1",
+    "light_2",
+    "light_3",
+    "plunge",
+    "run",
+    "rush_1",
+    "rush_2",
+    "rush_3",
+    "special_1",
+    "special_2",
+    "special_3",
+    "swap_in",
+    "swap_out",
+    "technique",
+    "ultimate",
+    "vault",
+    "walk",
+    "wall_jump"
+  ],
+  "bones": 17,
+  "batches": 6,
+  "vertices": 103660,
+  "forward": "+Y -> -Z",
+  "source_units": "m",
+  "fps": 30,
+  "helmet_height": 2.5069868564605713,
+  "asset": "david",
+  "style": "sword",
+  "contacts": {
+    "idle": [
+      0.0,
+      0.0,
+      1.1714,
+      2.4269
+    ],
+    "walk": [
+      -0.0,
+      0.0,
+      0.6887,
+      2.4496
+    ],
+    "run": [
+      -0.0,
+      0.0444,
+      0.8651,
+      2.4337
+    ],
+    "light_1": [
+      -0.0,
+      0.0,
+      0.7834,
+      2.4526
+    ],
+    "heavy_1": [
+      -0.0,
+      0.0,
+      0.7757,
+      2.4526
+    ],
+    "swap_in": [
+      -0.0,
+      0.0,
+      0.8117,
+      2.4166
+    ],
+    "swap_out": [
+      -0.0,
+      0.0,
+      0.8117,
+      2.4166
+    ],
+    "land": [
+      -0.0,
+      0.0,
+      0.5779,
+      2.4545
+    ],
+    "dead": [
+      -0.0,
+      0.0,
+      0.5343,
+      2.4617
+    ],
+    "special_1": [
+      -0.0,
+      0.0,
+      0.7834,
+      2.4526
+    ],
+    "special_2": [
+      -0.0,
+      0.0,
+      0.7156,
+      2.4526
+    ],
+    "special_3": [
+      -0.0,
+      0.0,
+      0.7864,
+      2.4526
+    ],
+    "ultimate": [
+      -0.0,
+      0.0,
+      0.7757,
+      2.4526
+    ]
+  }
+}

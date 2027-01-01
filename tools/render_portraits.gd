@@ -2,6 +2,7 @@ extends SceneTree
 ## godot --path . --script res://tools/render_portraits.gd
 ## Retratos a partir del GLB del juego. No requiere capturar la ventana del editor.
 const BOOK := preload("res://data/archives89/catalog.tres")
+const DAVID := preload("res://actors/models/david_avatar.tscn")
 const OUTPUT := "res://art/portraits/"
 
 
@@ -32,8 +33,12 @@ func render() -> void:
 		light.light_color = Color(spec[1])
 		light.light_energy = spec[2]
 		stage.add_child(light)
-	for unit in BOOK.mecas:
-		var model := (load("res://art/models/archives89/" + unit.id + ".glb") as PackedScene).instantiate() as Node3D
+	var selected := OS.get_cmdline_user_args()
+	for unit: ArchiveUnit in BOOK.mecas:
+		if not selected.is_empty() and not selected.has(unit.id):
+			continue
+		var avatar := DAVID if unit.id == "david" else load("res://art/models/archives89/" + unit.id + ".glb") as PackedScene
+		var model := avatar.instantiate() as Node3D
 		stage.add_child(model)
 		FieldMaterials.armor(model)
 		var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D

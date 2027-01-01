@@ -12,6 +12,15 @@ FPS = 30
 SIDES = (-1, 1)
 
 
+def action_curves(rig, action):
+    """Resolve the F-curves for the rig's active slot on Blender 4.5 and 5."""
+    if hasattr(action, 'fcurves'):
+        return action.fcurves
+    from bpy_extras.anim_utils import action_get_channelbag_for_slot
+    channelbag = action_get_channelbag_for_slot(action, rig.animation_data.action_slot)
+    return channelbag.fcurves
+
+
 def side_name(s):
     return ".R" if s > 0 else ".L"
 
@@ -271,11 +280,11 @@ def animate(rig, style, enemy):
                 if bone.name == 'Hips':
                     bone.location = basis.inverted() @ Vector((0, 0, pose["height"]))
                     bone.keyframe_insert('location', frame=frame, group=bone.name)
-        for curve in action.fcurves:
+        for curve in action_curves(rig, action):
             for key in curve.keyframe_points:
                 key.interpolation = 'LINEAR'
         keep_above_ground(rig, points, action)
-        for curve in action.fcurves:
+        for curve in action_curves(rig, action):
             for key in curve.keyframe_points:
                 key.interpolation = 'LINEAR'
     rig.animation_data.action = bpy.data.actions['idle']

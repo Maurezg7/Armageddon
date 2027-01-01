@@ -97,7 +97,7 @@ func definition(model: ArchiveUnit) -> MechaData:
 		spec.tint = power.tint
 		# Mantener el ID interno de combate del adaptador, el guardado usa el ID del manifiesto.
 		var path := "res://art/models/archives89/%s.glb" % id
-		if ResourceLoader.exists(path):
+		if id != "david" and ResourceLoader.exists(path):
 			var scene := load(path) as PackedScene
 			if scene != null:
 				spec.avatar = scene

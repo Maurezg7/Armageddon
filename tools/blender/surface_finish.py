@@ -5,7 +5,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 
-def machine(mesh):
+def machine(mesh, rounded=False):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bm.normal_update()
@@ -13,7 +13,7 @@ def machine(mesh):
     edges = [e for e in bm.edges if e.is_manifold and e.calc_length() > .038
              and e.calc_face_angle() > radians(38)
              and all(a.calc_length() > .009 for v in e.verts for a in v.link_edges)]
-    if edges:
+    if edges and not rounded:
         bmesh.ops.bevel(bm, geom=edges, offset=.0032, segments=2, profile=.54,
                         affect='EDGES', clamp_overlap=True, loop_slide=False)
     bm.normal_update()
@@ -26,7 +26,7 @@ def machine(mesh):
     mesh.update()
 
 
-def finish(objects, organic=False):
+def finish(objects, organic=False, rounded=False):
     # Bake short-range occlusion in bind space. No extra shadow lights or runtime passes.
     coords, faces = [], []
     for obj in objects:
@@ -35,7 +35,7 @@ def finish(objects, organic=False):
             for face in mesh.polygons:
                 face.use_smooth = len(face.vertices) == 4
         elif obj.name != 'Optics':
-            machine(mesh)
+            machine(mesh, rounded)
         offset = len(coords)
         coords.extend(v.co.copy() for v in mesh.vertices)
         faces.extend(tuple(i + offset for i in p.vertices) for p in mesh.polygons)

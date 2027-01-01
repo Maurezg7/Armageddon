@@ -1,12 +1,20 @@
 # Archives ’89 · Estado de la alpha jugable
 
-Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `7812177`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
+Revisión del 1 de enero de 2027 en el árbol de trabajo. La entrada ahora abre el menú principal de Armageddon, con páginas para jugar, opciones y red local. No se publicó una versión comercial.
 
 ## Qué se puede jugar
 
-F5 abre el hangar de Historia. La ruta empieza en el hangar de los supervivientes y termina en Basán con Og. Hay 27 operaciones con tres encuentros cada una. Acercate a la señal, vencé a la patrulla y mantené R dentro de la zona. Se guarda al activar cada baliza. Los seis transportes avanzan al despejar el camino si el piloto permanece a menos de 12 m. Las fases segunda y tercera de Og piden romper un vínculo.
+F5 abre el menú principal. Jugar lleva a campaña, simulador o Supervivencia; el hangar de Historia conserva la selección de MECA y las rutas de partida. Las opciones guardan volúmenes independientes para música y efectos, volumen general, sensibilidad, pantalla completa, resolución, MSAA, sincronización vertical y sacudida de cámara.
+
+Multiplayer LAN usa ENet y admite un anfitrión y hasta tres invitados. La sala comparte nombres, altas y desconexiones. El anfitrión inicia Supervivencia para todos y cada jugador ve las posiciones y animaciones de los otros pilotos. La IA, la vida de los enemigos y el progreso todavía se simulan localmente en cada copia; el grupo comparte arena y presencia, pero aún no comparte una campaña cooperativa autoritativa. La conexión entre dos procesos locales no se pudo confirmar en este entorno aislado, así que el lobby necesita playtest en una red real antes de considerarse validado.
+
+La campaña empieza en el hangar de los supervivientes y termina en Basán con Og. Hay 27 operaciones con tres encuentros cada una. Acercate a la señal, vencé a la patrulla y mantené R dentro de la zona. Se guarda al activar cada baliza. Los seis transportes avanzan al despejar el camino si el piloto permanece a menos de 12 m. Las fases segunda y tercera de Og piden romper un vínculo.
 
 David está preseleccionado. Elegí de uno a tres integrantes entre los 24 disponibles desde el comienzo. Arrastrá sobre el modelo para girarlo. El botón de inicio identifica al MECA que se desplegará. Cambiá con 1, 2, 3 o cruceta izquierda, arriba, derecha. Usá Q para la habilidad y E para la disciplina. Esc abre los ajustes. El [registro de 125 fichas](REGISTRO_ASSETS.md) enlaza las fuentes y sus recursos jugables.
+
+## Menú, opciones y LAN
+
+La pantalla principal está en [main_menu.gd](../../ui/main_menu.gd), usa la paleta de carbón, hueso y oro viejo y presenta el GLB de David en el hangar de vista previa. El menú de pausa se mantiene en combate y conserva sus ajustes. La prueba [menu_test.tscn](../../tests/menu_test.tscn) valida carga de la página, opciones y estructura del lobby. Falta verificar el transporte ENet y la partida con dos equipos conectados a una LAN.
 
 ## Artes de combate
 
@@ -108,3 +116,21 @@ python3 tools/verify_archives89.py --write
 Las 21 armaduras posteriores al prólogo comparten un chasis modular y parte del movimiento. Los 74 orgánicos usan familias de anatomía, 15 clips por archivo y patrones comunes. Se necesita revisar deformación, armas, LOD y contacto de cada variante. Las colisiones continúan sobre cuerpos de juego de tamaño controlado. El tamaño de Og en combate se adapta a la arena. Los 27 escenarios se generan con geometría modular, cubiertas, iluminación y rutas propias dentro de un perímetro común. La historia condensa el guion a encuentros, escoltas, radio y anclas.
 
 **Próxima tarea de producción.** Jugar el prólogo sin ayudas de prueba, medir alcance, cámaras y dificultad en la plaza de Goliat, contrastar la lectura del ataque con su hitbox y terminar el arte del hangar antes de extender ese acabado a los demás reinos. Repetir la prueba de 100 soldados con posiciones y cámara deterministas para separar los costes de render y simulación.
+
+## David · revisión de la ilustración
+
+El modelo de alta densidad vive en `production/blender/models/mecas/reference_edition/`. Godot 4.8 abrió el GLB aislado y encontró las seis mallas, los 17 huesos y los 30 clips esperados. La capa tiene pliegues y rasgaduras modelados y está unida al torso. El muestreo de la geometría de las armas encontró vértices bajo el plano de reposo durante varios clips, incluidos ataques aéreos y saltos. Queda pendiente verificar su separación con la altura del controlador de juego, revisar intersecciones de capa y equipo en movimiento y aprobar el parecido de las cuatro vistas antes de integrar esta edición a Historia.
+
+`godot --headless --path . --import` devolvió 0. Las escenas `smoke_test.tscn`, `feature_test.tscn`, `campaign_test.tscn` y `hazard_test.tscn` ejecutadas con `godot --headless --path .` devolvieron 0 y mostraron PASS. El ensayo adicional de humo con `--fixed-fps 60` devolvió 1 con cinco fallos asociados a tiempos de hitstop y de ralentización. El importador registró errores de apertura del puerto de depuración en el entorno aislado. Falta evaluar rendimiento con render real.
+
+La revisión de superficies curvas de David se generó con `/usr/bin/blender` 5.3.1. Godot importó el GLB de revisión aislado con código 0 y encontró seis mallas, 17 huesos y 30 clips. El acabado se evalúa en Blender. La aprobación artística y la comprobación de la capa y las armas en movimiento siguen pendientes.
+
+El nuevo encargo se detiene en la [etapa 1 de análisis y despiece](../../production/blender/reviews/david_reference_analysis/01_DESPIECE.md) hasta que el autor apruebe las cotas. Los modelos de las dos revisiones anteriores sirven de diagnóstico. El alcance para Godot se fija en 30 000–60 000 triángulos y se comprobará en la etapa de exportación.
+
+El [blockout de David](../../production/blender/reviews/david_blockout/02_REVISION.md) tuvo dos rondas de correcciones a partir del frente. La revisión incluye las cuatro vistas y una silueta comparada. La lámina trasera y sus perfiles se incorporaron en dos rondas adicionales. La capa deja visible la mochila y la boleadora tiene una jerarquía independiente del lanzador, verificada en Blender. El torso final espera aprobación.
+
+La [etapa 3 · torso de David](../../production/blender/reviews/david_torso/03_REVISION.md) se modeló y revisó en dos rondas. La fuente de Blender contiene el armazón, el peto, el abdomen, los actuadores y la mochila de propulsores. Se verificaron 126 mallas base cerradas y 110 666 triángulos evaluados en el maestro. El personaje completo para Godot conserva el objetivo de 30 000–60 000 triángulos. La etapa 4 espera aprobación.
+
+La [etapa 4 de David](../../production/blender/reviews/david_character/04_REVISION.md) reúne el torso aprobado con casco, corona, brazos, piernas, capa y equipo. Blender 5.3.1 abrió el maestro y verificó su envolvente de 2,509 m y la suelta independiente de la boleadora. Quedan pendientes de aprobación la preparación de juego, la reducción a 30 000–60 000 triángulos y el GLB de la etapa 5.
+
+La [etapa 5 de David](../../production/blender/reviews/david_game/05_EXPORTACION.md) entregó el paquete para Godot. El personaje usa 56 898 triángulos y la boleadora independiente 1 388. Godot 4.8 importó ambos GLB, encontró 17 huesos y 30 clips, verificó los materiales horneados y comprobó que el socket sigue el ataque de la mano mientras el accesorio separado conserva su transformación. El rendimiento y las intersecciones de la capa durante una partida con el nuevo modelo siguen pendientes de evaluación visual en juego.
