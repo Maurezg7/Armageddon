@@ -19,7 +19,7 @@
 
 La campaña tiene 27 etapas en nueve reinos, 24 MECAS y 74 adversarios. Es una primera versión con escenarios modulares, familias de animación compartidas y tres encuentros por etapa. Historia es el único modo del menú. Las partidas anteriores se conservan por separado.
 
-[Estado y mediciones](docs/archives89/PRODUCTION_STATUS.md) · [Fuentes Blender y modelos por ID](docs/archives89/REGISTRO_ASSETS.md) · [Decisiones de integración](docs/ADR-001-archives89.md) · [Biblia de producción](docs/archives89/README.md)
+[Acabado de modelos y materiales](docs/archives89/PIPELINE_BLENDER.md#acabado-de-los-modelos-de-historia) · [Estado y mediciones](docs/archives89/PRODUCTION_STATUS.md) · [Fuentes Blender y modelos por ID](docs/archives89/REGISTRO_ASSETS.md) · [Decisiones de integración](docs/ADR-001-archives89.md) · [Biblia de producción](docs/archives89/README.md)
 
 ## Material de desarrollo
 

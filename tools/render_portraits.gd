@@ -35,6 +35,7 @@ func render() -> void:
 	for unit in BOOK.mecas:
 		var model := (load("res://art/models/archives89/" + unit.id + ".glb") as PackedScene).instantiate() as Node3D
 		stage.add_child(model)
+		FieldMaterials.armor(model)
 		var skeleton := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 		var head := skeleton.to_global(skeleton.get_bone_global_rest(skeleton.find_bone("Head")).origin)
 		var target := head + Vector3.UP * .058 * unit.height_m

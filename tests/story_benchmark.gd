@@ -31,6 +31,13 @@ func run() -> void:
 		var hero := host.waves.player
 		hero.set_invulnerable(true)
 		hero.position = host.story.destination + Vector3(0,0,5)
+		# La muestra requiere que ambos combatientes sigan vivos hasta el último cuadro.
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		for enemy in host.story.remaining:
+			enemy.hurtbox.invulnerable = true
+			enemy.health.max_health *= 100.
+			enemy.health.reset()
 		for i in WARMUP:
 			await get_tree().process_frame
 		if host.story.remaining.is_empty():
@@ -51,6 +58,10 @@ func run() -> void:
 			calls += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 			triangles += Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
 			physics += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+		if host.story.remaining.is_empty():
+			push_error("El encuentro terminó durante la medición")
+			get_tree().quit(1)
+			return
 		times.sort()
 		print("STORY %s %s px %s n=%d FPS=%.1f p95_ms=%.1f p99_ms=%.1f draw=%.1f primitives=%.0f physics_ms=%.2f" % [
 			host.story.op.id, host.story.remaining[0].data.id, get_viewport().get_texture().get_size(),

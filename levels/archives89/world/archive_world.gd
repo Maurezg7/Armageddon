@@ -3,12 +3,20 @@ extends Node3D
 ## Escenarios modulares en metros. La decoración no crea cuerpos de física.
 const ATLAS: ArchiveAtlas = preload("res://levels/archives89/world/routes.tres")
 const FLOOR_SHADER := preload("res://levels/archives89/world/ground.gdshader")
+const STRUCTURE := preload("res://levels/archives89/world/structure.gdshader")
+const STEEL := preload("res://art/surfaces/steel.png")
+const MINERAL := preload("res://art/surfaces/mineral.png")
+const TIMBER := preload("res://art/surfaces/timber.png")
+const CURRENT := preload("res://levels/archives89/world/current.gdshader")
 const BOX := 0
 const ROUND := 1
 const CONE := 2
 const GLOW := 3
 const ROCK := 4
 const SPHERE := 5
+const WATER := 6
+const LAVA := 7
+const BOUGHS := 8
 var stage: ArchiveStageMap
 var spawn: Vector3
 var objectives := PackedVector3Array()
@@ -54,7 +62,7 @@ func is_clear(at: Vector3, radius := 1.0) -> bool:
 
 func _ready() -> void:
 	assert(stage != null, "Llamar a configure antes de montar ArchiveWorld")
-	for i in 6:
+	for i in BOUGHS + 1:
 		_forms.append([])
 		_colors.append(PackedColorArray())
 	_lighting()
@@ -82,20 +90,37 @@ func _lighting() -> void:
 	env.sky = Sky.new()
 	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = stage.zenith.lightened(.59)
-	env.ambient_light_energy = .61
+	env.ambient_light_color = stage.zenith.lightened(.54).lerp(Color("#cbddfb"),.68)
+	env.ambient_light_energy = .65
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.ambient_light_sky_contribution = .08
 	env.tonemap_exposure = .89
 	env.fog_enabled = true
 	env.fog_density = .0054 if _index != 0 else .003
-	env.fog_light_color = stage.horizon.lerp(stage.zenith, .30)
+	env.fog_light_color = stage.horizon.lerp(stage.zenith, .30).lerp(Color("#b8c5dd"),.23)
 	world.environment = env
 	var sun := arena.get_node("Sun") as DirectionalLight3D
-	sun.light_color = stage.horizon.lightened(.57)
+	sun.light_color = stage.horizon.lightened(.77)
 	sun.light_energy = .98 if _index not in [0,8,15,16,17,26] else .76
 	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_split_1 = .36
+	sun.shadow_bias = .065
+	sun.shadow_normal_bias = 1.15
+	sun.directional_shadow_max_distance = 46.0
+	sun.directional_shadow_blend_splits = true
+	# Luz de rebote fría en las siluetas, sin otra pasada de sombras.
+	var bounce := DirectionalLight3D.new()
+	bounce.rotation_degrees = Vector3(-19,143,0)
+	bounce.light_color = Color("#bad9ff")
+	bounce.light_energy = .32
+	bounce.light_specular = .26
+	add_child(bounce)
 	var surface := ShaderMaterial.new()
 	surface.shader = FLOOR_SHADER
+	surface.set_shader_parameter(&"surface_map",STEEL if _index in [0,19] else MINERAL)
+	surface.set_shader_parameter(&"contact_map",FieldGeometry.contact_shade(stage))
 	surface.set_shader_parameter(&"stone", _s)
 	surface.set_shader_parameter(&"trim", _a)
 	surface.set_shader_parameter(&"route", stage.route)
@@ -168,21 +193,27 @@ func _terrain() -> void:
 
 
 func _horizon() -> void:
+	if _index > 2:
+		var ring := MeshInstance3D.new()
+		ring.mesh = FieldGeometry.ridges(hash(stage.stage_id),_d,_index in [12,13,22,24,25,26])
+		var rock := ShaderMaterial.new()
+		rock.shader = STRUCTURE
+		rock.set_shader_parameter(&"surface_map",MINERAL)
+		rock.set_shader_parameter(&"frequency",.064)
+		ring.material_override = rock
+		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(ring)
+		return
 	for i in 42:
 		var yaw := float(i)*TAU/42
 		var depth := _rng.randf_range(65,116)
 		var height := _rng.randf_range(14,47)
 		var width := _rng.randf_range(9,23)
 		var base := Vector3(sin(yaw)*depth,height*.45-3,cos(yaw)*depth)
-		if _index <= 2:
-			_box(base,Vector3(width,height,16),_d)
-			_box(base+Vector3.UP*height*.53,Vector3(width*.7,4,10),_s)
-			for j in 4:
-				_box(base+Vector3.UP*(height*.45-j*1.6),Vector3(width+.1,.4,16.1),_s)
-		else:
-			_shape(ROCK,base,Vector3(width,height,width*.9),_d.lerp(_s,_rng.randf()*.55),Vector3(0,i*11,0))
-			if _index in [12,13,22,24,25,26] and height>33:
-				_shape(CONE,base+Vector3.UP*(height*.53),Vector3(width*.54,height*.34,width*.5),_l)
+		_box(base,Vector3(width,height,16),_d)
+		_box(base+Vector3.UP*height*.53,Vector3(width*.7,4,10),_s)
+		for j in 4:
+			_box(base+Vector3.UP*(height*.45-j*1.6),Vector3(width+.1,.4,16.1),_s)
 
 
 func _box(p: Vector3, size: Vector3, color: Color, rotation_deg := Vector3.ZERO) -> void:
@@ -206,9 +237,13 @@ func _flush() -> void:
 	for i in _forms.size():
 		if _forms[i].is_empty():
 			continue
-		var primitive: PrimitiveMesh
-		if i == BOX or i == GLOW:
+		var primitive: Mesh
+		if i == BOX:
+			primitive = FieldGeometry.chamfered_box()
+		elif i in [GLOW,WATER,LAVA]:
 			primitive = BoxMesh.new()
+		elif i == BOUGHS:
+			primitive = FieldGeometry.boughs()
 		elif i == SPHERE:
 			var sphere := SphereMesh.new()
 			sphere.radial_segments = 24
@@ -218,20 +253,37 @@ func _flush() -> void:
 			primitive = sphere
 		else:
 			var tube := CylinderMesh.new()
-			tube.radial_segments = 7 if i == ROCK else 12
-			tube.rings = 0
+			tube.radial_segments = 24 if i == ROUND else 18
+			tube.rings = 5 if i == ROCK else 0
 			tube.height = 1.0
 			tube.bottom_radius = 1.0
 			tube.top_radius = 1.0 if i == ROUND else (.4 if i == ROCK else .02)
 			primitive = tube
-		var mat := StandardMaterial3D.new()
-		mat.vertex_color_use_as_albedo = true
-		mat.vertex_color_is_srgb = true
-		mat.metallic_specular = .12
-		mat.roughness = .88
-		if i == GLOW:
-			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		primitive.material = mat
+		var surface: Material
+		if i in [WATER,LAVA]:
+			var stream := ShaderMaterial.new()
+			stream.shader = CURRENT
+			stream.set_shader_parameter(&"flow_map",MINERAL)
+			stream.set_shader_parameter(&"lava",i == LAVA)
+			surface = stream
+		elif i == GLOW:
+			var glow := StandardMaterial3D.new()
+			glow.vertex_color_use_as_albedo = true
+			glow.vertex_color_is_srgb = true
+			glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			surface = glow
+		else:
+			var mat := ShaderMaterial.new()
+			mat.shader = STRUCTURE
+			var industrial := _index in [0,19,24] and i in [BOX,ROUND]
+			var wood := _index in [4,12,13,15,16,17,18] and i in [ROUND,BOX]
+			mat.set_shader_parameter(&"surface_map",STEEL if industrial else (TIMBER if wood else MINERAL))
+			mat.set_shader_parameter(&"metal",.42 if industrial else .025)
+			mat.set_shader_parameter(&"frequency",.48 if industrial else .32)
+			mat.set_shader_parameter(&"relief",.31 if industrial else .52)
+			mat.set_shader_parameter(&"rock",i == ROCK)
+			mat.set_shader_parameter(&"masonry",i == BOX and not industrial and not wood)
+			surface = mat
 		var batch := MultiMesh.new()
 		batch.transform_format = MultiMesh.TRANSFORM_3D
 		batch.use_colors = true
@@ -242,7 +294,8 @@ func _flush() -> void:
 			batch.set_instance_color(j, _colors[i][j])
 		var group := MultiMeshInstance3D.new()
 		group.multimesh = batch
-		if i == GLOW:
+		group.material_override = surface
+		if i in [GLOW,WATER,LAVA]:
 			group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(group)
 	_forms.clear()
@@ -284,14 +337,14 @@ func _tree(p: Vector3, h: float, broad := false) -> void:
 			var rise := h*(.91 + .24*cos(yaw*2.))
 			var limb := Vector3(cos(yaw)*h*.31,rise,sin(yaw)*h*.31)
 			_line(p+Vector3.UP*(h*.48),p+limb,h*.058,Color("#62453b"),ROUND)
-			_shape(ROCK,p+limb,Vector3(.325*h,h*.38,.235*h),foliage.darkened(i*.059),Vector3(i*4,i*27,i*2-12))
+			_shape(SPHERE,p+limb,Vector3(.325*h,h*.211,.235*h),foliage.darkened(i*.059),Vector3(i*4,i*27,i*2-12))
 			_line(p+limb,p+limb-Vector3(0,h*(.25+.22*sin(yaw)),0),.1,_d,ROUND)
 		return
-	_shape(ROUND,p+Vector3.UP*h*.53,Vector3(h*.105,h*1.06,h*.105),Color("#493738"))
+	_shape(ROUND,p+Vector3.UP*h*.53,Vector3(h*.054,h*1.06,h*.054),Color("#493738"))
 	for j in 4:
 		var r := h*(.56-j*.085)
 		var branch := p+Vector3(0,h*(.82+j*.17),0)
-		_shape(CONE, branch,Vector3(r,h*.56,r),foliage.lightened(j*.036),Vector3(0,j*36,0))
+		_shape(BOUGHS, branch,Vector3(r,h*.56,r),foliage.lightened(j*.036),Vector3(0,j*36,0))
 
 
 func _gate(p: Vector3, w: float, h: float, style := 0) -> void:
@@ -319,11 +372,7 @@ func _pyramid(at: Vector3, n: int, width: float, step: float) -> void:
 
 
 func _water(p: Vector3, size: Vector3, lava := false) -> void:
-	var color := Color("#b93621") if lava else Color("#2e7c94")
-	_shape(GLOW if lava else BOX,p,size,color)
-	for i in 24:
-		var offset := Vector3(_rng.randf_range(-.43,.43)*size.x,size.y*.5+.025,_rng.randf_range(-.45,.45)*size.z)
-		_shape(GLOW,p+offset,Vector3(size.x*.09,.04,.12),Color("#ff8535") if lava else Color("#93d4cb"))
+	_shape(LAVA if lava else WATER,p,size,Color.WHITE)
 
 
 func _crane(at: Vector3, side: float) -> void:

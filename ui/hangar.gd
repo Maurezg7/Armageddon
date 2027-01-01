@@ -29,9 +29,20 @@ func _ready() -> void:
 	var environment := Environment.new()
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(.79,.84,.97)
-	environment.ambient_light_energy = .68
+	environment.ambient_light_energy = .48
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure = 1.05
+	environment.sky = Sky.new()
+	var sky := ProceduralSkyMaterial.new()
+	sky.sky_top_color = Color("#7a91b4")
+	sky.sky_horizon_color = Color("#d0d5df")
+	sky.ground_horizon_color = Color("#645347")
+	sky.ground_bottom_color = Color("#121921")
+	environment.sky.sky_material = sky
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	camera.environment = environment
-	_light(Vector3(-38, 144, 0), Color("#fff1dc"), 1.42)
+	_light(Vector3(-38, 144, 0), Color("#fff1dc"), 1.75)
+	_light(Vector3(-14, -123, 0), Color("#84caff"), .68)
 	_light(Vector3(-26, -43, 0), Color("#ebb478"), 2.25)
 
 
@@ -56,6 +67,7 @@ func display(spec: MechaData, height := 2.36) -> void:
 		_model.free()
 	_model = spec.avatar.instantiate() as Node3D
 	_stage.add_child(_model)
+	FieldMaterials.armor(_model)
 	_motion = ActorMotion.new(_model)
 	if _motion.animator.has_animation(&"hover"):
 		_motion.play(&"hover")

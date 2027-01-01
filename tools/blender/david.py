@@ -14,6 +14,7 @@ import armature as motion
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import battalion
 import weapon_forms
+from surface_finish import finish
 catalog=json.loads((root/'docs/archives89/data/armageddon_archives89.json').read_text())
 heights={m['id']:m['height_m'] for m in catalog['mecas']}
 
@@ -524,6 +525,7 @@ elif not standard:
     rig.scale=((1.056 if commander else .91)*scale,scale,scale)
 
 scene.frame_set(0)
+finish(objects)
 def tri(obj):return sum(len(p.vertices)-2 for p in obj.data.polygons)
 stats={'height_rest':max(p.co.z for o in objects for p in o.data.vertices),'foot_z':min(v.co.z for o in objects for v in o.data.vertices if o.vertex_groups[v.groups[0].group].name.startswith('Foot')),'triangles':[sum(map(tri,objects))],'actions':sorted(a.name for a in bpy.data.actions),'bones':len(rig.data.bones),'batches':len(objects),'vertices':sum(len(o.data.vertices) for o in objects),'forward':'+Y -> -Z','source_units':'m','fps':30}
 stats['height_rest']*=rig.scale.z

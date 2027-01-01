@@ -66,6 +66,12 @@ func exercise(profile: EnemyData, phase: int) -> void:
 	unit.position = Vector3(0,.05,-minf(art.reach-.3,8.0))
 	host.waves.container.add_child(unit)
 	await ticks(3)
+	if phase == 0:
+		var body := unit.visual.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		var mat := body.material_override as StandardMaterial3D
+		check(mat != null and mat.normal_enabled and mat.normal_texture == FieldMaterials.SCALES
+				and mat.albedo_texture == FieldMaterials.HIDE and body.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] != null,
+				profile.display_name + " · relieve orgánico")
 	if phase > 0:
 		unit.health.take_damage(unit.health.max_health*(.5 if phase==1 else .8))
 	var entered := false

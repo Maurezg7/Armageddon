@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import armature as arm
+sys.path.insert(0,str(ROOT/'tools/blender'))
+from surface_finish import finish
 BOOK=json.loads((ROOT/'docs/archives89/data/armageddon_archives89.json').read_text())
 ART=ROOT/'art/models/archives89/creatures'
 SRC=ROOT/'production/blender/models/nephilim'
@@ -94,6 +96,10 @@ def shade(h,k):
     return tuple(min(1,(int(h[j:j+2],16)/255)**2.2*k) for j in [0,2,4])+(1.,)
 def loft(b,c,path,n=9):
     # Section radii are perpendicular to the centre-line. Carry the transverse axis along it.
+    # Sample the silhouette more finely on large muscle sections and curved weapons.
+    if n > 4:
+        radius=max(max(p[3:]) for p in path)
+        n=max(n, 28 if radius>=.145 else 18 if radius>=.063 else 10)
     start=len(vertices); prev=None
     for i,p in enumerate(path):
         v=V(p[:3]); d=(V(path[min(i+1,len(path)-1)][:3])-V(path[max(0,i-1)][:3])).normalized()
@@ -111,7 +117,9 @@ def loft(b,c,path,n=9):
     faces.append(tuple(range(len(vertices)-n,len(vertices))))
 def bulb(b,c,pos,rx,ry,rz,n=9):
     x,y,z=pos
-    loft(b,c,[(x,y,z+rz*a,rx*k,ry*k) for a,k in [(-1,.24),(-.65,.78),(.03,1),(.67,.78),(1,.23)]],n)
+    rings = 12 if max(rx,ry,rz) >= .13 else 8 if max(rx,ry,rz) >= .06 else 6
+    angles=[pi*(i/rings-.5)*.953 for i in range(rings+1)]
+    loft(b,c,[(x,y,z+rz*sin(a),rx*cos(a),ry*cos(a)) for a in angles],n)
 def bar(b,c,a,z,r,q=None,n=8):
     loft(b,c,[(*a,r),(*z,q if q is not None else r)],n)
 def thorn(b,c,a,z,r):
@@ -150,7 +158,14 @@ def face(b,x,y,z,w,shape):
                 thorn(b,BONE,(x+.11*w*s,y+.18*w,z-.14*w),(x+.154*w*s,y+.262*w,z+.003*w),.035*w)
     for s in [-1,1]:
         bulb(b,BLACK,(x+s*.092*w,y+.136*w,z+.041*w),.068*w,.043*w,.046*w,7)
-        bulb(b,'ffd565',(x+s*.09*w,y+.17*w,z+.041*w),.034*w,.017*w,.021*w,7)
+        bulb(b,'ed9c2d',(x+s*.09*w,y+.17*w,z+.041*w),.034*w,.017*w,.021*w,7)
+        bulb(b,BLACK,(x+s*.09*w,y+.186*w,z+.041*w),.009*w,.005*w,.014*w,8)
+        bulb(b,'f9f8e8',(x+s*.083*w,y+.19*w,z+.048*w),.004*w,.003*w,.004*w,6)
+        # Socket rim, temple, cheekbone and folded lower lid.
+        loft(b,skin,[(x+s*u*w,y+v*w,z+h*w,r*w) for u,v,h,r in
+             [(.043,.164,.027,.008),(.092,.17,.013,.011),(.146,.129,.032,.013),(.159,.10,.054,.004)]])
+        loft(b,skin,[(x+s*u*w,y+v*w,z+h*w,r*w) for u,v,h,r in
+             [(.15,.075,.022,.03),(.143,.119,-.008,.036),(.111,.156,-.046,.019)]])
         bar(b,skin,(x+.018*s*w,y+.184*w,z+.046*w),(x+.17*s*w,y+.104*w,z+.113*w),.032*w,.048*w)
     if shape in ['buffalo','bull','goat']:
         for s in [-1,1]:
@@ -190,6 +205,12 @@ def humanoid():
                     t=bottom+.045+j*.042
                     bar(b,GOLD if j!=1 else LEATHER,(y,0,t),(y,0,t+.04),R*(.85+.08*j),R*(.91+.08*j),10)
         bulb('Arm'+side,skin,(a,0,1.74),.207*amp,.199*amp,.199*amp)
+        # Deltoid insertion, biceps, triceps and paired scapular ridges.
+        for sign in (-1,1):
+            loft('Arm'+side,skin,[(e,sign*.073,1.35,.038*amp),(e,sign*.105,1.48,.09*amp),
+                ((a+e)/2,sign*.104,1.57,.10*amp),(a,sign*.088,1.72,.051*amp)],16)
+        loft(torso,skin,[(s*.115*width,-.11,1.87,.074),(s*.26*width,-.164,1.73,.124),
+             (s*.28*width,-.146,1.57,.092),(s*.19*width,-.102,1.34,.035)],18)
         bulb('Hand'+side,skin,(e,.032,.93),.102*amp,.12*amp,.137*amp)
         bulb('Foot'+side,LEATHER,(leg,.072,.095),.152,.241,.095)
         for j in range(4):
@@ -370,10 +391,8 @@ def bind():
     attr.layer_name='Tint'
     tree.links.new(attr.outputs['Color'],tree.nodes['Principled BSDF'].inputs['Base Color'])
     mesh.materials.append(mat)
-    uv=mesh.uv_layers.new()
-    for loop in mesh.loops:
-        v=vertices[loop.vertex_index]
-        uv.data[loop.index].uv=(v.x*.2+.5,v.z*.24+.12)
+    mesh.uv_layers.new()
+    finish([model],organic=True)
     return model
 
 def motion(biped,style):

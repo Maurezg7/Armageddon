@@ -3,6 +3,8 @@ uniform vec4 stone : source_color;
 uniform vec4 trim : source_color;
 uniform vec2 route[4];
 uniform int style;
+uniform sampler2D surface_map : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D contact_map : repeat_disable, filter_linear;
 varying vec2 pos;
 
 void vertex() {
@@ -74,7 +76,19 @@ void fragment() {
 	ground = mix(ground, trim.rgb, (border + dash * stripe) * (.5 + .19 * grain));
 	float circle = abs(length(pos - route[3]) - 8.95);
 	ground = mix(ground, trim.rgb, (1. - smoothstep(.045, .13, circle)) * .44);
-	ALBEDO = ground;
-	ROUGHNESS = metal ? .68 : .93;
-	SPECULAR = metal ? .24 : .11;
+	vec4 grain_map = texture(surface_map,pos * .361);
+	vec4 drift = texture(surface_map,pos * .058 + .23);
+	float wear = grain_map.b*.74 + drift.b*.26;
+	float damp = smoothstep(.52,.82,drift.a) * (1. - smoothstep(.0,.76,wear));
+	ground *= (.54 + wear*.86) * (1.-.32*damp);
+	vec2 slope = (grain_map.rg*2.-1.)*(metal ? .27 : .54);
+	vec2 bevel = (1.-smoothstep(vec2(.002),vec2(.011),a)) * sign(fract(tile)-.5);
+	slope += bevel * .23;
+	NORMAL = normalize(NORMAL+(VIEW_MATRIX*vec4(slope.x,0.,-slope.y,0.)).xyz);
+	float contact = texture(contact_map,pos / 64. + .5).r;
+	ALBEDO = ground * contact;
+	AO = contact;
+	METALLIC = metal ? .31 : .018;
+	ROUGHNESS = clamp(grain_map.a-.21*damp+.1*(1.-seams),.35,.97);
+	SPECULAR = metal ? .53 : .29;
 }

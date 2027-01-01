@@ -27,6 +27,8 @@ static func build(visual: MeshInstance3D, material: StandardMaterial3D, data: En
 	var model := model_scene.instantiate() as Node3D
 	model.scale = Vector3.ONE * visual.position.y / 1.2
 	model.position.y = -visual.position.y
+	if model.scene_file_path.contains("/archives89/creatures/"):
+		FieldMaterials.organic(material)
 	visual.mesh = null
 	visual.add_child(model)
 	# Un material por enemigo para que brillo y camuflaje afecten a toda la armadura.

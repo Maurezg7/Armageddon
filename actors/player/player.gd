@@ -107,6 +107,7 @@ func replace_avatar() -> void:
 		child.free()
 	var model := avatar_scene.instantiate() as Node3D
 	$Visual.add_child(model)
+	FieldMaterials.armor(model)
 	motion = ActorMotion.new(model)
 	if _flash_material != null:
 		_setup_flash()

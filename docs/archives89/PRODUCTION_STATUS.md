@@ -1,6 +1,6 @@
 # Archives ’89 · Estado de la alpha jugable
 
-Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `2846322`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
+Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `7812177`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
 
 ## Qué se puede jugar
 
@@ -26,12 +26,26 @@ Se sustituyó la entrada del prototipo por [el hangar de Historia](../../ui/sort
 
 En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable exportado. Se inició la primera misión con San Martín, se hizo el relevo con 1 y se abrió la pausa de Ragnar. El progreso se guardó en una ruta de prueba. F3 permite consultar los contadores.
 
+## Geometría, superficies e iluminación
+
+Se regeneraron los 24 MECAS y los 74 adversarios en Blender, junto con los GLB y los retratos del escuadrón. Las armaduras tienen entre 29 736 y 37 192 triángulos en la malla principal. David pasó de 11 884 a 32 176 y Goliat de 10 260 a 38 248. Las criaturas van de 13 208 a 73 000. El [registro por modelo](REGISTRO_ASSETS.md) permite identificar las más caras. Los ataques, esqueletos y cuerpos de colisión se conservan.
+
+El [acabado](PIPELINE_BLENDER.md#acabado-de-los-modelos-de-historia) combina bordes biselados, oclusión de contacto, superficies de metal y piel y reflejos del entorno. Los escenarios comparten módulos con materiales de piedra, acero y madera, una máscara de sombra junto a las coberturas, relieve de montaña, ramas y corrientes de agua o lava donde corresponde. Se revisaron en pantalla el hangar y capturas preparadas en once etapas. Los diseños de personajes y parte de la arquitectura siguen estilizados.
+
+En una pasada de [Historia](../../tests/story_benchmark.gd) a 1920 × 1080 sin sincronización vertical en la Radeon 610M, cada encuentro tuvo un adversario activo, 80 cuadros de preparación y 150 de muestra. La prueba mantiene vivos a los combatientes. Se usaron dos divisiones de sombra direccional y se excluyó el relieve lejano de la proyección de sombras. No se garantiza un mínimo de 60 FPS ni se extrapolan estos resultados a multitudes.
+
+| Encuentro con el acabado actual | FPS medios | p95 en ms |
+|---|---:|---:|
+| Hangar, primer refaíta | 58,3 | 18,9 |
+| Japón, Shuten-dōji | 59,6 | 18,6 |
+| Basán, Og | 61,0 | 18,7 |
+
 ## Alcance por fase
 
 | Fase | Estado | Evidencia y criterio |
 |---|---|---|
 | G0 · Auditoría | Validado en este equipo | 11 suites previas, 937 comprobaciones. Se conservaron prototipo, 13 láminas, manifiesto y partidas. Tres mediciones de carga clásica. |
-| G1 · David | Integrado | Fuente Blender, GLB de 11 884 triángulos, altura de reposo de 2,39 m incluida la antena, 17 huesos, 30 clips. Cuatro vistas. El piloto prueba impacto, salto, aterrizaje, relevo y colisión. |
+| G1 · David | Integrado | Fuente Blender, GLB de 32 176 triángulos, altura de reposo de 2,39 m incluida la antena, 17 huesos, 30 clips. Cuatro vistas. El piloto prueba impacto, salto, aterrizaje, relevo y colisión. |
 | G2 · Escuadrón | Integrado | 24 perfiles de misión y 24 armaduras, un cuerpo activo y dos reservas. Guardado de formato 2, espera de seis segundos, relevo al caer y restauración de estado. Pruebas de selección inválida, repetición, bloqueo, teclado y evento de cruceta. |
 | G3 · Neo-Babylon | Integrado como prototipo | Tres trazados, rescate, comunicaciones y plaza. Goliat tiene escena, perfil de tres fases y modelo propio. |
 | G4 · Siete frentes | Integrado como prototipo | 21 etapas. Japón incluye cinco tipos de oni, tengu y Orochi. Los 27 subjefes y 38 tropas de toda la campaña tienen ficha, GLB y estadísticas. |
@@ -40,7 +54,7 @@ En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable export
 
 ## Evidencia y reproducción
 
-Los resultados locales se entregan en Archives89-Verificacion.zip. Incluye las salidas con comandos y códigos, capturas de la aplicación y recorridos de rendimiento. Archives89-Inspeccion-MECAS.zip contiene 96 vistas de las armaduras y sus informes. El video de inspección dura 106 segundos y reúne modelos y trazados. Las imágenes del catálogo son referencias originales facilitadas con la documentación. Las geometrías nuevas se construyeron localmente. La música del video es la pista del proyecto `audio/babel.ogg`. Revisar permisos del conjunto antes de distribución pública.
+La evidencia de la revisión anterior se conserva en Archives89-Verificacion.zip. Incluye las salidas con comandos y códigos, capturas de la aplicación y recorridos de rendimiento. El archivo previo Archives89-Inspeccion-MECAS.zip contiene 96 vistas de las armaduras y sus informes. El video de inspección dura 106 segundos y reúne modelos y trazados. Las imágenes del catálogo son referencias originales facilitadas con la documentación. Las geometrías nuevas se construyeron localmente. La música del video es la pista del proyecto `audio/babel.ogg`. Revisar permisos del conjunto antes de distribución pública.
 
 Desde la raíz del proyecto se puede repetir la validación con Bash.
 
@@ -56,7 +70,7 @@ for suite in smoke feature campaign hazard checkpoint arsenal guardian movement 
 done
 ```
 
-Se registraron 3 031 comprobaciones correctas contando las líneas OK con o sin sangría. La importación y las 20 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
+Se registraron 3 129 comprobaciones correctas contando las líneas OK con o sin sangría. La importación y las 20 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
 
 **Entorno de medición.** Void Linux, Ryzen 5 7520U, 7,1 GiB de RAM utilizables, Radeon 610M, Mesa 26.2.8, Godot 4.8 estable, OpenGL Compatibility. Blender 4.5.18 para las fuentes. Mediciones de la integración anterior al cambio de menú. Tres pasadas por prueba con render a 1920 × 1080 y sincronización vertical desactivada. La tabla usa la mediana de las tres medias de FPS y la mediana del percentil 95 de tiempo de cuadro.
 
@@ -70,7 +84,7 @@ Se registraron 3 031 comprobaciones correctas contando las líneas OK con o sin 
 
 La prueba clásica de estrés quedó por debajo del objetivo de 60 FPS. Las llamadas de dibujo finales variaron entre 166 y 428 en la base y entre 453 y 460 en la segunda tanda. El movimiento de cámara y los actores visibles influyen en la comparación. Los tres encuentros nuevos miden un rival activo tras 80 cuadros de calentamiento y 150 de muestreo. No representan una sesión completa. No se midió por separado el coste de GPU.
 
-En el ejecutable Linux, con datos aislados, se verificaron menú, despliegue, primer combate, pausa y salida. En dos capturas previas de combate el contador marcó 31 con sincronización vertical y 66 sin ella. El arranque final en Linux la desactiva y permite reactivarla en pausa. Las lecturas puntuales son orientativas. La configuración evita bajar resolución, sombras o antialiasing. Windows se exportó con PCK embebido y se comprobó el ZIP, sin ejecutar el juego en ese sistema.
+En el ejecutable Linux, con datos aislados, se verificaron menú, despliegue, primer combate, pausa y salida. En dos capturas previas de combate el contador marcó 31 con sincronización vertical y 66 sin ella. El arranque final en Linux la desactiva y permite reactivarla en pausa. Las lecturas puntuales son orientativas. La revisión actual mantiene la resolución y el antialiasing y ajusta las divisiones de sombra. Windows se exportó con PCK embebido y se comprobó el ZIP, sin ejecutar el juego en ese sistema.
 
 ```bash
 godot --path . --disable-vsync res://tests/crowd_benchmark.tscn -- 1080

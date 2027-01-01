@@ -26,6 +26,12 @@ func run() -> void:
 			continue
 		var model := team.frame(0).avatar.instantiate() as Node3D
 		add_child(model)
+		FieldMaterials.armor(model)
+		var hull := model.find_child("Hull", true, false) as MeshInstance3D
+		var mat := hull.material_override as StandardMaterial3D if hull != null else null
+		check(mat != null and mat.normal_enabled and mat.normal_texture == FieldMaterials.MACHINING
+				and mat.roughness_texture == FieldMaterials.WEAR and mat.albedo_texture == FieldMaterials.ENAMEL
+				and hull.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] != null, unit.title + " · relieve y esmalte")
 		var motion := ActorMotion.new(model)
 		motion.animator.advance(.1)
 		await get_tree().physics_frame
