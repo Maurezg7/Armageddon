@@ -1,0 +1,1024 @@
+{
+  "version": "archives89_canon_v3",
+  "mecas": [
+    {
+      "id": "david",
+      "name": "David",
+      "tradition": "Hebrea",
+      "reference_type": "Figura bíblica",
+      "palette": "marfil, oliva y bronce",
+      "silhouette": "compacto, peto leonino grabado, visor único y perfil humanoide",
+      "equipment": "espada de placa y honda electromagnética",
+      "skill": "Lanza de Belén: estocada a distancia que expone un núcleo de anclaje",
+      "role": "Equilibrado",
+      "height_m": 2.4
+    },
+    {
+      "id": "ragnar",
+      "name": "Ragnar",
+      "tradition": "Nórdica",
+      "reference_type": "Legendario",
+      "palette": "carbón, acero y ocre",
+      "silhouette": "torso ancho, hombreras de rompehielos, protectores de antebrazo",
+      "equipment": "hacha industrial de doble mano",
+      "skill": "Berserker: sobrecarga de fuerza con disipación térmica",
+      "role": "Ruptura",
+      "height_m": 2.7
+    },
+    {
+      "id": "merlin",
+      "name": "Merlin",
+      "tradition": "Británica artúrica",
+      "reference_type": "Legendario",
+      "palette": "azul petróleo, gris y ámbar",
+      "silhouette": "alto, estrecho, antenas desplegables y mochila de radio",
+      "equipment": "báculo antena, drones de reconocimiento",
+      "skill": "Cortina: interferencia y revelado de enemigos ocultos",
+      "role": "Soporte",
+      "height_m": 2.5
+    },
+    {
+      "id": "leonidas",
+      "name": "Leónidas",
+      "tradition": "Griega",
+      "reference_type": "Histórico",
+      "palette": "bronce mate, oliva",
+      "silhouette": "torso rectangular y silueta de escudo alto",
+      "equipment": "lanza hidráulica y escudo balístico",
+      "skill": "Falange: bloqueo amplio y apertura de contraataque",
+      "role": "Defensa",
+      "height_m": 2.7
+    },
+    {
+      "id": "ramses",
+      "name": "Ramsés",
+      "tradition": "Egipcia",
+      "reference_type": "Histórico (Ramsés II)",
+      "palette": "arena, latón, azul apagado",
+      "silhouette": "placas laterales del casco inspiradas en tocados antiguos",
+      "equipment": "cetro blindado con emisor de pulso",
+      "skill": "Sello del Sol: zona defensiva breve",
+      "role": "Comando",
+      "height_m": 2.6
+    },
+    {
+      "id": "musashi",
+      "name": "Musashi",
+      "tradition": "Japonesa",
+      "reference_type": "Histórico",
+      "palette": "azul noche, rojo óxido, acero",
+      "silhouette": "cintura estrecha, hombreras lamelares, casco sin rostro",
+      "equipment": "hoja larga y corta motorizadas",
+      "skill": "Dos Cielos: contraataque encadenado tras esquiva",
+      "role": "Duelista",
+      "height_m": 2.35
+    },
+    {
+      "id": "arjuna",
+      "name": "Arjuna",
+      "tradition": "India",
+      "reference_type": "Épico/legendario",
+      "palette": "verde jade, pizarra, latón",
+      "silhouette": "ligero, estabilizadores y visor telescópico",
+      "equipment": "arco electromagnético y flechas de carga",
+      "skill": "Flecha del horizonte: precisión sobre zonas vulnerables",
+      "role": "Precisión",
+      "height_m": 2.4
+    },
+    {
+      "id": "gilgamesh",
+      "name": "Gilgamesh",
+      "tradition": "Mesopotámica",
+      "reference_type": "Épico/legendario",
+      "palette": "bronce, arena, gunmetal",
+      "silhouette": "brazos enormes y torso compacto, juntas reforzadas",
+      "equipment": "dos guanteletes hidráulicos",
+      "skill": "Muralla de Uruk: derriba armadura enemiga",
+      "role": "Ruptura",
+      "height_m": 2.9
+    },
+    {
+      "id": "rostam",
+      "name": "Rostam",
+      "tradition": "Persa",
+      "reference_type": "Épico/legendario",
+      "palette": "ocre, cobre, grafito",
+      "silhouette": "hombrera izquierda masiva y cuello bajo",
+      "equipment": "maza pesada industrial",
+      "skill": "Golpe del Simurgh: impulso y golpe descendente",
+      "role": "Demolición",
+      "height_m": 2.8
+    },
+    {
+      "id": "sun_wukong",
+      "name": "Sun Wukong",
+      "tradition": "China",
+      "reference_type": "Literario/legendario",
+      "palette": "rojo oxidado, oliva, oro apagado",
+      "silhouette": "delgado, tobillos elásticos de pistón y micropropulsores",
+      "equipment": "bastón telescópico",
+      "skill": "Salto de nube: cadena de movilidad aérea",
+      "role": "Movilidad",
+      "height_m": 2.3
+    },
+    {
+      "id": "cuauhtemoc",
+      "name": "Cuauhtémoc",
+      "tradition": "Mexica",
+      "reference_type": "Histórico",
+      "palette": "verde bosque, cobre, grafito",
+      "silhouette": "cabeza con perfil de águila tecnológica y hombros escalonados",
+      "equipment": "macuahuitl de segmentos compuestos",
+      "skill": "Águila: entrada oblicua y corte de flanco",
+      "role": "Asalto",
+      "height_m": 2.5
+    },
+    {
+      "id": "san_martin",
+      "name": "San Martín",
+      "tradition": "Argentina",
+      "reference_type": "Histórico",
+      "palette": "celeste apagado, marfil, acero",
+      "silhouette": "silueta de caballería compacta, mochila de montaña y visor horizontal",
+      "equipment": "sable corvo mecanizado",
+      "skill": "Cruce: impulso largo con estabilidad en pendientes",
+      "role": "Movilidad",
+      "height_m": 2.45
+    },
+    {
+      "id": "cuchulainn",
+      "name": "Cúchulainn",
+      "tradition": "Irlandesa",
+      "reference_type": "Legendario",
+      "palette": "verde cazador, acero, amarillo apagado",
+      "silhouette": "liviano, protección de pierna articulada",
+      "equipment": "lanza hidráulica inspirada en Gáe Bolg",
+      "skill": "Ráfaga: contraataque rápido",
+      "role": "Duelista",
+      "height_m": 2.35
+    },
+    {
+      "id": "juana_de_arco",
+      "name": "Juana de Arco",
+      "tradition": "Francesa",
+      "reference_type": "Histórica",
+      "palette": "marfil, acero, bermellón",
+      "silhouette": "mástil de comunicaciones alto y silueta protectora",
+      "equipment": "espada y estandarte antena",
+      "skill": "Señal de reunión: recupera reservas del equipo",
+      "role": "Soporte",
+      "height_m": 2.5
+    },
+    {
+      "id": "el_cid",
+      "name": "El Cid",
+      "tradition": "Castellana",
+      "reference_type": "Histórico/legendario",
+      "palette": "rojo ladrillo, acero, cuero",
+      "silhouette": "placa de pecho frontal y escudo oval",
+      "equipment": "espada inspirada en Tizona y escudo",
+      "skill": "Respuesta: parry seguido de corte",
+      "role": "Defensa",
+      "height_m": 2.5
+    },
+    {
+      "id": "escipion",
+      "name": "Escipión",
+      "tradition": "Romana",
+      "reference_type": "Histórico",
+      "palette": "arena, gunmetal, ocre",
+      "silhouette": "cuadrado, mochila de mando y barras de identificación",
+      "equipment": "gladius y escudo",
+      "skill": "Formación: protege durante relevo",
+      "role": "Comando",
+      "height_m": 2.6
+    },
+    {
+      "id": "ilya_muromets",
+      "name": "Ilya Muromets",
+      "tradition": "Eslava oriental",
+      "reference_type": "Legendario",
+      "palette": "grafito, verde oscuro",
+      "silhouette": "chasis ultrapesado, guardabarros y amplia base",
+      "equipment": "maza hidráulica",
+      "skill": "Bogatyr: resistencia y onda de impacto",
+      "role": "Defensa",
+      "height_m": 2.95
+    },
+    {
+      "id": "yi_sun_sin",
+      "name": "Yi Sun-sin",
+      "tradition": "Coreana",
+      "reference_type": "Histórico",
+      "palette": "azul naval, verde apagado",
+      "silhouette": "joroba baja con placas superpuestas tipo cubierta naval",
+      "equipment": "artillería ficticia de precisión y visor de cálculo",
+      "skill": "Tortuga: cobertura frontal breve",
+      "role": "Artillería",
+      "height_m": 2.75
+    },
+    {
+      "id": "lapu_lapu",
+      "name": "Lapu-Lapu",
+      "tradition": "Filipina",
+      "reference_type": "Histórico",
+      "palette": "gris tropical, ocre, acero",
+      "silhouette": "liviano, hombros compactos, visor envolvente",
+      "equipment": "hojas dobles",
+      "skill": "Mactán: esquiva lateral y doble tajo",
+      "role": "Duelista",
+      "height_m": 2.35
+    },
+    {
+      "id": "pachacutec",
+      "name": "Pachacútec",
+      "tradition": "Inca",
+      "reference_type": "Histórico",
+      "palette": "cobre, piedra gris, oliva",
+      "silhouette": "placas escalonadas, pies anchos para montaña",
+      "equipment": "martillo sísmico de ficción",
+      "skill": "Andén: estabiliza zona y abre una brecha",
+      "role": "Control",
+      "height_m": 2.7
+    },
+    {
+      "id": "sundiata",
+      "name": "Sundiata",
+      "tradition": "Mandinga",
+      "reference_type": "Histórico/épico",
+      "palette": "latón, oliva, marrón",
+      "silhouette": "blindaje atlético con emblema leonino abstracto",
+      "equipment": "lanza reforzada",
+      "skill": "León de Mali: avance protegido",
+      "role": "Asalto",
+      "height_m": 2.6
+    },
+    {
+      "id": "nzinga",
+      "name": "Nzinga",
+      "tradition": "Ndongo y Matamba",
+      "reference_type": "Histórica",
+      "palette": "granate, grafito, cobre",
+      "silhouette": "comando ligero de hombros asimétricos y radio compacta",
+      "equipment": "lanza y drones exploradores",
+      "skill": "Pacto: marca enemigos y acelera reparto táctico",
+      "role": "Comando",
+      "height_m": 2.5
+    },
+    {
+      "id": "taytu",
+      "name": "Taytu",
+      "tradition": "Etíope",
+      "reference_type": "Histórica",
+      "palette": "marfil, oliva, gris",
+      "silhouette": "artillería de apoyo móvil con antenas plegables",
+      "equipment": "cañón ficticio de precisión y sistemas de radio",
+      "skill": "Adwa: cobertura y asistencia a reservas",
+      "role": "Soporte",
+      "height_m": 2.65
+    },
+    {
+      "id": "zumbi",
+      "name": "Zumbi",
+      "tradition": "Brasileña",
+      "reference_type": "Histórico",
+      "palette": "marrón, verde selva, negro",
+      "silhouette": "bajo perfil, blindaje irregular de campaña",
+      "equipment": "hojas retráctiles",
+      "skill": "Palmares: emboscada y salida veloz",
+      "role": "Movilidad",
+      "height_m": 2.35
+    }
+  ],
+  "realms": [
+    {
+      "id": "neo_babylon",
+      "title": "Neo-Babylon: la ciudad sitiada",
+      "region": "Ficción en el Creciente Fértil",
+      "premise": "El primer territorio ocupado controla el centro de comunicación humana. Goliat obliga a los refugios a rendirse; David entra desde un hangar subterráneo.",
+      "boss": {
+        "name": "Goliat",
+        "source": "1 Samuel 17: campeón de Gat, armadura de escamas y armas de bronce",
+        "visual": "gigante humanoide atlético, casco de bronce, cota escamada, mandíbula dura y gran lanza; no rey, capa corta",
+        "attack": "barrido de lanza, carga lineal y golpe de escudo",
+        "counter": "disparar a la zona expuesta tras la carga",
+        "concept_scale_m": 6.5
+      },
+      "subbosses": [
+        {
+          "name": "Sihón",
+          "source": "Deuteronomio 2–3: rey de Hesbón, no descrito allí como gigante; gigante en la ficción",
+          "visual": "rey guerrero de hombros anchos, corona baja y hacha de bronce",
+          "mechanic": "tajo lento; rodar lateral y castigar costado"
+        },
+        {
+          "name": "Anac",
+          "source": "Anac/Anakim: tradición de gigantes en Números 13",
+          "visual": "anciano gigante alto y delgado con lanza enorme, piel curtida",
+          "mechanic": "estocadas de alcance; entrar tras la retirada"
+        },
+        {
+          "name": "Talmai",
+          "source": "Números 13:22, descendiente de los anakim",
+          "visual": "gigante bajo y robusto, escudo de cuero y garrote pétreo",
+          "mechanic": "golpes de suelo; saltar y atacar desde arriba"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Refaíta de bronce",
+          "color": "ocre",
+          "visual": "gigante menor de torso cuadrado con escamas y lanza",
+          "role": "frontal"
+        },
+        {
+          "name": "Centinela de hierro",
+          "color": "gris",
+          "visual": "enorme escudo de hierro forjado y casco",
+          "role": "bloqueador"
+        },
+        {
+          "name": "Hondero de Gat",
+          "color": "arena",
+          "visual": "delgado, cinturón con piedras y brazo largo",
+          "role": "proyectil"
+        },
+        {
+          "name": "Rastreador anacita",
+          "color": "arcilla",
+          "visual": "extremidades largas, piel curtida y daga",
+          "role": "flanqueo"
+        }
+      ],
+      "levels": [
+        {
+          "id": "neo_babylon_1",
+          "title": "Hangar de los supervivientes",
+          "description": "túneles de ventilación, taller humano con CRT y cables; prueba formación y rescate"
+        },
+        {
+          "id": "neo_babylon_2",
+          "title": "Murallas de Gat",
+          "description": "asfalto quebrado, zigurats recuperados, tres fortines; Sihón y Anac"
+        },
+        {
+          "id": "neo_babylon_3",
+          "title": "Plaza del desafío",
+          "description": "plaza de la ciudad con arena y puerta de bronce; Talmai y Goliat"
+        }
+      ],
+      "allies": "David, Escipión, Juana de Arco",
+      "revelation": "El enemigo regresa incluso después de destruir su cuerpo: existe un ancla de retorno."
+    },
+    {
+      "id": "mesopotamia",
+      "title": "Reino del viento: las puertas de Pazuzu",
+      "region": "Mesopotamia (Asiria y Babilonia)",
+      "premise": "Pazuzu ha tomado un corredor de vientos y ruinas de palacios. Desde el bosque de cedros se llega al bastión de las tormentas.",
+      "boss": {
+        "name": "Pazuzu",
+        "source": "iconografía mesopotámica de demonio de viento con alas; también función protectora en amuletos",
+        "visual": "rostro leonino/canino, cuatro alas orgánicas, garras, cola de escorpión, brazales de bronce antiguo",
+        "attack": "ráfaga y embestida aérea; aterriza exhausto",
+        "counter": "romper ancla de viento y castigar el aterrizaje",
+        "concept_scale_m": 8.5
+      },
+      "subbosses": [
+        {
+          "name": "Humbaba",
+          "source": "guardián del bosque de cedros en la epopeya de Gilgamesh",
+          "visual": "rostro leonino de surcos, pelo enroscado, torso gigantesco, piel áspera",
+          "mechanic": "pisotón y agarre; esperar pausa pronunciada"
+        },
+        {
+          "name": "Anzû",
+          "source": "ave híbrida de león y águila en tradición mesopotámica",
+          "visual": "cuerpo aviar, cabeza leonina, garras y alas plumosas",
+          "mechanic": "picada; cubrirse y castigar al aterrizar"
+        },
+        {
+          "name": "Lamashtu",
+          "source": "figura demoníaca mesopotámica con rasgos animales; no subordinada real de Pazuzu",
+          "visual": "humanoide delgado de cara de leona, orejas puntiagudas y garras; manto arcaico",
+          "mechanic": "aullido que ralentiza; salir del cono"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Guardia de arcilla",
+          "color": "terracota",
+          "visual": "piel terrosa, escamas óseas, cuchilla de cobre",
+          "role": "frontal"
+        },
+        {
+          "name": "Escorpión de estepa",
+          "color": "negro",
+          "visual": "escorpión orgánico gigante, pinzas anchas",
+          "role": "control"
+        },
+        {
+          "name": "Alado del vendaval",
+          "color": "beige",
+          "visual": "depredador plumado de garras finas",
+          "role": "aéreo"
+        },
+        {
+          "name": "Acechador del cedro",
+          "color": "oliva",
+          "visual": "piel corteza y ojos opacos",
+          "role": "emboscada"
+        }
+      ],
+      "levels": [
+        {
+          "id": "mesopotamia_1",
+          "title": "Estepa del viento",
+          "description": "llanura con tormenta y estelas, cobertura baja y estación meteorológica humana"
+        },
+        {
+          "id": "mesopotamia_2",
+          "title": "Bosque de cedros",
+          "description": "troncos enormes, desfiladeros, puentes antiguos; Humbaba y Anzû"
+        },
+        {
+          "id": "mesopotamia_3",
+          "title": "Palacio alado",
+          "description": "puertas monumentales y patio de tormenta con largos refugios; Lamashtu y Pazuzu"
+        }
+      ],
+      "allies": "Gilgamesh, Rostam, Merlin",
+      "revelation": "Descubren que cada reino sostiene una parte del retorno."
+    },
+    {
+      "id": "egipto",
+      "title": "Reino del eclipse: el delta de Apofis",
+      "region": "Egipto antiguo, delta del Nilo",
+      "premise": "Apofis domina rutas del agua y un eclipse sobrenatural altera el cielo. La resistencia humana sostiene puertos y obeliscos de observación abandonados.",
+      "boss": {
+        "name": "Apofis (Apep)",
+        "source": "serpiente del caos de la mitología egipcia",
+        "visual": "serpiente colosal negra con escamas reales, vientre ocre, ojos animales, un collar antiguo discreto",
+        "attack": "coil sweep, mordida en línea y ocultación en arena",
+        "counter": "cortar el paso entre islas y atacar cuello expuesto",
+        "concept_scale_m": 28
+      },
+      "subbosses": [
+        {
+          "name": "Ammit",
+          "source": "criatura de juicio de iconografía funeraria; su alianza con Apep es ficción",
+          "visual": "cabeza de cocodrilo, tren delantero de león y posterior de hipopótamo",
+          "mechanic": "mordida y embestida; esquivar a los costados"
+        },
+        {
+          "name": "Esfinge",
+          "source": "motivo egipcio de cuerpo leonino y cabeza humana, generalmente guardián",
+          "visual": "león enorme con rostro humano sereno y tocado de piedra",
+          "mechanic": "embestida frontal; rodear y romper protección"
+        },
+        {
+          "name": "Serpopardo",
+          "source": "motivo artístico híbrido de felino y cuello serpentino, no personaje mítico con relato fijo",
+          "visual": "felino de cuello reptiliano largo, pelaje arena con manchas",
+          "mechanic": "latigazo de cuello; mantener distancia"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Cazador de dunas",
+          "color": "arena",
+          "visual": "reptil cuadrúpedo con cresta baja",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Colmillo del delta",
+          "color": "verde",
+          "visual": "cocodrilo orgánico con vientre ancho",
+          "role": "frontal"
+        },
+        {
+          "name": "Guardia del eclipse",
+          "color": "negro",
+          "visual": "humanoide escamoso, escudo de cuero",
+          "role": "defensa"
+        },
+        {
+          "name": "Serpiente de arena",
+          "color": "ocre",
+          "visual": "serpiente delgada, camuflaje natural",
+          "role": "emboscada"
+        }
+      ],
+      "levels": [
+        {
+          "id": "egipto_1",
+          "title": "Canales tomados",
+          "description": "palmeras, muelles, caminos inundados y convoy humano abandonado"
+        },
+        {
+          "id": "egipto_2",
+          "title": "Necrópolis del eclipse",
+          "description": "obeliscos, pasillos de piedra y bancos de arena; Ammit y Esfinge"
+        },
+        {
+          "id": "egipto_3",
+          "title": "Santuario de la serpiente",
+          "description": "escalinata con islas firmes, eclipse; Serpopardo y Apofis"
+        }
+      ],
+      "allies": "Ramsés, Yi Sun-sin, Zumbi",
+      "revelation": "La luz del eclipse es una señal simultánea de los reinos, no una deidad."
+    },
+    {
+      "id": "grecia",
+      "title": "Reino de las cenizas: el laberinto de Tifón",
+      "region": "Grecia y mundo mediterráneo",
+      "premise": "Tifón domina el macizo volcánico; su reino se extendió sobre ruinas, puertos y fundiciones humanas tomadas por gigantes.",
+      "boss": {
+        "name": "Tifón",
+        "source": "gigante de tormenta representado en arte antiguo con rasgos serpentinos; algunas tradiciones lo asocian con volcanes",
+        "visual": "torso gigantesco muscular, alas oscuras, dos piernas serpentinas, cabello de tormenta",
+        "attack": "onda volcánica, ataques alternados de cola y aullido",
+        "counter": "usar plataformas elevadas y castigar pecho durante respiración",
+        "concept_scale_m": 12
+      },
+      "subbosses": [
+        {
+          "name": "Talos",
+          "source": "autómata de bronce del mito griego, deliberadamente reinterpretado aquí como gigante orgánico blindado",
+          "visual": "gigante de piel gris cálida cubierto de placas de bronce antiguas; carne visible en articulaciones",
+          "mechanic": "carrera de guardián, impacto; debilidad en tobillo"
+        },
+        {
+          "name": "Hidra",
+          "source": "monstruo serpentino policéfalo griego",
+          "visual": "reptil de siete cabezas en esta versión; escamas verdosas y cuello ancho",
+          "mechanic": "cabezazos por turnos; priorizar cabeza marcada"
+        },
+        {
+          "name": "Quimera",
+          "source": "híbrido leonino, caprino y serpentino de la iconografía griega",
+          "visual": "león de melena parda, cabeza de cabra sobre espalda, cola serpiente",
+          "mechanic": "carga y aliento caliente; evitar trayectoria"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Bruto de basalto",
+          "color": "gris",
+          "visual": "piel pétrea y maza natural",
+          "role": "frontal"
+        },
+        {
+          "name": "Sátiro del laberinto",
+          "color": "ocre",
+          "visual": "híbrido caprino de patas rápidas; variante hostil ficticia",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Serpiente de magma",
+          "color": "rojo oscuro",
+          "visual": "reptil bajo y cresta espinosa",
+          "role": "zona"
+        },
+        {
+          "name": "Alado de ceniza",
+          "color": "pardo",
+          "visual": "bestia plumada con garras",
+          "role": "aéreo"
+        }
+      ],
+      "levels": [
+        {
+          "id": "grecia_1",
+          "title": "Puerto de las estatuas",
+          "description": "columnas, puerto romano-griego ficticio y grúas humanas derribadas"
+        },
+        {
+          "id": "grecia_2",
+          "title": "Fragua del laberinto",
+          "description": "pasillos de mármol, roca volcánica y puentes industriales; Talos e Hidra"
+        },
+        {
+          "id": "grecia_3",
+          "title": "Caldera de Tifón",
+          "description": "anfiteatro al borde de volcán, terreno elevado; Quimera y Tifón"
+        }
+      ],
+      "allies": "Leónidas, El Cid, Cúchulainn",
+      "revelation": "El equipo aprende que un golpe de fuerza no basta cuando la anatomía no es humanoide."
+    },
+    {
+      "id": "norte",
+      "title": "Reino de la brasa: el fiordo de Surtr",
+      "region": "Mundo nórdico",
+      "premise": "La frontera de hielo cede ante el fuego de Surtr. Las aldeas y un complejo hidroeléctrico humano quedaron aislados.",
+      "boss": {
+        "name": "Surtr",
+        "source": "gigante de fuego asociado al Ragnarök en la tradición nórdica",
+        "visual": "gigante de piel carbonizada de color carbón, fisuras cálidas orgánicas sobrenaturales, cabellera rojiza y espada de hierro; sin maquinaria",
+        "attack": "tajo ardiente, ondas bajas, impacto que enciende zonas",
+        "counter": "alternar alturas y castigar tras sobrecalentamiento sobrenatural",
+        "concept_scale_m": 11
+      },
+      "subbosses": [
+        {
+          "name": "Fenrir",
+          "source": "lobo gigante vinculado al Ragnarök",
+          "visual": "lobo enorme gris oscuro, cadenas antiguas rotas en cuello",
+          "mechanic": "persecución y salto; dodge lateral y contraataque"
+        },
+        {
+          "name": "Jörmungandr",
+          "source": "serpiente del mundo de mitología nórdica",
+          "visual": "serpiente marina azul gris, aletas pequeñas, cuerpo largo",
+          "mechanic": "barrido desde agua; marcar la cabeza al emerger"
+        },
+        {
+          "name": "Níðhöggr",
+          "source": "dragón/serpiente relacionado con raíces del árbol cósmico",
+          "visual": "dragón negro de piel rugosa y espinas, raíces entre dientes",
+          "mechanic": "garras y ataque de cola; usar cobertura"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Jötunn menor",
+          "color": "gris frío",
+          "visual": "gigante velludo de brazos largos",
+          "role": "frontal"
+        },
+        {
+          "name": "Draugr renacido",
+          "color": "azul ceniza",
+          "visual": "figura cadavérica no gráfica, hierro antiguo",
+          "role": "presión"
+        },
+        {
+          "name": "Lobo del fiordo",
+          "color": "blanco",
+          "visual": "lobo de montaña grande y ágil",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Brasa de Muspel",
+          "color": "rojo oscuro",
+          "visual": "humanoide de piel ennegrecida y calor sobrenatural",
+          "role": "zona"
+        }
+      ],
+      "levels": [
+        {
+          "id": "norte_1",
+          "title": "Costa del fiordo",
+          "description": "bahía congelada, barco humano encallado, vientos"
+        },
+        {
+          "id": "norte_2",
+          "title": "Salón del hielo",
+          "description": "fortaleza de piedra, pasarelas y pilares; Fenrir y Jörmungandr"
+        },
+        {
+          "id": "norte_3",
+          "title": "Forja de Muspel",
+          "description": "cueva volcánica, hielo quebrado y lagos de fuego; Níðhöggr y Surtr"
+        }
+      ],
+      "allies": "Ragnar, Ilya Muromets, Taytu",
+      "revelation": "La coalición rescata a civiles aunque pierda tiempo: David comprende que la guerra no es solo matar gigantes."
+    },
+    {
+      "id": "japon",
+      "title": "Reino del Rey Oni: Monte Ōe",
+      "region": "Japón y folclore de los yōkai",
+      "premise": "Shuten-dōji convirtió la montaña en fortaleza y extendió su corte sobre caminos y refugios. Ibaraki controla las puertas; cada color de oni expresa un oficio militar de esta ficción.",
+      "boss": {
+        "name": "Shuten-dōji",
+        "source": "ogro legendario del monte Ōe o Ibuki en distintas versiones",
+        "visual": "oni rojo gigantesco, cuernos naturales múltiples de diseño, colmillos, pelo negro, placas lamelares ancestrales y kanabō de hierro",
+        "attack": "golpe de garrote, oleada de escoltas y contraataque; cambio de postura",
+        "counter": "eliminar escoltas de apoyo y castigar cuando la maza queda clavada",
+        "concept_scale_m": 10
+      },
+      "subbosses": [
+        {
+          "name": "Ibaraki-dōji",
+          "source": "leyenda del oni que recupera un brazo amputado; vínculo con Shuten en relatos",
+          "visual": "oni azul gris alto, brazo asimétrico regenerado biológicamente, cicatrices y brazal manual",
+          "mechanic": "agarre y finta; esquivar el brazo grande y castigar hombro"
+        },
+        {
+          "name": "Tsuchigumo",
+          "source": "relatos y teatro sobre araña sobrenatural que arroja redes",
+          "visual": "araña orgánica de ocho patas, rostro enmascarado natural, abdomen de pelo",
+          "mechanic": "redes de control; cortar lazos y atacar flanco"
+        },
+        {
+          "name": "Yamata-no-Orochi",
+          "source": "Kojiki: serpiente de ocho cabezas y ocho colas, mito independiente",
+          "visual": "serpiente enorme de ocho cabezas y ocho colas, escamas y vegetación natural",
+          "mechanic": "cabezazos por sectores; reaccionar a cabeza que se eleva"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Aka Oni",
+          "color": "rojo ladrillo",
+          "visual": "masa corporal ancha, dos cuernos, garrote de hierro",
+          "role": "fuerza bruta"
+        },
+        {
+          "name": "Ao Oni",
+          "color": "azul apagado",
+          "visual": "delgado, patas largas y cuchillas antiguas",
+          "role": "duelista rápido"
+        },
+        {
+          "name": "Ki Oni",
+          "color": "amarillo ocre",
+          "visual": "bajo y robusto, cuatro cuernos de diseño, maza de piedra",
+          "role": "rompe guardia"
+        },
+        {
+          "name": "Midori Oni",
+          "color": "verde oliva",
+          "visual": "esbelto y encorvado, cuernos ramificados y pelo musgoso",
+          "role": "emboscada"
+        },
+        {
+          "name": "Kuro Oni",
+          "color": "carbón",
+          "visual": "silueta estrecha, iris pálido, garras largas",
+          "role": "hostigamiento"
+        },
+        {
+          "name": "Tengu",
+          "color": "pluma gris y rojo",
+          "visual": "criatura aviar humanoide de pico y alas; no todo tengu es malvado",
+          "role": "aéreo"
+        }
+      ],
+      "levels": [
+        {
+          "id": "japon_1",
+          "title": "Bosque de los faroles",
+          "description": "cedros, roca, camino de montaña, torii inspirados en paisaje sin representar santuarios reales como malvados; patrullas de cinco colores"
+        },
+        {
+          "id": "japon_2",
+          "title": "Fortaleza del brazo perdido",
+          "description": "castillo en altura, patios de madera y puentes con redes; Ibaraki y Tsuchigumo"
+        },
+        {
+          "id": "japon_3",
+          "title": "Corte del Rey Oni",
+          "description": "salón excavado, patio de piedra, garganta con Orochi como guardián previo; Shuten controla la corte"
+        }
+      ],
+      "allies": "Musashi, Sun Wukong, Lapu-Lapu",
+      "revelation": "La derrota de Ibaraki revela que una forma recuperada puede regenerarse si el ancla permanece activa."
+    },
+    {
+      "id": "india",
+      "title": "Reino de las aguas cautivas: Vritra",
+      "region": "India, tradiciones védicas y épicas",
+      "premise": "Vritra cierra el curso de un río vital. Los aliados deben cruzar compuertas, proteger refugiados y detener el retorno de cuerpos.",
+      "boss": {
+        "name": "Vritra",
+        "source": "serpiente/adversario del relato védico vinculado con aguas retenidas",
+        "visual": "dragón serpentino orgánico de escamas pizarra-verde, cuello ancho y espinas dorsales naturales",
+        "attack": "presión de agua, embestida y constricción",
+        "counter": "saltar la onda avisada y golpear la garganta en recuperación",
+        "concept_scale_m": 24
+      },
+      "subbosses": [
+        {
+          "name": "Raktabija",
+          "source": "relato del Devi Māhātmya: el demonio genera duplicados a partir de su sangre; aquí sin gore",
+          "visual": "gigante rojo oscuro de torso fibroso con pequeñas duplicaciones espectrales",
+          "mechanic": "genera copias no gráficas al recibir ataques; ejecutar tras debilitar núcleo"
+        },
+        {
+          "name": "Mahishasura",
+          "source": "demonio búfalo de tradiciones de Durga",
+          "visual": "coloso búfalo-humanoide musculoso, grandes cuernos y maza antigua",
+          "mechanic": "carga de ariete; esquivar y atacar flanco"
+        },
+        {
+          "name": "Kaliya",
+          "source": "serpiente policéfala de relato tradicional independiente",
+          "visual": "naga orgánico de capuchas reptilianas, negro y verde",
+          "mechanic": "veneno ficticio y golpes alternos; usar cobertura"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Asura de barro",
+          "color": "arcilla",
+          "visual": "gigante menor de piel húmeda y brazos largos",
+          "role": "frontal"
+        },
+        {
+          "name": "Nagá acechador",
+          "color": "verde",
+          "visual": "serpiente antropomorfa orgánica",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Búfalo de la crecida",
+          "color": "pizarra",
+          "visual": "bestia de cabeza ancha y cuernos curvos",
+          "role": "embestida"
+        },
+        {
+          "name": "Eco escarlata",
+          "color": "rojo apagado",
+          "visual": "duplicado espectral de formas humanas",
+          "role": "presión"
+        }
+      ],
+      "levels": [
+        {
+          "id": "india_1",
+          "title": "Bosque del monzón",
+          "description": "raíces, lluvia y ríos, campamento humano de evacuación"
+        },
+        {
+          "id": "india_2",
+          "title": "Compuertas del reino",
+          "description": "presa de piedra y estación industrial tomada; Raktabija y Mahishasura"
+        },
+        {
+          "id": "india_3",
+          "title": "Cámara de las aguas",
+          "description": "caverna fluvial y cascada, plataformas; Kaliya y Vritra"
+        }
+      ],
+      "allies": "Arjuna, Sundiata, Nzinga",
+      "revelation": "La coalición aprende a cerrar las anclas sin destruir las comunidades que las rodean."
+    },
+    {
+      "id": "americas",
+      "title": "Reino del mar primordial: Cipactli",
+      "region": "Mesoamérica y sector andino diferenciado",
+      "premise": "El dominio de Cipactli vincula dos sectores a través de una ruptura sobrenatural: lago y calzadas mexicas, y terrazas andinas distantes. No se fusionan tradiciones como si fueran una sola cultura.",
+      "boss": {
+        "name": "Cipactli",
+        "source": "ser primordial de aspecto espinoso y cocodriliano en tradición mexica de creación",
+        "visual": "bestia colosal crocodiliana con espinas óseas, varias aberturas de mandíbula estilizadas sin gore, lomo rugoso y piel natural",
+        "attack": "barrido de cola, mordida y temblor de la isla",
+        "counter": "usar pasarelas altas; atacar ojos y mandíbula cuando queda expuesto",
+        "concept_scale_m": 26
+      },
+      "subbosses": [
+        {
+          "name": "Ahuízotl",
+          "source": "criatura acuática mexica; motivo registrado en códices y estudios",
+          "visual": "bestia acuática de hocico canino, cola prensil con mano, pelaje oscuro",
+          "mechanic": "agarra desde borde de agua; evitar zonas señaladas"
+        },
+        {
+          "name": "Camazotz",
+          "source": "ser murciélago de la tradición k'iche' maya del Popol Vuh; evitar atribuir toda iconografía de murciélago a él",
+          "visual": "criatura murciélago orgánica gigante, membranas amplias y garras",
+          "mechanic": "picada nocturna; seguir sombra y castigar al aterrizar"
+        },
+        {
+          "name": "Amaru",
+          "source": "serpiente vinculada a agua, fertilidad y rayo en tradiciones andinas; avatar hostil es ficción, no demonización de la figura",
+          "visual": "manifestación serpentina de escamas verdes y cresta aviar natural",
+          "mechanic": "onda y giro; saltar la onda y alcanzar el flanco"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Guardia lacustre",
+          "color": "verde profundo",
+          "visual": "híbrido acuático de aletas y escamas",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Bestia espinosa",
+          "color": "ocre",
+          "visual": "reptil bajo con espinas naturales",
+          "role": "frontal"
+        },
+        {
+          "name": "Murciélago de cenote",
+          "color": "carbón",
+          "visual": "mamífero alado de cuerpo estrecho",
+          "role": "aéreo"
+        },
+        {
+          "name": "Sierpe de andén",
+          "color": "cobre",
+          "visual": "serpiente de montaña con franjas terrosas",
+          "role": "control"
+        }
+      ],
+      "levels": [
+        {
+          "id": "americas_1",
+          "title": "Calzadas del lago",
+          "description": "terrazas lacustres y templos escalonados mesoamericanos con refugios humanos"
+        },
+        {
+          "id": "americas_2",
+          "title": "Garganta de las terrazas",
+          "description": "paso a sector andino, andenes, cerros nevados y caminos de piedra; Ahuízotl, Camazotz y Amaru"
+        },
+        {
+          "id": "americas_3",
+          "title": "Espalda del primordial",
+          "description": "isla escamosa, cresta de roca y terreno elevado; Cipactli"
+        }
+      ],
+      "allies": "Cuauhtémoc, Pachacútec, San Martín",
+      "revelation": "Todas las anclas conducen a Basán y al primer rey que recuperó su forma."
+    },
+    {
+      "id": "basan",
+      "title": "Reino final: Og, rey de Basán",
+      "region": "Basán y el horizonte de Hermón, geografía fantástica inspirada en la antigüedad",
+      "premise": "Og fue el primer Nefilim remanifestado de esta ficción, unificó a los soberanos y convirtió las tierras de Basán en su fortaleza. Semyaza y Azazel, Vigilantes de origen, son figuras espirituales del trasfondo, no robots ni dos jefes extra.",
+      "boss": {
+        "name": "Og",
+        "source": "Deuteronomio 3:11: rey de Basán, último remanente de los refaítas en ese relato y referencia a lecho de hierro",
+        "visual": "gigante humanoide regio de escala abrumadora, rostro envejecido, pelo y barba grises, corona de hierro, armadura antigua no mecánica, capa vino y maza inspirada libremente en el lecho de hierro",
+        "attack": "fase I fuerza y ondas; II poder sobrenatural y escoltas; III resistencia desesperada, ancla expuesta",
+        "counter": "combinar tres roles, cerrar las anclas del trono y castigar ventanas justas",
+        "concept_scale_m": 18
+      },
+      "subbosses": [
+        {
+          "name": "Ahimán",
+          "source": "Números 13:22 descendiente de los anakim; alianza ficticia con Og",
+          "visual": "coloso robusto con escudo de hierro y casco antiguo bajo",
+          "mechanic": "bloquea paso y golpea frontalmente; flanquear"
+        },
+        {
+          "name": "Sesai",
+          "source": "Números 13:22 (Sheshai); alianza ficticia con Og",
+          "visual": "gigante alto y delgado, piel pálida, gran arco antiguo",
+          "mechanic": "disparos telegrafiados; usar columnas"
+        },
+        {
+          "name": "Rafá",
+          "source": "comandante original nombrado en alusión a los refaítas; no reconstrucción de un personaje textual",
+          "visual": "gigante de brazos simétricos, guardia real de Basán, maza tallada",
+          "mechanic": "círculos de impacto y ráfagas; salto y esquiva"
+        }
+      ],
+      "troops": [
+        {
+          "name": "Guardia refaíta",
+          "color": "hierro y vino",
+          "visual": "gigante de élite con armadura laminar antigua",
+          "role": "frontal"
+        },
+        {
+          "name": "Custodio del ancla",
+          "color": "marfil gris",
+          "visual": "gigante delgado con manos desproporcionadas, runas pictóricas ficticias",
+          "role": "soporte"
+        },
+        {
+          "name": "Bestia de Argob",
+          "color": "negro",
+          "visual": "cuadrúpedo masivo con cuernos",
+          "role": "ruptura"
+        },
+        {
+          "name": "Remanente",
+          "color": "ceniza",
+          "visual": "forma espiritual orgánica parcialmente manifestada, transparente no eléctrica",
+          "role": "hostigamiento"
+        }
+      ],
+      "levels": [
+        {
+          "id": "basan_1",
+          "title": "Meseta de Argob",
+          "description": "meseta basáltica y murallas colosales, horizonte de Hermón; fortificaciones humanas rendidas"
+        },
+        {
+          "id": "basan_2",
+          "title": "Las puertas de Basán",
+          "description": "ciudadela de piedras gigantes, patios y torres; Ahimán, Sesai y Rafá"
+        },
+        {
+          "id": "basan_3",
+          "title": "Trono del último rey",
+          "description": "enorme salón abierto a la montaña y terraza de ancla; combate en tres fases contra Og"
+        }
+      ],
+      "allies": "Selección libre entre los 24; escuadrón máximo de 3",
+      "revelation": "La humanidad rompe la red de anclas de retorno. Los gigantes pierden sus cuerpos; el final no presume decidir su destino espiritual."
+    }
+  ],
+  "squad_max": 3,
+  "main_bosses": 9,
+  "sub_bosses": 27,
+  "watchers_lore": 200,
+  "levels_per_realm": 3,
+  "canon_note": "24 MECAS, 9 jefes de reino, exactamente 3 subjefes por reino como propuesta de producción; 200 Vigilantes en trasfondo. Og último jefe. Solo los humanos construyen MECAS."
+}

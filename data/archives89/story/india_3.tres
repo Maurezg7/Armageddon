@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "india_3"
+briefing = "derrotar a Kaliya y Vritra, abrir canales alternativos antes de cortar el vínculo."
+radio = "El río responde a mi voluntad.   /   El río no te pertenece."
+tasks = PackedStringArray("Desviá el primer canal", "Despejá la cámara", "Rompé el ancla del monzón")
+squads = PackedStringArray("india_bufalo_de_la_crecida,india_asura_de_barro", "india_3_kaliya", "india_vritra")
+seal = true

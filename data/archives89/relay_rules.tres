@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RelayRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/relay_rules.gd" id="rules"]
+
+[resource]
+script = ExtResource("rules")
+cooldown = 6.0
+checkpoint_repair = 1.0
+checkpoint_revive = 0.5
+training_soldiers = 3
+training_bruisers = 1

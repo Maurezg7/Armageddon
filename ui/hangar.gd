@@ -3,8 +3,12 @@ extends SubViewportContainer
 ## Vista previa del mismo GLB que se instancia al iniciar la misión.
 
 var _stage: SubViewport
+var _camera: Camera3D
+var _asset: PackedScene
 var _model: Node3D
 var _motion: ActorMotion
+var _angle := 0.0
+var _manual := false
 
 
 func _ready() -> void:
@@ -17,6 +21,7 @@ func _ready() -> void:
 	_stage.msaa_3d = Viewport.MSAA_2X
 	add_child(_stage)
 	var camera := Camera3D.new()
+	_camera = camera
 	_stage.add_child(camera)
 	camera.position = Vector3(-1.65, 1.7, -5.2)
 	camera.look_at(Vector3(0, 1.18, 0))
@@ -38,7 +43,15 @@ func _light(angles: Vector3, color: Color, energy: float) -> void:
 	_stage.add_child(light)
 
 
-func display(spec: MechaData) -> void:
+func display(spec: MechaData, height := 2.36) -> void:
+	if _asset == spec.avatar:
+		return
+	_asset = spec.avatar
+	_manual = false
+	_angle = 0.0
+	var ratio := height / 2.36
+	_camera.position = Vector3(-1.65, 1.7, -5.62) * ratio
+	_camera.look_at(Vector3(0, height*.5, 0))
 	if _model != null:
 		_model.free()
 	_model = spec.avatar.instantiate() as Node3D
@@ -48,4 +61,11 @@ func display(spec: MechaData) -> void:
 
 func _process(_delta: float) -> void:
 	if _model != null and is_visible_in_tree():
-		_model.rotation.y = sin(Time.get_ticks_msec() * 0.00055) * .33
+		_model.rotation.y = _angle if _manual else sin(Time.get_ticks_msec() * 0.00055) * .24
+
+
+func rotate_preview(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) and is_instance_valid(_model):
+		_angle = _model.rotation.y + event.relative.x * .014
+		_manual = true
+		_model.rotation.y = _angle

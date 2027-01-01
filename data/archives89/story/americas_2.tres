@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "americas_2"
+briefing = "atravesar pasos entre sectores diferenciado mexica, maya y andino, derrotar a Ahuízotl, Camazotz y Amaru."
+radio = "Cada valle conoce su camino. Sigamos las señales de los habitantes."
+tasks = PackedStringArray("Asegurá la calzada", "Despejá la garganta", "Reactivá la terraza")
+squads = PackedStringArray("americas_1_ahuizotl", "americas_2_camazotz", "americas_3_amaru")

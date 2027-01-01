@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/nephilim_og.tscn" id="base"]
+[ext_resource type="Resource" path="res://data/archives89/story/basan_og.tres" id="profile"]
+
+[node name="basan_og" instance=ExtResource("base")]
+data = ExtResource("profile")

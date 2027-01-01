@@ -20,6 +20,7 @@ const OG: PackedScene = preload("res://actors/enemies/nephilim_og.tscn")
 @export var player: Player
 
 var chapter: ChapterData
+var route: ArchiveWorld
 var wave_index := -1
 var alive := 0
 var _queue: Array[PackedScene] = []
@@ -108,6 +109,12 @@ func _spawn_position() -> Vector3:
 			continue
 		if _open_ground(point):
 			return point
+	if route != null:
+		var fallback := route.spawn
+		for candidate in route.objectives:
+			if candidate.distance_squared_to(center) > fallback.distance_squared_to(center):
+				fallback = candidate
+		return fallback
 	# El centro queda despejado por diseño, aun en las arenas con plataformas.
 	var outward := Vector3(-center.x, 0, -center.z).normalized()
 	if outward == Vector3.ZERO:
@@ -116,6 +123,8 @@ func _spawn_position() -> Vector3:
 
 
 func _open_ground(point: Vector3) -> bool:
+	if route != null:
+		return route.is_clear(point, 1.7)
 	if chapter == null or chapter.platforms.is_empty():
 		return absf(point.x) <= 14.0 or absf(point.z) <= 14.0
 	for i in range(0, chapter.platforms.size(), 2):

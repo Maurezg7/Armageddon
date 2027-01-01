@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "rostam"
+tint = Color(0.95686, 0.41176, 0.26667, 1)
+speed = 0.91
+power = 1.16
+jump = 10
+advance = 8
+guard = 1.1
+duration = 0.32

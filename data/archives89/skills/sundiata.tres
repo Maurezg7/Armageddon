@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sundiata"
+tint = Color(0.92157, 0.70980, 0.34510, 1)
+speed = 0.96
+power = 1.07
+damage = 47
+radius = 5
+advance = 4.8
+guard = 2.45
+force = 16

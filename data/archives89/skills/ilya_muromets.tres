@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ilya_muromets"
+tint = Color(0.70588, 0.80784, 0.85098, 1)
+speed = 0.82
+power = 1.22
+damage = 64
+radius = 9
+guard = 1.8
+force = 21

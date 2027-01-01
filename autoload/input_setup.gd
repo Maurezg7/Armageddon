@@ -13,6 +13,7 @@ func _ready() -> void:
 	_bind_keys(&"divine_skill", [KEY_Q])
 	_bind_keys(&"discipline", [KEY_E])
 	_bind_keys(&"execute", [KEY_F])
+	_bind_keys(&"archive_interact", [KEY_R])
 	_bind_mouse(&"attack_light", MOUSE_BUTTON_LEFT)
 	_bind_mouse(&"attack_heavy", MOUSE_BUTTON_RIGHT)
 

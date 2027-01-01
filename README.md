@@ -1,8 +1,26 @@
-# ARMAGEDDON — La última alianza
+# ARMAGEDDON · Mechanical Archives ’89
 
-**Alpha jugable de nueve capítulos** · Godot 4.8 y Blender 4.5 LTS.
+**Alpha jugable para Godot 4.8 y Blender 4.5 LTS.** Abrí `project.godot` y pulsá **F5**. El juego abre directamente el hangar de Historia con los 24 MECAS disponibles y la misión correspondiente a tu progreso.
 
-F5 abre la campaña y el modo Supervivencia. Elegí uno de los doce MECAS en el hangar. Al elegir una reliquia se guardan el MECA, la próxima oleada, la integridad, la Gracia y las mejoras. Si morís, retomás desde ese punto. Al completar la misión se abre el capítulo siguiente y se reinician las mejoras. Supervivencia tiene progreso independiente. Espacio o Esc omiten la presentación. Esc en combate abre la pausa, los controles y los ajustes.
+## Historia
+
+1. Elegí un MECA por nombre o retrato. Podés arrastrar la vista 3D para girarlo.
+2. Para formar un escuadrón elegí **+ Añadir** y tocá otro retrato. Hay tres puestos. La × quita al integrante de ese puesto.
+3. Seleccioná el integrante que debe iniciar la misión. El botón de inicio muestra su nombre. Por ejemplo, elegí **Ragnar**, agregá a **San Martín** y pulsá **Iniciar misión / San Martín**. Una vez en tierra, pulsá **1** para relevarlo con Ragnar.
+4. Avanzá hacia la baliza, despejá la zona y mantené **R** dentro del círculo con los pies en el suelo. La segunda baliza del hangar rescata al equipo de mantenimiento. El menú muestra la etapa actual y permite reanudar desde la última baliza confirmada.
+
+- **WASD y mouse** para moverte y mirar, **Espacio** para saltar y **Shift** para esquivar.
+- **Clic izquierdo** encadena golpes. El **derecho** lanza o hace una caída. **Q** activa la habilidad del MECA, **E** ejecuta una técnica y **F** remata.
+- **1, 2, 3** o **cruceta izquierda, arriba, derecha** para relevar en tierra. Hay seis segundos de espera entre relevos voluntarios. **Esc** abre la pausa y los ajustes. **F3** muestra u oculta los FPS y contadores.
+- En las escoltas mantenete a menos de 12 m del transporte. En el trono de Basán localizá cada vínculo que protege a Og y mantené **R** para romperlo.
+
+La campaña tiene 27 etapas en nueve reinos, 24 MECAS y 74 adversarios. Es una primera versión con escenarios modulares, familias de animación compartidas y tres encuentros por etapa. **Simulador** permite consultar el catálogo y practicar en el escenario de cada etapa habilitada contra enemigos clásicos. Historia, simulador y campaña clásica tienen guardados separados.
+
+[Estado y mediciones](docs/archives89/PRODUCTION_STATUS.md) · [Fuentes Blender y modelos por ID](docs/archives89/REGISTRO_ASSETS.md) · [Decisiones de integración](docs/ADR-001-archives89.md) · [Biblia de producción](docs/archives89/README.md)
+
+## Campaña clásica
+
+El botón **Modo clásico** abre la campaña de nueve capítulos y Supervivencia. Ahí se conservan los doce MECAS del prototipo y las partidas anteriores. Al elegir una reliquia se guardan el MECA, la próxima oleada, la integridad, la Gracia y las mejoras. Si morís, retomás desde ese punto. Al completar la misión se abre el capítulo siguiente y se reinician las mejoras. Supervivencia tiene progreso independiente. Espacio o Esc omiten la presentación. Esc en combate abre la pausa, los controles y los ajustes.
 
 Cada MECA tiene su habilidad Q y sus propios coeficientes de velocidad y fuerza. El golpe pesado lanza a soldados y Oni. Saltá al conectar y usá hasta tres cortes aéreos. Una esquiva en los primeros 90 ms de contacto desvía el golpe y aturde a los enemigos comunes.
 

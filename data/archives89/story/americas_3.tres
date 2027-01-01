@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "americas_3"
+briefing = "combatir a Cipactli en terreno orgánico que se mueve y liberar el último nodo regional."
+radio = "La tierra misma me dará forma otra vez.   /   No si cortamos la raíz que lo alimenta."
+tasks = PackedStringArray("Reconectá la costa", "Aislá la señal del lago", "Cerrá el último nodo regional")
+squads = PackedStringArray("americas_murcielago_de_cenote,americas_guardia_lacustre", "americas_bestia_espinosa,americas_sierpe_de_anden", "americas_cipactli")
+seal = true

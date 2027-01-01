@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "basan_1"
+briefing = "abrir una ruta de abastecimiento y sacar a los últimos grupos humanos de la meseta."
+radio = "La red converge en la montaña.   /   Esta vez no voy solo."
+tasks = PackedStringArray("Recuperá los suministros", "Escoltá a los supervivientes", "Cruzá la meseta")
+squads = PackedStringArray("basan_guardia_refaita,basan_custodio_del_ancla", "basan_bestia_de_argob,basan_remanente", "basan_custodio_del_ancla,basan_bestia_de_argob,basan_remanente")
+rescue_point = 1
+escort = true

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "leonidas"
+tint = Color(0.92941, 0.51373, 0.34510, 1)
+speed = 0.88
+power = 1.09
+damage = 31
+radius = 6
+guard = 2.8
+force = 9
+bonus = 55

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sun_wukong"
+tint = Color(0.92157, 0.73725, 0.29020, 1)
+speed = 1.18
+power = 0.88
+jump = 13
+advance = 13
+guard = 0.66

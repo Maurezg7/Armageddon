@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "juana_de_arco"
+tint = Color(0.70980, 0.89804, 0.92941, 1)
+speed = 1.0
+power = 0.93
+repair = 39
+charge = 18
+radius = 8
+guard = 1

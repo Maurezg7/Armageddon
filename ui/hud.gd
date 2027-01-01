@@ -28,6 +28,16 @@ var _banner_tween: Tween
 
 func _ready() -> void:
 	_build_grace()
+	_debug_label.hide()
+	var controls := get_node("ControlsLabel") as Label
+	controls.text = "WASD   Mover      /      Espacio   Saltar      /      Shift   Esquivar\nClic izq.   Combo      /      Clic der.   Lanzar      /      Esc   Pausa"
+	controls.add_theme_color_override("font_color",Color("#d5e5e8"))
+	controls.add_theme_constant_override("outline_size",4)
+	_health_bar.add_theme_stylebox_override("background",Sortie._box(Color("#101d23e6"),Color("#34454a")))
+	_health_bar.add_theme_stylebox_override("fill",Sortie._box(Sortie.AMBER,Sortie.AMBER,0))
+	_health_bar.offset_top = -61
+	_health_bar.offset_bottom = -46
+	_health_label.add_theme_color_override("font_color",Sortie.IVORY)
 	_form_label = _label(16)
 	_form_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_form_label.offset_left = 32
@@ -42,6 +52,11 @@ func _ready() -> void:
 	EventBus.boss_health_changed.connect(_on_boss_health_changed)
 	EventBus.banner_requested.connect(show_banner)
 	EventBus.guardian_art.connect(_show_art)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_F3 and event.pressed and not event.echo:
+		_debug_label.visible = not _debug_label.visible
 
 
 func _process(_delta: float) -> void:
@@ -59,6 +74,8 @@ func _process(_delta: float) -> void:
 			_form_label.text = "[E]  " + skill + wait
 			_form_label.modulate = Color.WHITE if wait.is_empty() else Color(0.76, 0.81, 0.88)
 			_form_label.show()
+	if not _debug_label.visible:
+		return
 	var fps := Engine.get_frames_per_second()
 	if fps == _displayed_fps and not _debug_dirty:
 		return
@@ -116,17 +133,18 @@ func _on_enemy_died(_enemy: Node3D) -> void:
 
 
 func _build_grace() -> void:
-	_grace_bar = _bar(Color(0.55, 0.8, 1.0))
+	_grace_bar = _bar(Sortie.MINT)
 	_grace_bar.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_grace_bar.position = Vector2.ZERO
 	_grace_bar.offset_left = 32.0
 	_grace_bar.offset_right = 332.0
 	_grace_bar.offset_top = -30.0
 	_grace_bar.offset_bottom = -18.0
-	_grace_label = _label(13)
+	_grace_label = _label(15)
+	_grace_label.add_theme_color_override("font_color",Sortie.MINT)
 	_grace_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_grace_label.offset_left = 342.0
-	_grace_label.offset_top = -34.0
+	_grace_label.offset_top = -37.0
 	_grace_label.offset_right = 700.0
 	_grace_label.offset_bottom = -14.0
 
@@ -134,8 +152,8 @@ func _build_grace() -> void:
 func _build_boss() -> void:
 	_boss_bar = _bar(Color(0.64, 0.11, 0.06))
 	_boss_bar.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_boss_bar.offset_left = -320.0
-	_boss_bar.offset_right = 320.0
+	_boss_bar.offset_left = -260.0
+	_boss_bar.offset_right = 260.0
 	_boss_bar.offset_top = 52.0
 	_boss_bar.offset_bottom = 70.0
 	_boss_label = _label(20)
@@ -184,8 +202,8 @@ func _bar(color: Color) -> ProgressBar:
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.07, 0.04, 0.04, 0.85)
-	back.border_color = Color(0.72, 0.53, 0.18)
+	back.bg_color = Color("#101d23e6")
+	back.border_color = Color("#354752")
 	back.set_border_width_all(1)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color

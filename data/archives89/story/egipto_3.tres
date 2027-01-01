@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "egipto_3"
+briefing = "superar al Serpopardo y derrotar a Apofis separando los espacios firmes de las zonas peligrosas."
+radio = "La oscuridad no tiene dueño.   /   El eclipse se rompe. Las señales cambian al mismo tiempo."
+tasks = PackedStringArray("Activá el espejo solar", "Recuperá el terreno firme", "Destruí el ancla del eclipse")
+squads = PackedStringArray("egipto_guardia_del_eclipse,egipto_cazador_de_dunas", "egipto_3_serpopardo", "egipto_apofis_apep")
+seal = true

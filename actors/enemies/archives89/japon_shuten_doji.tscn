@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/realm_guardian.tscn" id="base"]
+[ext_resource type="Resource" path="res://data/archives89/story/japon_shuten_doji.tres" id="profile"]
+
+[node name="japon_shuten_doji" instance=ExtResource("base")]
+data = ExtResource("profile")

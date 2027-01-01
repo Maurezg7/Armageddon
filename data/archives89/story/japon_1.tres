@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "japon_1"
+briefing = "abrir paso entre patrullas de onis rojos, azules, amarillos, verdes y negros, más vigías tengu."
+radio = "Misma bandera, distintas funciones. No son una sola horda.   /   Entonces no pelearemos con todos del mismo modo."
+tasks = PackedStringArray("Marcá los faroles", "Cortá la segunda patrulla", "Abrí el paso a la fortaleza")
+squads = PackedStringArray("japon_aka_oni,japon_ao_oni", "japon_ki_oni,japon_midori_oni", "japon_kuro_oni,japon_tengu")

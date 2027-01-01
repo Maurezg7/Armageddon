@@ -106,7 +106,7 @@ func pursuit(actor: AIEnemy, direction: Vector3, distance: float) -> Vector3:
 	return (direction + side * angle * .28).normalized() * speed
 
 
-func guardian_goal(boss: Og, dir: Vector3, distance: float, remaining: float) -> Vector3:
+func guardian_goal(boss: RealmGuardian, dir: Vector3, distance: float, remaining: float) -> Vector3:
 	var profile := boss.data as OgData
 	var side := Vector3(-dir.z, 0, dir.x) * boss.circle_sign
 	var phase := float(boss.phase - 1)
@@ -126,6 +126,11 @@ func guardian_goal(boss: Og, dir: Vector3, distance: float, remaining: float) ->
 		"forge":
 			pace = 1.6 if distance > 7 else .80
 			orbit *= signf(sin(clock * 1.6))
+		"muspel":
+			# Surtr cierra el paso y acelera durante la última arremetida.
+			forward = maxf(forward, .23 if distance > 2.8 else -.15)
+			orbit *= -.75 if boss.phase == 2 else .45
+			pace = 1.55 if boss.phase == 3 and distance > 5.0 else .94
 		"ice":
 			if distance < 6.0 and remaining > .50:
 				forward = -.72

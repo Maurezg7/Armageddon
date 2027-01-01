@@ -29,6 +29,7 @@ var enemy_registry: EnemyDirector
 @onready var camera_rig: CameraRig = $CameraRig
 @onready var state_machine: StateMachine = $StateMachine
 
+var relay: ArchiveRelay
 var mech: MechaData = Arsenal.MECAS[0]
 var shield_left := 0.0
 var attack_multiplier := 1.0
@@ -68,24 +69,53 @@ func _ready() -> void:
 	if avatar_scene == null:
 		MechaModel.build($Visual)
 	else:
-		# Cambia solo la presentación. No modifica colisión, cámaras, ataques ni estados.
-		for child in $Visual.get_children():
-			$Visual.remove_child(child)
-			child.free()
-		var model := avatar_scene.instantiate() as Node3D
-		$Visual.add_child(model)
-		motion = ActorMotion.new(model)
+		replace_avatar()
 		state_machine.state_changed.connect(_animate_state)
 	_setup_execute_marker()
 	health.health_changed.connect(_on_health_changed)
 	health.died.connect(_on_died)
 	_setup_flash()
 	hurtbox.hit_received.connect(_on_hit_received)
-	_on_health_changed.call_deferred(health.current, health.max_health)
+	_broadcast_health.call_deferred()
 	add_grace.call_deferred(0.0)
 
 
+func _broadcast_health() -> void:
+	_on_health_changed(health.current, health.max_health)
+
+
+func relay_effects() -> Vector4:
+	var dodge := state_machine.get_state(&"Dodge") as DodgeState
+	var cooldown := maxf(0, (dodge._ready_at_msec - Time.get_ticks_msec()) / 1000.0)
+	return Vector4(shield_left, get_slow_time_left(), get_speed_multiplier(), cooldown)
+
+
+func restore_relay_effects(effects: Vector4) -> void:
+	shield_left = effects.x
+	_slow_left = effects.y
+	_slow_multiplier = clampf(effects.z, 0, 1) if _slow_left > 0 else 1.0
+	var dodge := state_machine.get_state(&"Dodge") as DodgeState
+	dodge._ready_at_msec = Time.get_ticks_msec() + ceili(effects.w * 1000)
+	set_invulnerable(_hurt_iframes_left > 0)
+	_update_slow_tint()
+
+
+func replace_avatar() -> void:
+	_visual_meshes.clear()
+	for child in $Visual.get_children():
+		$Visual.remove_child(child)
+		child.free()
+	var model := avatar_scene.instantiate() as Node3D
+	$Visual.add_child(model)
+	motion = ActorMotion.new(model)
+	if _flash_material != null:
+		_setup_flash()
+		_refresh_overlay()
+
+
 func _sound_state(previous: StringName, current: StringName) -> void:
+	if relay != null and previous == &"Dodge" and relay.power.id == "musashi":
+		relay.technique.dodge_left = relay.power.duration
 	if current == &"Execute":
 		Soundscape.cue(&"Attack", 0.72)
 	elif current != &"Hurt" and not (previous == &"Dodge" and current == &"Air"):
@@ -106,7 +136,9 @@ func _physics_process(delta: float) -> void:
 	if motion != null and state_machine.current_state != null:
 		match state_machine.current_state.name:
 			&"Move", &"Air":
-				motion.player_state(self, state_machine.current_state.name)
+				var swapping := relay != null and motion.animator.current_animation in [&"swap_in", &"swap_out"]
+				if not swapping or not motion.animator.is_playing() or velocity.length_squared() > 0.01:
+					motion.player_state(self, state_machine.current_state.name)
 	if shield_left > 0.0:
 		shield_left = maxf(0.0, shield_left - delta)
 		if shield_left == 0.0 and _hurt_iframes_left <= 0.0 and state_machine.current_state.name not in [&"Dodge", &"Execute", &"Dead"]:
@@ -205,6 +237,12 @@ func apply_slow(multiplier: float, duration: float) -> void:
 	multiplier = maxf(multiplier, 0.0)
 	_slow_multiplier = minf(_slow_multiplier, multiplier) if _slow_left > 0.0 else multiplier
 	_slow_left = maxf(_slow_left, duration)
+	_update_slow_tint()
+
+
+func apply_stability() -> void:
+	_slow_left = 0
+	_slow_multiplier = 1.0
 	_update_slow_tint()
 
 
@@ -328,10 +366,15 @@ func apply_gravity(delta: float) -> void:
 
 ## Orden en Hurtbox.receive_hit: take_damage (puede emitir died) y recién después hit_received.
 func _on_died() -> void:
+	if relay != null and relay.rescue():
+		return
 	state_machine.transition_to(&"Dead")
 
 
 func _on_hit_received(incoming: Hitbox) -> void:
+	# El golpe letal se resolvió en la unidad anterior antes de esta señal.
+	if relay != null and is_invulnerable() and _hurt_iframes_left > 0:
+		return
 	play_hit_flash()
 	if health.is_dead():
 		return
@@ -351,6 +394,8 @@ func _on_health_changed(current: float, max_value: float) -> void:
 
 
 func _on_blocked(incoming: Hitbox) -> void:
+	if relay != null and relay.technique.parry(self):
+		return
 	var dodge := state_machine.current_state as DodgeState
 	var enemy := incoming.source as AIEnemy
 	if dodge == null or enemy == null or not dodge.consume_parry():

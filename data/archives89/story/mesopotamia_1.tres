@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "mesopotamia_1"
+briefing = "recuperar estación meteorológica y escoltar un convoy."
+radio = "El viento gira siempre hacia el mismo punto.   /   No es una tormenta natural. Sigue un patrón."
+tasks = PackedStringArray("Calibrá el anemómetro", "Escoltá la caravana", "Abrí el paso al convoy")
+squads = PackedStringArray("mesopotamia_guardia_de_arcilla,mesopotamia_escorpion_de_estepa", "mesopotamia_alado_del_vendaval,mesopotamia_acechador_del_cedro", "mesopotamia_escorpion_de_estepa,mesopotamia_alado_del_vendaval,mesopotamia_acechador_del_cedro")
+rescue_point = 1
+escort = true

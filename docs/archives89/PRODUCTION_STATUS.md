@@ -1,0 +1,84 @@
+# Archives ’89 · Estado de la alpha jugable
+
+Revisión del 31 de diciembre de 2026 en la rama local `feature/archives89`, basada en `8a940db`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
+
+## Qué se puede jugar
+
+F5 abre el hangar de Historia. La ruta empieza en el hangar de los supervivientes y termina en Basán con Og. Hay 27 operaciones con tres encuentros cada una. Acercate a la señal, vencé a la patrulla y mantené R dentro de la zona. Se guarda al activar cada baliza. Los seis transportes avanzan al despejar el camino si el piloto permanece a menos de 12 m. Las fases segunda y tercera de Og piden romper un vínculo.
+
+David está preseleccionado. Elegí de uno a tres integrantes entre los 24 disponibles desde el comienzo. Arrastrá sobre el modelo para girarlo. El botón de inicio identifica al MECA que se desplegará. Cambiá con 1, 2, 3 o cruceta izquierda, arriba, derecha. Usá Q para la habilidad y E para la disciplina. Esc abre los ajustes. El [registro de 125 fichas](REGISTRO_ASSETS.md) enlaza las fuentes y sus recursos jugables.
+
+## Revisión del hangar y de los escenarios
+
+Se sustituyó la entrada del prototipo por [el hangar de Historia](../../ui/sortie.gd). El [generador de retratos](../../tools/render_portraits.gd) usa la cámara de Godot sobre cada GLB. Los 24 retratos se reutilizan durante el combate. Se abrieron en Blender los editables de Ragnar y San Martín. Cada uno tiene 17 huesos, 26 acciones, tres materiales y 16 mallas incluidas las vistas de detalle. El [test de hangar](../../tests/sortie_test.gd) contrasta el nombre, el GLB y el retrato de las 24 unidades y comprueba 27 regiones de ilustración diferentes. Historia y Simulador usan una sola ambientación por etapa. Los ejercicios excluyen los zigurats y las plataformas del escenario clásico.
+
+En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable exportado. Se inició la primera misión con San Martín, se hizo el relevo con 1 y se abrió la pausa de Ragnar. El progreso se guardó en una ruta de prueba. F3 permite consultar los contadores.
+
+## Alcance por fase
+
+| Fase | Estado | Evidencia y criterio |
+|---|---|---|
+| G0 · Auditoría | Validado en este equipo | 11 suites previas, 937 comprobaciones. Se conservaron prototipo, 13 láminas, manifiesto y partidas. Tres mediciones de carga clásica. |
+| G1 · David | Integrado | Fuente Blender, GLB de 11 884 triángulos, altura de reposo de 2,39 m incluida la antena, 17 huesos, 26 clips. Cuatro vistas. El piloto prueba impacto, salto, aterrizaje, relevo y colisión. |
+| G2 · Escuadrón | Integrado | 24 perfiles de misión y 24 armaduras, un cuerpo activo y dos reservas. Guardado de formato 2, espera de seis segundos, relevo al caer y restauración de estado. Pruebas de selección inválida, repetición, bloqueo, teclado y evento de cruceta. |
+| G3 · Neo-Babylon | Integrado como prototipo | Tres trazados, rescate, comunicaciones y plaza. Goliat tiene escena, perfil de tres fases y modelo propio. |
+| G4 · Siete frentes | Integrado como prototipo | 21 etapas. Japón incluye cinco tipos de oni, tengu y Orochi. Los 27 subjefes y 38 tropas de toda la campaña tienen ficha, GLB y estadísticas. |
+| G5 · Basán | Integrado como prototipo | Tres etapas, Og con dos vinculaciones defensivas, cierre y epílogo. Nueve escenas de soberano sobre un controlador de fases compartido. |
+| G6 · Pulido | En curso | Importación y 18 suites correctas. Render real de Linux, exportación Linux y Windows. Falta validación nativa Windows, pruebas de usuarios, balance y acabado de producción. |
+
+## Evidencia y reproducción
+
+Los resultados locales se entregan en Archives89-Verificacion.zip. Incluye las salidas con comandos y códigos, capturas de la aplicación y recorridos de rendimiento. Archives89-Inspeccion-MECAS.zip contiene 96 vistas de las armaduras y sus informes. El video de inspección dura 106 segundos y reúne modelos y trazados. Las imágenes del catálogo son referencias originales facilitadas con la documentación. Las geometrías nuevas se construyeron localmente. La música del video es la pista del proyecto `audio/babel.ogg`. Revisar permisos del conjunto antes de distribución pública.
+
+Desde la raíz del proyecto se puede repetir la validación con Bash.
+
+```bash
+python3 tools/verify_archives89.py
+godot --headless --path . --import
+for suite in smoke feature campaign hazard checkpoint arsenal guardian movement discipline footwork archives89 pilot relay battalion mission_skill world story sortie; do
+  flags=()
+  if [[ ! "$suite" =~ ^(smoke|feature|campaign|hazard|checkpoint|arsenal)$ ]]; then
+    flags=(--fixed-fps 60)
+  fi
+  godot --headless --path . "${flags[@]}" --quit-after 14000 "res://tests/${suite}_test.tscn" || exit 1
+done
+```
+
+Se registraron 2 008 comprobaciones correctas. La importación y las 18 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
+
+**Entorno de medición.** Void Linux, Ryzen 5 7520U, 7,1 GiB de RAM utilizables, Radeon 610M, Mesa 26.2.8, Godot 4.8 estable, OpenGL Compatibility. Blender 4.5.18 para las fuentes. Mediciones de la integración anterior al cambio de menú. Tres pasadas por prueba con render a 1920 × 1080 y sincronización vertical desactivada. La tabla usa la mediana de las tres medias de FPS y la mediana del percentil 95 de tiempo de cuadro.
+
+| Escena | FPS de cada pasada | Mediana FPS | p95 en ms |
+|---|---|---:|---:|
+| Clásico, 100 soldados antes | 55,5 / 55,9 / 60,8 | 55,9 | 24,7 |
+| Clásico, 100 soldados durante integración | 53,8 / 50,9 / 51,8 | 51,8 | 27,3 |
+| Hangar, primer refaíta | 66,5 / 65,2 / 66,4 | 66,4 | 17,6 |
+| Japón, Shuten-dōji | 73,4 / 70,8 / 70,8 | 70,8 | 15,9 |
+| Basán, Og | 74,4 / 72,6 / 71,3 | 72,6 | 15,9 |
+
+La prueba clásica de estrés quedó por debajo del objetivo de 60 FPS. Las llamadas de dibujo finales variaron entre 166 y 428 en la base y entre 453 y 460 en la segunda tanda. El movimiento de cámara y los actores visibles influyen en la comparación. Los tres encuentros nuevos miden un rival activo tras 80 cuadros de calentamiento y 150 de muestreo. No representan una sesión completa. No se midió por separado el coste de GPU.
+
+En el ejecutable Linux, con datos aislados, se verificaron menú, despliegue, primer combate, pausa y salida. En dos capturas previas de combate el contador marcó 31 con sincronización vertical y 66 sin ella. El arranque final en Linux la desactiva y permite reactivarla en pausa. Las lecturas puntuales son orientativas. La configuración evita bajar resolución, sombras o antialiasing. Windows se exportó con PCK embebido y se comprobó el ZIP, sin ejecutar el juego en ese sistema.
+
+```bash
+godot --path . --disable-vsync res://tests/crowd_benchmark.tscn -- 1080
+godot --path . --disable-vsync res://tests/story_benchmark.tscn
+mkdir -p build/linux build/windows
+godot --headless --path . --export-release Linux build/linux/Armageddon.x86_64
+godot --headless --path . --export-release Windows build/windows/Armageddon.exe
+```
+
+## Fuentes y límites de arte
+
+Los 98 archivos Blender editables están en `production/blender/models`, separados de la importación de Godot. Los GLB están en `art/models/archives89`. El [verificador](../../tools/verify_archives89.py) comprueba identificadores, enlaces, atributos de vértice, recuentos de triángulos, esqueleto y clips. Para regenerar desde las fichas, usar una copia de trabajo porque los generadores escriben sobre los destinos del mismo ID.
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/david.py -- --asset david --review /tmp/armageddon-david
+blender -b --factory-startup --python-exit-code 1 -P tools/nephilim.py -- japon
+python3 tools/story_data.py
+python3 tools/verify_archives89.py --write
+```
+
+Las 21 armaduras posteriores al prólogo comparten un chasis modular y parte del movimiento. Los 74 orgánicos usan familias de anatomía, 15 clips por archivo y patrones comunes. Se necesita revisar deformación, armas, LOD y contacto de cada variante. Las colisiones continúan sobre cuerpos de juego de tamaño controlado. El tamaño de Og en combate se adapta a la arena. Los 27 escenarios se generan con geometría modular, cubiertas, iluminación y rutas propias dentro de un perímetro común. La historia condensa el guion a encuentros, escoltas, radio y anclas.
+
+**Próxima tarea de producción.** Jugar el prólogo sin ayudas de prueba, medir alcance, cámaras y dificultad en la plaza de Goliat, contrastar la lectura del ataque con su hitbox y terminar el arte del hangar antes de extender ese acabado a los demás reinos. Repetir la prueba de 100 soldados con posiciones y cámara deterministas para separar los costes de render y simulación.

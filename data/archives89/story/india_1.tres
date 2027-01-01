@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "india_1"
+briefing = "rescatar población aislada y restablecer comunicación."
+radio = "El cauce cambia, pero la señal sigue fija.   /   Marquemos primero las rutas de evacuación."
+tasks = PackedStringArray("Restaurá la radio", "Escoltá al grupo aislado", "Asegurá la ribera")
+squads = PackedStringArray("india_asura_de_barro,india_naga_acechador", "india_bufalo_de_la_crecida,india_eco_escarlata", "india_naga_acechador,india_bufalo_de_la_crecida,india_eco_escarlata")
+rescue_point = 1
+escort = true

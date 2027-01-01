@@ -30,15 +30,15 @@ func physics_update(delta: float) -> void:
 		var dir := boss.flat_direction_to_target()
 		boss.turn_toward(dir, delta)
 		var distance := sqrt(boss.flat_distance_sq_to_target())
-		if boss is Og:
-			goal = boss.footwork.guardian_goal(boss as Og, dir, distance, _left)
+		if boss is RealmGuardian:
+			goal = boss.footwork.guardian_goal(boss as RealmGuardian, dir, distance, _left)
 		elif distance > data.stop_distance:
 			var side := Vector3(-dir.z, 0, dir.x) * boss.circle_sign
 			goal = (dir + side * (.26 if boss.step_index == 1 else -.14)).normalized() * data.move_speed
 	_move(boss, goal, delta)
 	_left -= delta
 	if _left <= 0.0 and not boss.footwork.navigating_air():
-		if boss is Og and (boss as Og).has_art_ready():
+		if boss is RealmGuardian and (boss as RealmGuardian).has_art_ready():
 			machine.transition_to(&"GuardianArt")
 			return
 		machine.transition_to(&"Attack", {"attack": boss.begin_step()})

@@ -13,6 +13,7 @@ func _host() -> CampaignHost:
 	var host := preload("res://levels/campaign/campaign.tscn").instantiate() as CampaignHost
 	host.save_path = path
 	add_child(host)
+	host._show_briefing()
 	host._show_intro = false
 	return host
 

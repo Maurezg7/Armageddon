@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "grecia_3"
+briefing = "eliminar a la Quimera y vencer a Tifón atacando ventanas de recuperación."
+radio = "Vuestro hierro no comprende la tormenta.   /   No necesita comprenderla. Necesita resistirla."
+tasks = PackedStringArray("Sellá la grieta", "Activá la grúa superior", "Quebrá el ancla del volcán")
+squads = PackedStringArray("grecia_serpiente_de_magma,grecia_bruto_de_basalto", "grecia_3_quimera", "grecia_tifon")
+seal = true

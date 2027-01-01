@@ -19,7 +19,12 @@ const MODELS := {
 
 static func build(visual: MeshInstance3D, material: StandardMaterial3D, data: EnemyData) -> ActorMotion:
 	var key := (data as OgData).motif if data is OgData else String(data.id)
-	var model := (MODELS.get(key, MODELS.soldier) as PackedScene).instantiate() as Node3D
+	var model_scene := MODELS.get(key) as PackedScene
+	if data.id not in [&"og", &"soldier", &"oni", &"humbaba"]:
+		model_scene = load("res://art/models/archives89/creatures/%s.glb" % data.id) as PackedScene
+	if model_scene == null:
+		model_scene = MODELS.soldier
+	var model := model_scene.instantiate() as Node3D
 	model.scale = Vector3.ONE * visual.position.y / 1.2
 	model.position.y = -visual.position.y
 	visual.mesh = null

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("attack")
+id = &"grecia_serpiente_de_magma_attack"
+display_name = "zona"
+damage = 15.0
+windup = 0.54
+recovery = 0.64
+trigger_range = 2.55
+hitbox_offset = Vector3(0, 0.95, -1.275)
+hitbox_size = Vector3(2.2, 1.9, 2.55)
+telegraph_style = 1
+lunge_speed = 3.3
+track_ratio = 0.45
+on_hit_slow_multiplier = 0.6
+on_hit_slow_time = 1.7
+
+[resource]
+script = ExtResource("base")
+id = &"grecia_serpiente_de_magma"
+display_name = "Serpiente de magma"
+max_health = 72
+move_speed = 4.85
+stop_distance = 1.56
+aggro_range = 65.0
+attack_cooldown = 1.13
+attacks = Array[ExtResource("attack")]([SubResource("hit")])

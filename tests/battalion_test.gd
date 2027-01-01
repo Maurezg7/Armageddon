@@ -1,0 +1,88 @@
+extends Node
+## El contrato compara alturas de casco a suelas, excluyendo equipo, antenas en
+## mochilas, lanzas y estandartes. La revisión de siluetas se realiza aparte.
+const CLIPS := preload("res://tests/pilot_test.gd").CLIPS
+var failures := 0
+var geometry := {}
+
+
+func _ready() -> void:
+	run.call_deferred()
+
+
+func check(ok: bool, label: String) -> void:
+	print("OK " if ok else "FAIL ", label)
+	if not ok:
+		failures += 1
+
+
+func run() -> void:
+	var team := ArchiveRoster.new()
+	team.cleared = 24
+	for unit in ArchiveRoster.BOOK.mecas:
+		var path := "res://art/models/archives89/%s.glb" % unit.id
+		check(team.select([unit.id]) and team.frame(0).avatar.resource_path == path, unit.title + " · GLB propio")
+		if not ResourceLoader.exists(path):
+			continue
+		var model := team.frame(0).avatar.instantiate() as Node3D
+		add_child(model)
+		var motion := ActorMotion.new(model)
+		motion.animator.advance(.1)
+		await get_tree().physics_frame
+		var skeletons := model.find_children("*","Skeleton3D",true,false)
+		check(skeletons.size() == 1 and (skeletons[0] as Skeleton3D).get_bone_count() == 17, unit.title + " · esqueleto")
+		var ap := motion.animator
+		var valid := true
+		for clip: String in CLIPS:
+			if ap == null or not ap.has_animation(clip) or ap.get_animation(clip).get_track_count() == 0:
+				valid = false
+		check(valid, unit.title + " · 26 clips")
+		if valid and skeletons.size() == 1:
+			_measure(model, skeletons[0] as Skeleton3D, unit)
+		model.queue_free()
+		await model.tree_exited
+	check(geometry.size() == 24, "24 geometrías diferentes")
+	print("BATALLÓN: ", "PASS" if failures == 0 else "FAIL")
+	get_tree().quit(0 if failures == 0 else 1)
+
+
+func _measure(model: Node3D, skeleton: Skeleton3D, unit: ArchiveUnit) -> void:
+	var floor_y := INF
+	var top := -INF
+	var minimum := INF
+	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	var shape := PackedInt64Array()
+	var materials := true
+	for mesh: MeshInstance3D in meshes:
+		var tr := model.global_transform.affine_inverse() * mesh.global_transform
+		for surface in mesh.mesh.get_surface_count():
+			var arrays := mesh.mesh.surface_get_arrays(surface)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+			var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+			var stride := bones.size() / vertices.size()
+			shape.append(hash(vertices))
+			materials = materials and mesh.get_active_material(surface) != null and arrays[Mesh.ARRAY_TEX_UV] != null
+			for i in vertices.size():
+				var strongest := i * stride
+				for offset in range(1, stride):
+					if weights[i*stride+offset] > weights[strongest]:
+						strongest = i*stride+offset
+				var bind := bones[strongest]
+				var joint := skeleton.find_bone(mesh.skin.get_bind_name(bind))
+				if joint < 0:
+					joint = mesh.skin.get_bind_bone(bind)
+				var name_of_bone := skeleton.get_bone_name(joint)
+				# La malla ya incluye la escala de exportación. Aplicar la inversa de enlace también en reposo.
+				var rest := tr * skeleton.get_bone_global_rest(joint) * mesh.skin.get_bind_pose(bind) * vertices[i]
+				if name_of_bone == &"Head":
+					top = maxf(top, rest.y)
+				elif name_of_bone.begins_with("Foot"):
+					floor_y = minf(floor_y, rest.y)
+				var posed := tr * skeleton.get_bone_global_pose(joint) * mesh.skin.get_bind_pose(bind) * vertices[i]
+				minimum = minf(minimum, posed.y)
+	geometry[hash(shape)] = unit.id
+	print("MÉTRICA ", unit.id, " casco=", top, " piso=", floor_y, " reposo=", minimum)
+	check(materials and not meshes.is_empty(), unit.title + " · materiales y UV")
+	check(absf(floor_y) < .02 and absf(top-floor_y-unit.height_m) < .08, unit.title + " · altura")
+	check(absf(minimum) < .025, unit.title + " · apoyo en reposo")

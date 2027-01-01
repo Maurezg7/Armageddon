@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "neo_babylon_2"
+briefing = "liberar tres posiciones de comunicación y derrotar a Sihón y Anac."
+radio = "¿Viste eso? No está muerto.   /   Volvió a un punto. Necesitamos encontrarlo."
+tasks = PackedStringArray("Restablecé el enlace oeste", "Recuperá la torre de Sihón", "Liberá la antena de Anac")
+squads = PackedStringArray("neo_babylon_centinela_de_hierro,neo_babylon_rastreador_anacita", "neo_babylon_1_sihon", "neo_babylon_2_anac")

@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="OgData" format=3]
+
+[ext_resource type="Script" path="res://data/og_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
+
+[sub_resource type="Resource" id="cleave"]
+script = ExtResource("attack")
+id = &"og_cleave"
+damage = 30.0
+active = 0.18
+recovery = 0.9
+track_ratio = 0.5
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.64, 0.11, 0.06, 1)
+telegraph_style = 1
+display_name = "Abanico del este"
+hitbox_offset = Vector3(0, 1.2, -3.0)
+hitbox_size = Vector3(10, 2.4, 4)
+lunge_speed = 0.0
+windup = 1.244
+knockback = 18.0
+
+[sub_resource type="Resource" id="quake"]
+script = ExtResource("attack")
+id = &"og_quake"
+damage = 22.0
+active = 0.2
+recovery = 0.8
+track_ratio = 0.0
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.95, 0.6, 0.1, 1)
+telegraph_style = 1
+display_name = "Ráfaga rasante"
+hitbox_offset = Vector3(0, 0.32, 0)
+hitbox_size = Vector3(20, 0.64, 6)
+lunge_speed = 0.0
+windup = 1.414
+knockback = 18.0
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+id = &"og_charge"
+damage = 28.0
+active = 0.6
+recovery = 1.1
+track_ratio = 0.85
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.55, 0.1, 0.45, 1)
+telegraph_style = 1
+display_name = "Picado"
+hitbox_offset = Vector3(0, 1.2, -2.3)
+hitbox_size = Vector3(6.2, 2.4, 3.6)
+lunge_speed = 19.0
+windup = 1.044
+knockback = 18.0
+
+[sub_resource type="Resource" id="p0_0"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 1.52
+
+[sub_resource type="Resource" id="p0_1"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.52
+
+[sub_resource type="Resource" id="p1_0"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.15
+
+[sub_resource type="Resource" id="p1_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 1.15
+
+[sub_resource type="Resource" id="p1_2"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.15
+
+[sub_resource type="Resource" id="p2_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.78
+
+[sub_resource type="Resource" id="p2_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.78
+
+[sub_resource type="Resource" id="p2_2"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.78
+
+[sub_resource type="Resource" id="p2_3"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 0.78
+
+[sub_resource type="Resource" id="art_1"]
+script = ExtResource("art")
+title = "Viento del este"
+tint = Color(0.4588, 0.8706, 1.0, 1)
+size = Vector3(2.8, 2.8, 24)
+strokes = PackedVector4Array(0, 0, 90, 0, 0, -5, 90, 0.35)
+warning = 1.6
+damage = 17.0
+push = 19.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_2"]
+script = ExtResource("art")
+title = "Alas de tormenta"
+tint = Color(0.4588, 0.8706, 1.0, 1)
+size = Vector3(2.5, 2.7, 17)
+strokes = PackedVector4Array(0, 0, 32, 0, 0, 0, -32, 0.35)
+warning = 1.45
+damage = 20.0
+push = 19.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_3"]
+script = ExtResource("art")
+title = "Ojo del vendaval"
+tint = Color(0.4588, 0.8706, 1.0, 1)
+size = Vector3(2, 0.8, 26)
+strokes = PackedVector4Array(0, 0, 18.0, 0.0, 0, 0, 54.0, 0.2, 0, 0, 90.0, 0.4, 0, 0, 126.0, 0.6, 0, 0, 162.0, 0.8)
+warning = 1.35
+damage = 23.0
+push = 19.0
+slow = 1
+slow_time = 0.0
+
+[resource]
+script = ExtResource("1")
+id = &"mesopotamia_pazuzu"
+display_name = "PAZUZU"
+max_health = 720.0
+move_speed = 2.4
+acceleration = 9.0
+turn_speed = 4.0
+aggro_range = 70.0
+stop_distance = 4.0
+stagger_time = 0.0
+opening_delay = 2.0
+cycle_pause = 3.48
+armor_color = Color(0.2353, 0.2078, 0.1686, 1)
+motif = "storm"
+steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1")])
+phase_two_steps = Array[ExtResource("2")]([SubResource("p1_0"), SubResource("p1_1"), SubResource("p1_2")])
+phase_three_steps = Array[ExtResource("2")]([SubResource("p2_0"), SubResource("p2_1"), SubResource("p2_2"), SubResource("p2_3")])
+arts = Array[ExtResource("art")]([SubResource("art_1"), SubResource("art_2"), SubResource("art_3")])
+orbit = 0.78
+spacing = 4.5

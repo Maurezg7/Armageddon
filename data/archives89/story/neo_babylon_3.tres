@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "neo_babylon_3"
+briefing = "derrotar a Talmai, exponer el ancla y enfrentar a Goliat."
+radio = "Creéis que todavía poseéis esta tierra.   /   Somos quienes la mantienen viva."
+tasks = PackedStringArray("Entrá en la plaza", "Exponé el ancla de Talmai", "Rompé el ancla de Goliat")
+squads = PackedStringArray("neo_babylon_hondero_de_gat,neo_babylon_refaita_de_bronce", "neo_babylon_3_talmai", "neo_babylon_goliat")
+seal = true

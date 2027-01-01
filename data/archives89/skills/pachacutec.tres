@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pachacutec"
+tint = Color(0.73333, 0.60000, 0.38824, 1)
+speed = 0.9
+power = 1.11
+damage = 49
+radius = 9
+force = -11
+stun = 1.5

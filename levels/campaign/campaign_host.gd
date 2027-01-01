@@ -2,6 +2,15 @@ class_name CampaignHost
 extends Node
 ## Monta una arena de combate por capítulo y conserva un checkpoint local.
 const CAMPAIGN: CampaignData = preload("res://data/campaign/campaign.tres")
+var roster := ArchiveRoster.new()
+var campaign_team := ArchiveRoster.new()
+var story_path := "user://archives89_story.cfg"
+var story: ArchiveStory
+var history_mode := false
+var _playing_story := false
+var desk: ArchiveDesk
+var sortie: Sortie
+var drill_index := -1
 var selected := 0
 var _selection: OptionButton
 var _ability: Label
@@ -33,9 +42,16 @@ var _transitioning := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	roster.full_roster = true
+	campaign_team.full_roster = true
 	_load_checkpoint()
+	if persist_progress:
+		if interactive and "--disable-vsync" not in OS.get_cmdline_args():
+			Soundscape.set_vsync(Soundscape.vsync)
+		roster.read()
+		campaign_team.read(story_path)
 	_build_interface()
-	_show_briefing()
+	_open_history()
 
 func _load_checkpoint() -> void:
 	if not persist_progress:
@@ -85,6 +101,10 @@ func _show_save_failure() -> void:
 	get_tree().create_timer(6.0, true, false, true).timeout.connect(layer.queue_free)
 
 func _show_briefing() -> void:
+	history_mode = false
+	_hide_sortie()
+	desk.hide()
+	_panel.get_node("Center").show()
 	_survival = false
 	_show_intro = true
 	_show_art(chapter_index)
@@ -116,11 +136,14 @@ func start_chapter() -> void:
 	if is_instance_valid(arena):
 		arena.queue_free()
 		await arena.tree_exited
-	var current := CAMPAIGN.chapters[0 if _survival else chapter_index]
+	var simulation := drill_index >= 0
+	var deployed := campaign_team if _playing_story else roster
+	story = null
+	var current := CAMPAIGN.chapters[drill_index / 3 if simulation else (0 if _survival else chapter_index)]
 	arena = ARENA.instantiate() as Level
 	arena.auto_restart = false
 	var player := arena.get_node("Player") as Player
-	player.mech = Arsenal.MECAS[selected]
+	player.mech = deployed.frame(deployed.active) if simulation else Arsenal.MECAS[selected]
 	player.avatar_scene = player.mech.avatar
 	var hud := arena.get_node("HUD") as Hud
 	hud.ability = player.mech.ability
@@ -133,17 +156,34 @@ func start_chapter() -> void:
 	for enemy in container.get_children():
 		container.remove_child(enemy)
 		enemy.free()
-	var scenery := CampaignScenery.new()
-	scenery.name = &"CampaignScenery"
-	scenery.configure(arena,current)
-	arena.add_child(scenery)
 	waves = arena.get_node("WaveDirector") as WaveDirector
+	if simulation:
+		var ruins := arena.get_node("Ziggurats")
+		arena.remove_child(ruins)
+		ruins.free()
+	if _playing_story:
+		story = ArchiveStory.new()
+		story.prepare(campaign_team, arena, waves)
+		story.recorded.connect(_save_story)
+		story.completed.connect(_story_won)
+		arena.add_child(story)
+	elif simulation:
+		var world := ArchiveWorld.new()
+		world.configure(drill_index)
+		waves.route = world
+		player.position = world.spawn
+		arena.add_child(world)
+	else:
+		var scenery := CampaignScenery.new()
+		scenery.name = &"CampaignScenery"
+		scenery.configure(arena,current)
+		arena.add_child(scenery)
 	waves.chapter = current
-	waves.data = current.survival
+	waves.data = deployed.drill(drill_index) if simulation else current.survival
 	waves.boss_profile = current.boss
-	waves.victory_title = "FRENTE LIBERADO"
-	waves.victory_subtitle = current.title
-	if current.hazard != null:
+	waves.victory_title = "SIMULACIÓN COMPLETADA" if simulation else "FRENTE LIBERADO"
+	waves.victory_subtitle = ArchiveRoster.BOOK.escenarios[drill_index].title if simulation else current.title
+	if (not simulation or _playing_story) and current.hazard != null:
 		var hazard := CampaignHazard.new()
 		hazard.name = &"CampaignHazard"
 		hazard.data = current.hazard
@@ -153,6 +193,13 @@ func start_chapter() -> void:
 	arena.restart_requested.connect(_on_restart)
 	arena.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(arena)
+	if simulation:
+		var relay := ArchiveRelay.new()
+		arena.add_child(relay)
+		relay.setup(deployed, player, hud)
+		if _playing_story:
+			story.begin()
+	_hide_sortie()
 	_panel.hide()
 	_hangar.process_mode = Node.PROCESS_MODE_DISABLED
 	_hangar.hide()
@@ -167,18 +214,78 @@ func start_chapter() -> void:
 	if interactive:
 		var menu := FieldMenu.new()
 		arena.add_child(menu)
-		menu.setup(waves)
+		menu.setup(waves, _playing_story)
 		if not _survival:
 			menu.restore_relics(mission.relics)
 			menu.relic_chosen.connect(_relic_chosen)
 		menu.return_requested.connect(_return_to_menu)
 	_transitioning = false
 
+func _save_story() -> void:
+	if persist_progress and campaign_team.save(story_path) != OK:
+		_show_save_failure()
+
+
+func _story_won() -> void:
+	_save_story()
+	_return_to_menu.call_deferred()
+
+
+func _hide_sortie() -> void:
+	sortie.hide()
+	sortie.preview.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _open_history() -> void:
+	history_mode = true
+	desk.hide()
+	_panel.get_node("Center").hide()
+	_hangar.process_mode = Node.PROCESS_MODE_DISABLED
+	_panel.show()
+	sortie.open()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _open_archive() -> void:
+	history_mode = false
+	_hide_sortie()
+	desk.team = roster
+	_panel.get_node("Center").hide()
+	_hangar.process_mode = Node.PROCESS_MODE_DISABLED
+	_panel.show()
+	desk.open()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _deploy(index: int) -> void:
+	var deployed := campaign_team if history_mode else roster
+	if not deployed.can_enter(index) or _transitioning:
+		return
+	_playing_story = history_mode
+	if _playing_story:
+		if index != mini(campaign_team.cleared,26):
+			return
+		if campaign_team.stage != index:
+			campaign_team.checkpoint = 0
+		campaign_team.stage = index
+		_save_story()
+	drill_index = index
+	_survival = true
+	_show_intro = false
+	if not _playing_story and persist_progress and roster.save() != OK:
+		_show_save_failure()
+	start_chapter()
+
+
 func _on_restart() -> void:
 	if not _transitioning:
 		start_chapter.call_deferred()
 
 func _on_victory() -> void:
+	if drill_index >= 0:
+		roster.cleared = maxi(roster.cleared, drill_index + 1)
+		if not _playing_story and persist_progress and roster.save() != OK:
+			_show_save_failure()
 	# Salir del callback de la física antes de eliminar la escena.
 	if _survival:
 		_return_to_menu.call_deferred()
@@ -188,6 +295,8 @@ func _on_victory() -> void:
 func _show_debrief() -> void:
 	if _transitioning:
 		return
+	_hide_sortie()
+	_panel.get_node("Center").show()
 	var current := CAMPAIGN.chapters[chapter_index]
 	if interactive and chapter_index == CAMPAIGN.chapters.size()-1:
 		_transitioning = true
@@ -227,7 +336,16 @@ func _return_to_menu() -> void:
 	arena = null
 	waves = null
 	_transitioning = false
-	_show_briefing()
+	if drill_index >= 0:
+		drill_index = -1
+		story = null
+		_playing_story = false
+		if history_mode:
+			_open_history()
+		else:
+			_open_archive()
+	else:
+		_show_briefing()
 
 
 func _select(index: int) -> void:
@@ -277,6 +395,7 @@ func _build_interface() -> void:
 	fade.texture = ramp
 	_panel.add_child(fade)
 	var center := CenterContainer.new()
+	center.name = "Center"
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_panel.add_child(center)
 	var layout := HBoxContainer.new()
@@ -308,6 +427,26 @@ func _build_interface() -> void:
 	_selection.item_selected.connect(_select)
 	_controls.add_child(_selection)
 	_ability = _make_label(16,_controls)
+	var archive_buttons := HBoxContainer.new()
+	archive_buttons.add_theme_constant_override("separation", 12)
+	_controls.add_child(archive_buttons)
+	var story_button := _button("Volver al hangar   /   24 MECAS", archive_buttons, _open_history)
+	story_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	story_button.add_theme_color_override("font_color", Color("#94e5c4"))
+	var library := _button("Catálogo y simulador", archive_buttons, _open_archive)
+	library.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desk = ArchiveDesk.new()
+	_panel.add_child(desk)
+	desk.hide()
+	desk.build(roster)
+	desk.closed.connect(_open_history)
+	sortie = Sortie.new()
+	_panel.add_child(sortie)
+	sortie.build(campaign_team)
+	sortie.classic.connect(_show_briefing)
+	sortie.simulator.connect(_open_archive)
+	sortie.deploy.connect(_deploy)
+	desk.deploy.connect(_deploy)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation",12)
 	col.add_child(buttons)

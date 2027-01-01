@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "grecia_2"
+briefing = "atravesar puentes volcánicos, derrotar a Talos y la Hidra, conservar rutas de escape."
+radio = "Los golpes no funcionan igual sobre todos.   /   Identifica la abertura; no ataques a ciegas."
+tasks = PackedStringArray("Recuperá el puente de piedra", "Detené la fundición", "Despejá la salida de la Hidra")
+squads = PackedStringArray("grecia_satiro_del_laberinto,grecia_alado_de_ceniza", "grecia_1_talos", "grecia_2_hidra")

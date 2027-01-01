@@ -20,7 +20,7 @@ var _landed := false
 
 
 func enter(_msg: Dictionary = {}) -> void:
-	var boss := enemy as Og
+	var boss := enemy as RealmGuardian
 	art = (boss.data as OgData).arts[boss.phase - 1]
 	boss.art_pending = false
 	boss.pending_long = false

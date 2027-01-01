@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("attack")
+id = &"japon_aka_oni_attack"
+display_name = "fuerza bruta"
+damage = 15.0
+windup = 0.85
+recovery = 0.96
+trigger_range = 3.3
+hitbox_offset = Vector3(0, 0.95, -1.65)
+hitbox_size = Vector3(3.4, 1.9, 3.3)
+telegraph_style = 1
+lunge_speed = 3.3
+track_ratio = 0.45
+
+[resource]
+script = ExtResource("base")
+id = &"japon_aka_oni"
+display_name = "Aka Oni"
+max_health = 110
+move_speed = 3.15
+stop_distance = 2.01
+aggro_range = 65.0
+attack_cooldown = 1.13
+attacks = Array[ExtResource("attack")]([SubResource("hit")])

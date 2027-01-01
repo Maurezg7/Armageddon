@@ -10,9 +10,11 @@ var _choices: Array[RelicData] = []
 var _owned: Array[RelicData] = []
 var _list: VBoxContainer
 var _choosing := false
+var _story_mode := false
 
 
-func setup(director: WaveDirector) -> void:
+func setup(director: WaveDirector, story_mode := false) -> void:
+	_story_mode = story_mode
 	waves = director
 	player = waves.player
 	waves.wave_cleared.connect(_wave_cleared)
@@ -64,25 +66,37 @@ func _open(title: String) -> void:
 
 
 func pause_game() -> void:
-	_open("Pausa")
+	_open("PAUSA    /    " + player.mech.title.to_upper())
 	_label("WASD   Mover     ·     Espacio   Saltar     ·     Shift   Esquivar / desviar\nClic izquierdo   Combo     ·     Clic derecho   Lanzar / caer\nQ   %s     ·     F   Ejecutar" % player.mech.ability, 17)
 	_label("%s   ·   E   %s   /   E en el aire   %s" % [
 		player.mech.discipline, player.mech.technique, player.mech.aerial], 16)
 	_label("En carrera   ·   Clic izquierdo ×3\n" + player.mech.rush_title, 16)
-	_label("Sensibilidad del mouse", 16)
+	if player.relay != null:
+		_label("1 / 2 / 3   o   cruceta ← ↑ →   ·   Relevo en tierra", 15)
+		if _story_mode:
+			_label("Mantené R en la baliza. Al salir retomás desde la última activada.", 15)
+	_label("Sensibilidad del mouse", 16, Sortie.MINT)
 	var mouse := _slider(.0005, .006, .0001, Soundscape.sensitivity)
 	mouse.value_changed.connect(func(value: float) -> void:
 		Soundscape.sensitivity = value
 		player.camera_rig.mouse_sensitivity = value)
-	_label("Volumen", 16)
+	_label("Volumen", 16, Sortie.MINT)
 	_slider(0, 1, .01, Soundscape.volume).value_changed.connect(Soundscape.set_volume)
 	var shake := CheckButton.new()
 	shake.text = "Sacudida de cámara"
 	shake.button_pressed = Soundscape.shake
 	shake.toggled.connect(func(value: bool) -> void: Soundscape.shake = value)
-	_list.add_child(shake)
+	var display := HBoxContainer.new()
+	display.add_theme_constant_override("separation", 22)
+	_list.add_child(display)
+	display.add_child(shake)
+	var sync := CheckButton.new()
+	sync.text = "Sincronización vertical"
+	sync.button_pressed = Soundscape.vsync
+	sync.toggled.connect(Soundscape.set_vsync)
+	display.add_child(sync)
 	_button("Continuar", resume).grab_focus()
-	_button("Volver al menú", _return_to_menu)
+	_button("Volver al hangar" if _story_mode else "Volver al menú", _return_to_menu)
 
 
 func _return_to_menu() -> void:
@@ -150,6 +164,10 @@ func _button(value: String, action: Callable) -> Button:
 	button.text = value
 	button.custom_minimum_size.y = 48
 	button.pressed.connect(action)
+	button.add_theme_stylebox_override("normal",Sortie._box(Sortie.CARD,Sortie.EDGE))
+	button.add_theme_stylebox_override("hover",Sortie._box(Color("#293e4b"),Sortie.MINT))
+	button.add_theme_stylebox_override("focus",Sortie._box(Color.TRANSPARENT,Sortie.AMBER,2))
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_list.add_child(button)
 	return button
 

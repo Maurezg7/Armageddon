@@ -3,6 +3,9 @@ extends RefCounted
 
 
 static func cast(player: Player, direction: Vector3) -> void:
+	if player.relay != null:
+		player.relay.technique.cast(player.relay, direction)
+		return
 	var spec := player.mech
 	var damage := player.skills.lance_damage * spec.skill_power
 	match spec.id:

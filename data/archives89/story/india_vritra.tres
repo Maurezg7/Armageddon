@@ -1,0 +1,178 @@
+[gd_resource type="Resource" script_class="OgData" format=3]
+
+[ext_resource type="Script" path="res://data/og_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
+
+[sub_resource type="Resource" id="cleave"]
+script = ExtResource("attack")
+id = &"og_cleave"
+damage = 30.0
+active = 0.18
+recovery = 0.9
+track_ratio = 0.5
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.64, 0.11, 0.06, 1)
+telegraph_style = 1
+display_name = "Compuerta"
+hitbox_offset = Vector3(0, 1.2, -3.5)
+hitbox_size = Vector3(11, 2.4, 5)
+lunge_speed = 0.0
+windup = 1.148
+knockback = 18.0
+on_hit_slow_multiplier = 0.65
+on_hit_slow_time = 1.5
+
+[sub_resource type="Resource" id="quake"]
+script = ExtResource("attack")
+id = &"og_quake"
+damage = 22.0
+active = 0.2
+recovery = 0.8
+track_ratio = 0.0
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.95, 0.6, 0.1, 1)
+telegraph_style = 1
+display_name = "Gran crecida"
+hitbox_offset = Vector3(0, 0.32, 0)
+hitbox_size = Vector3(26, 0.64, 8)
+lunge_speed = 0.0
+windup = 1.318
+knockback = 18.0
+on_hit_slow_multiplier = 0.65
+on_hit_slow_time = 1.5
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+id = &"og_charge"
+damage = 28.0
+active = 0.6
+recovery = 1.1
+track_ratio = 0.85
+trigger_range = 9.0
+is_heavy = true
+telegraph_color = Color(0.55, 0.1, 0.45, 1)
+telegraph_style = 1
+display_name = "Torrente"
+hitbox_offset = Vector3(0, 1.2, -2.3)
+hitbox_size = Vector3(6.65, 2.4, 3.6)
+lunge_speed = 13.0
+windup = 0.948
+knockback = 18.0
+
+[sub_resource type="Resource" id="p0_0"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 1.34
+
+[sub_resource type="Resource" id="p0_1"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 1.34
+
+[sub_resource type="Resource" id="p0_2"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 1.34
+
+[sub_resource type="Resource" id="p1_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.97
+
+[sub_resource type="Resource" id="p1_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.97
+
+[sub_resource type="Resource" id="p1_2"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 0.97
+
+[sub_resource type="Resource" id="p1_3"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 0.97
+
+[sub_resource type="Resource" id="p2_0"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.60
+
+[sub_resource type="Resource" id="p2_1"]
+script = ExtResource("2")
+attack = SubResource("charge")
+pause_after = 0.60
+
+[sub_resource type="Resource" id="p2_2"]
+script = ExtResource("2")
+attack = SubResource("cleave")
+pause_after = 0.60
+
+[sub_resource type="Resource" id="p2_3"]
+script = ExtResource("2")
+attack = SubResource("quake")
+pause_after = 0.60
+
+[sub_resource type="Resource" id="art_1"]
+script = ExtResource("art")
+title = "Canal de presión"
+tint = Color(0.2039, 0.8471, 0.9804, 1)
+size = Vector3(4.8, 0.8, 26)
+strokes = PackedVector4Array(0, 0, 0, 0, 5, 0, 0, 0.45)
+warning = 1.6
+damage = 17.0
+push = 23.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_2"]
+script = ExtResource("art")
+title = "Marea de retorno"
+tint = Color(0.2039, 0.8471, 0.9804, 1)
+size = Vector3(3.2, 0.8, 25)
+strokes = PackedVector4Array(0, 0, 90, 0, 0, 5, 90, 0.32, 0, 10, 90, 0.64, 0, 5, 90, 1, 0, 0, 90, 1.32)
+warning = 1.45
+damage = 20.0
+push = 23.0
+slow = 1
+slow_time = 0.0
+
+[sub_resource type="Resource" id="art_3"]
+script = ExtResource("art")
+title = "Dique partido"
+tint = Color(0.2039, 0.8471, 0.9804, 1)
+size = Vector3(2.8, 3, 24)
+strokes = PackedVector4Array(0, 0, 0, 0, -6, 0, 0, 0.25, 6, 0, 0, 0.25, 0, 0, 90, 0.75)
+warning = 1.35
+damage = 23.0
+push = 23.0
+slow = 1
+slow_time = 0.0
+
+[resource]
+script = ExtResource("1")
+id = &"india_vritra"
+display_name = "VRITRA"
+max_health = 1020.0
+move_speed = 2.4
+acceleration = 9.0
+turn_speed = 4.0
+aggro_range = 70.0
+stop_distance = 4.0
+stagger_time = 0.0
+opening_delay = 2.0
+cycle_pause = 2.88
+armor_color = Color(0.2039, 0.2941, 0.2863, 1)
+motif = "monsoon"
+steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])
+phase_two_steps = Array[ExtResource("2")]([SubResource("p1_0"), SubResource("p1_1"), SubResource("p1_2"), SubResource("p1_3")])
+phase_three_steps = Array[ExtResource("2")]([SubResource("p2_0"), SubResource("p2_1"), SubResource("p2_2"), SubResource("p2_3")])
+arts = Array[ExtResource("art")]([SubResource("art_1"), SubResource("art_2"), SubResource("art_3")])
+orbit = 0.35
+spacing = 3.6

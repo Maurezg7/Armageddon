@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "grecia_1"
+briefing = "abrir acceso al puerto, restablecer grúas humanas y asegurar un ascenso."
+radio = "Las ruinas no resistirán otro ataque frontal.   /   Protejo el paso. Busca otra ruta."
+tasks = PackedStringArray("Reactivá el muelle", "Poné en marcha la grúa", "Asegurá la rampa")
+squads = PackedStringArray("grecia_bruto_de_basalto,grecia_satiro_del_laberinto", "grecia_serpiente_de_magma,grecia_alado_de_ceniza", "grecia_satiro_del_laberinto,grecia_serpiente_de_magma,grecia_alado_de_ceniza")

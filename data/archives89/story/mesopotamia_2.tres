@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "mesopotamia_2"
+briefing = "rescatar exploradores, superar a Humbaba y Anzû para recuperar un paso seguro."
+radio = "Los caminos dejaron de pertenecer a la gente.   /   Pues vamos a abrirlos de nuevo."
+tasks = PackedStringArray("Localizá a los exploradores", "Abrí la senda de cedros", "Recuperá el puesto de vigilancia")
+squads = PackedStringArray("mesopotamia_escorpion_de_estepa,mesopotamia_acechador_del_cedro", "mesopotamia_1_humbaba", "mesopotamia_2_anzu")
+rescue_point = 1

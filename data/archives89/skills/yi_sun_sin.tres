@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "yi_sun_sin"
+tint = Color(0.38824, 0.72549, 0.81961, 1)
+speed = 0.95
+power = 1.03
+damage = 31
+projectiles = 3
+guard = 2

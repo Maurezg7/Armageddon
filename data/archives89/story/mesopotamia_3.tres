@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "mesopotamia_3"
+briefing = "vencer a Lamashtu, llegar al patio del soberano y derrotar a Pazuzu."
+radio = "No podéis cerrar todos los caminos.   /   Confirmado: un nodo sigue conectado a los demás."
+tasks = PackedStringArray("Atravesá el patio", "Liberá a los cautivos", "Rompé el nodo del viento")
+squads = PackedStringArray("mesopotamia_alado_del_vendaval,mesopotamia_guardia_de_arcilla", "mesopotamia_3_lamashtu", "mesopotamia_pazuzu")
+seal = true

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://actors/enemies/realm_guardian.tscn" id="base"]
+[ext_resource type="Resource" path="res://data/archives89/story/india_vritra.tres" id="profile"]
+
+[node name="india_vritra" instance=ExtResource("base")]
+data = ExtResource("profile")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "norte_2"
+briefing = "mantener rutas abiertas, salvar refugios y derrotar a Fenrir y Jörmungandr."
+radio = "Puedo sostener este corredor.   /   Hay movimiento bajo el hielo. Usad las señales del suelo."
+tasks = PackedStringArray("Protegé el refugio norte", "Rompé las cadenas", "Liberá el paso helado")
+squads = PackedStringArray("norte_draugr_renacido,norte_brasa_de_muspel", "norte_1_fenrir", "norte_2_jormungandr")

@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="ARMAGEDDON"
-config/description="La última alianza · Campaña de nueve capítulos y Supervivencia."
+config/description="Archives ’89 · Historia, simulador, campaña clásica y Supervivencia."
 run/main_scene="res://levels/campaign/campaign.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -33,6 +33,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode.linux=0
 
 [layer_names]
 

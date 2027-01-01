@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "escipion"
+tint = Color(0.77647, 0.41569, 0.31373, 1)
+speed = 0.92
+power = 1.04
+radius = 7
+guard = 2.5
+link = 6
+force = 13

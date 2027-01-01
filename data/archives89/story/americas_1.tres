@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "americas_1"
+briefing = "proteger calzadas y refugios lacustres, habilitar comunicación de larga distancia."
+radio = "Lo primero es devolver a la gente su ruta.   /   El convoy está listo. A tu señal."
+tasks = PackedStringArray("Recuperá el embarcadero", "Llevá provisiones al refugio", "Conectá la antena")
+squads = PackedStringArray("americas_guardia_lacustre,americas_bestia_espinosa", "americas_murcielago_de_cenote,americas_sierpe_de_anden", "americas_bestia_espinosa,americas_murcielago_de_cenote,americas_sierpe_de_anden")
+rescue_point = 1
+escort = true

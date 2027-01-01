@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "basan_3"
+briefing = "romper los vínculos del trono mientras se enfrenta al último gigante en tres fases."
+radio = "No volveré al silencio.   /   No gobernarás a los vivos para escapar de él."
+tasks = PackedStringArray("Destruí el vínculo occidental", "Destruí el vínculo oriental", "Sellá el trono de Og")
+squads = PackedStringArray("basan_bestia_de_argob,basan_guardia_refaita", "basan_custodio_del_ancla,basan_remanente", "basan_og")
+seal = true

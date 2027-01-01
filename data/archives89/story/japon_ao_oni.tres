@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("attack")
+id = &"japon_ao_oni_attack"
+display_name = "duelista rápido"
+damage = 16.0
+windup = 0.54
+recovery = 0.64
+trigger_range = 2.55
+hitbox_offset = Vector3(0, 0.95, -1.275)
+hitbox_size = Vector3(2.2, 1.9, 2.55)
+telegraph_style = 1
+lunge_speed = 3.3
+track_ratio = 0.45
+
+[resource]
+script = ExtResource("base")
+id = &"japon_ao_oni"
+display_name = "Ao Oni"
+max_health = 80
+move_speed = 4.85
+stop_distance = 1.56
+aggro_range = 65.0
+attack_cooldown = 1.13
+attacks = Array[ExtResource("attack")]([SubResource("hit")])

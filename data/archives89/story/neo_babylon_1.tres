@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "neo_babylon_1"
+briefing = "reactivar el hangar, salvar al equipo de mantenimiento y llegar a la esclusa."
+radio = "David, pérdida de señal en el nivel inferior. No sabemos si queda alguien.   /   Voy a buscarlo."
+tasks = PackedStringArray("Reactivá la alimentación", "Rescatá al equipo de mantenimiento", "Abrí la esclusa")
+squads = PackedStringArray("neo_babylon_refaita_de_bronce", "neo_babylon_centinela_de_hierro,neo_babylon_hondero_de_gat", "neo_babylon_refaita_de_bronce,neo_babylon_rastreador_anacita")
+rescue_point = 1

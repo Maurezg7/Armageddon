@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "norte_3"
+briefing = "atravesar lava y hielo quebrado, superar a Níðhöggr y vencer a Surtr."
+radio = "Todo arderá. Incluso vuestra memoria.   /   La memoria se lleva con nosotros."
+tasks = PackedStringArray("Desviá la lava", "Recuperá el acceso a la forja", "Apagá el ancla de Muspel")
+squads = PackedStringArray("norte_lobo_del_fiordo,norte_jotunn_menor", "norte_3_nihoggr", "norte_surtr")
+seal = true

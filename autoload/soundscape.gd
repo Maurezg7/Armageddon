@@ -14,6 +14,7 @@ var music := AudioStreamPlayer.new()
 var volume := 0.7
 var sensitivity := 0.0024
 var shake := true
+var vsync := true
 var _voices: Array[AudioStreamPlayer] = []
 var _last_warning := -500
 var _last_hit := -100
@@ -21,11 +22,15 @@ var _quitting := false
 
 
 func _ready() -> void:
+	vsync = DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
 	var config := ConfigFile.new()
 	if config.load(SETTINGS) == OK:
 		volume = clampf(config.get_value("audio","volume",volume),0,1)
 		sensitivity = clampf(config.get_value("mouse","sensitivity",sensitivity),.0005,.006)
 		shake = config.get_value("view","shake",true)
+		var saved_sync: Variant = config.get_value("view", "vsync", vsync)
+		if saved_sync is bool:
+			vsync = saved_sync
 	set_volume(volume)
 	if DisplayServer.get_name() == "headless":
 		music.free()
@@ -42,11 +47,22 @@ func _ready() -> void:
 	EventBus.damage_dealt.connect(_hit)
 
 
+func set_vsync(enabled: bool) -> void:
+	vsync = enabled
+	if DisplayServer.get_name() == "headless":
+		return
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if enabled else DisplayServer.VSYNC_DISABLED)
+	# Evitar que una escena liviana sature la GPU cuando la sincronización está apagada.
+	var refresh := DisplayServer.screen_get_refresh_rate(get_window().current_screen)
+	Engine.max_fps = 0 if enabled else maxi(75, ceili(refresh))
+
+
 func save() -> void:
 	var config := ConfigFile.new()
 	config.set_value("audio","volume",volume)
 	config.set_value("mouse","sensitivity",sensitivity)
 	config.set_value("view","shake",shake)
+	config.set_value("view","vsync",vsync)
 	if config.save(SETTINGS) != OK:
 		push_warning("No se pudieron guardar los ajustes")
 

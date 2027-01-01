@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
+[ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("attack")
+id = &"neo_babylon_hondero_de_gat_attack"
+display_name = "proyectil"
+damage = 12.0
+windup = 1.13
+recovery = 0.64
+trigger_range = 10
+hitbox_offset = Vector3(0, 0.95, -5.0)
+hitbox_size = Vector3(1.65, 1.9, 10)
+telegraph_style = 1
+lunge_speed = 0
+track_ratio = 0.45
+
+[resource]
+script = ExtResource("base")
+id = &"neo_babylon_hondero_de_gat"
+display_name = "Hondero de Gat"
+max_health = 46
+move_speed = 4.1
+stop_distance = 6.10
+aggro_range = 65.0
+attack_cooldown = 1.58
+attacks = Array[ExtResource("attack")]([SubResource("hit")])

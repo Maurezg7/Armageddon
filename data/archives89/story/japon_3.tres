@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "japon_3"
+briefing = "cruzar la garganta custodiada por Orochi y enfrentar a Shuten-dōji en su corte."
+radio = "Los caminos, los refugios y la montaña son míos.   /   Los caminos vuelven a quienes los recorren."
+tasks = PackedStringArray("Entrá en la garganta", "Liberá el paso de Orochi", "Destruí el ancla de la corte")
+squads = PackedStringArray("japon_ki_oni,japon_aka_oni", "japon_3_yamata_no_orochi", "japon_shuten_doji")
+seal = true

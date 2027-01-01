@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MissionSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/archives89/mission_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ramses"
+tint = Color(0.96863, 0.76078, 0.26667, 1)
+speed = 0.89
+power = 1.06
+damage = 25
+radius = 7
+guard = 2.2
+stun = 1.5
+duration = 4

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArchiveOperation" format=3]
+[ext_resource type="Script" path="res://data/archives89/operation.gd" id="base"]
+
+[resource]
+script = ExtResource("base")
+id = "egipto_1"
+briefing = "rescatar un convoy y estabilizar esclusas para abrir un corredor."
+radio = "El agua ha dejado de llegar a las aldeas.   /   No avanzamos hasta abrir el canal."
+tasks = PackedStringArray("Asegurá el convoy", "Mové la primera esclusa", "Restablecé el canal")
+squads = PackedStringArray("egipto_cazador_de_dunas,egipto_colmillo_del_delta", "egipto_guardia_del_eclipse,egipto_serpiente_de_arena", "egipto_colmillo_del_delta,egipto_guardia_del_eclipse,egipto_serpiente_de_arena")
+rescue_point = 1
+escort = true
