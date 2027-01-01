@@ -24,6 +24,9 @@ func physics_update(delta: float) -> void:
 	if enemy.is_flanking:
 		can_strike = enemy.angle_from_player_front() >= data.flank_min_attack_angle_deg
 	if can_strike and enemy.can_attack() and not enemy.footwork.navigating_air():
+		if enemy.can_use_signature(distance_sq):
+			machine.transition_to(&"GuardianArt")
+			return
 		var attack := enemy.pick_attack(distance_sq)
 		if attack != null:
 			machine.transition_to(&"Attack", {"attack": attack})

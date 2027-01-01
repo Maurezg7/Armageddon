@@ -4,7 +4,7 @@ Revisión local del 1 de enero de 2027 · Equipo de desarrollo de Armageddon con
 
 El conteo corresponde a las primitivas trianguladas, articulaciones de la piel y clips con canales del GLB. Los 27 escenarios se construyen en Godot mediante [ArchiveWorld](../../levels/archives89/world/archive_world.gd). No tienen un archivo Blender individual. Las armaduras se cargan con [ArchiveRoster](../../levels/archives89/roster.gd) y los adversarios con [ArchiveStory](../../levels/archives89/story.gd).
 
-[Estado, pruebas y límites](PRODUCTION_STATUS.md) · [Prueba de armaduras](../../tests/battalion_test.gd) · [Recorrido](../../tests/story_test.gd) · [Rutas](../../tests/world_test.gd). El estado integrado describe una versión jugable. Continúan pendientes la revisión artística individual, el ajuste de colisiones y la validación final de LOD.
+[Poderes de los enemigos](PODERES_ENEMIGOS.md) · [Estado, pruebas y límites](PRODUCTION_STATUS.md) · [Prueba de armaduras](../../tests/battalion_test.gd) · [Recorrido](../../tests/story_test.gd) · [Rutas](../../tests/world_test.gd). El estado integrado describe una versión jugable. Continúan pendientes la revisión artística individual, el ajuste de colisiones y la validación final de LOD.
 
 Para comprobar los archivos usá `python3 tools/verify_archives89.py`. El argumento `--write` regenera esta tabla.
 

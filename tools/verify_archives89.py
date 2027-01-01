@@ -48,6 +48,7 @@ def inspect(path, human):
 def registry():
     rows = []
     unique = set()
+    powers = set()
     count = Counter()
     atlas = WORLD.read_text()
     for group in COUNTS:
@@ -65,6 +66,12 @@ def registry():
                 stats = ("—", "—", "—")
                 status = "Integrado · trazado jugable"
             else:
+                if not human:
+                    profile = source.read_text().split("[resource]")[0]
+                    names = [line[8:] for line in profile.splitlines() if line.startswith("title = ")]
+                    assert len(names) == (3 if group == "jefes" else 1), uid
+                    assert len(names) == profile.count("travel = Vector4("), uid
+                    powers.update(names)
                 folder = "mecas" if human else "nephilim"
                 glb = ROOT / "art/models/archives89" / ("" if human else "creatures") / (uid + ".glb")
                 blend = ROOT / "production/blender/models" / folder / (uid + ".blend")
@@ -75,6 +82,7 @@ def registry():
                 status = "Integrado · prototipo"
             rows.append("| " + " | ".join([group, f"`{uid}`", " · ".join(links), status, *map(str, stats)]) + " |")
     assert count == COUNTS, count
+    assert len(powers) == 92, len(powers)
     print("ARCHIVES89", dict(count), "OK")
     return """# Registro de producción de Archives ’89
 
@@ -82,7 +90,7 @@ Revisión local del 1 de enero de 2027 · Equipo de desarrollo de Armageddon con
 
 El conteo corresponde a las primitivas trianguladas, articulaciones de la piel y clips con canales del GLB. Los 27 escenarios se construyen en Godot mediante [ArchiveWorld](../../levels/archives89/world/archive_world.gd). No tienen un archivo Blender individual. Las armaduras se cargan con [ArchiveRoster](../../levels/archives89/roster.gd) y los adversarios con [ArchiveStory](../../levels/archives89/story.gd).
 
-[Estado, pruebas y límites](PRODUCTION_STATUS.md) · [Prueba de armaduras](../../tests/battalion_test.gd) · [Recorrido](../../tests/story_test.gd) · [Rutas](../../tests/world_test.gd). El estado integrado describe una versión jugable. Continúan pendientes la revisión artística individual, el ajuste de colisiones y la validación final de LOD.
+[Poderes de los enemigos](PODERES_ENEMIGOS.md) · [Estado, pruebas y límites](PRODUCTION_STATUS.md) · [Prueba de armaduras](../../tests/battalion_test.gd) · [Recorrido](../../tests/story_test.gd) · [Rutas](../../tests/world_test.gd). El estado integrado describe una versión jugable. Continúan pendientes la revisión artística individual, el ajuste de colisiones y la validación final de LOD.
 
 Para comprobar los archivos usá `python3 tools/verify_archives89.py`. El argumento `--write` regenera esta tabla.
 

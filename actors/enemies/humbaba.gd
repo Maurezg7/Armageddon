@@ -10,6 +10,7 @@ signal long_pause_started(duration: float)
 
 ## Índice del próximo paso del ciclo.
 var step_index := 0
+var echo_pending := false
 ## Pausa que corresponde tras el ataque en curso (la lee el estado Pattern al volver).
 var pending_pause := 0.0
 var pending_long := false
@@ -23,6 +24,13 @@ func _ready() -> void:
 		push_error("Humbaba: faltan HumbabaData o pasos en el ciclo")
 		return
 	pending_pause = boss.opening_delay
+	if data.signature != null and data.signature.effect == &"echo":
+		health.health_changed.connect(_on_echo_damaged)
+
+
+func _on_echo_damaged(current: float, maximum: float) -> void:
+	# Una sola réplica pendiente, incluso ante golpes múltiples en el mismo instante.
+	echo_pending = current > 0.0 and current < maximum
 
 
 ## Toma el próximo paso del ciclo y fija la pausa que sigue. Lo llama el estado Pattern.
@@ -31,6 +39,8 @@ func begin_step() -> EnemyAttackData:
 	var steps := active_steps()
 	var step := steps[step_index]
 	var is_last := step_index == steps.size() - 1
+	if is_last and data.signature != null:
+		signature_ready = true
 	pending_long = is_last
 	pending_pause = boss.cycle_pause if is_last else step.pause_after
 	step_started.emit(step_index, step.attack)

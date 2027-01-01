@@ -117,39 +117,63 @@ pause_after = 0.71
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
-title = "Caída del yunque"
-tint = Color(1.0, 0.4, 0.1922, 1)
-size = Vector3(6, 4, 6)
-strokes = PackedVector4Array(0, 0, 45, 0, 0, -8, 45, 0.35)
-warning = 1.6
-damage = 17.0
-push = 13.0
+title = "Pulso del Etna"
+tint = Color(1.0, 0.4706, 0.2902, 1)
+size = Vector3(3.450, 0.64, 14.920)
+strokes = PackedVector4Array(0.0, 0.0, 90, 0, 0.0, 4.662, 90, 0.34, 0.0, -4.662, 90, 0.51)
+warning = 1.656
+active = 0.21
+recovery = 1.20
+damage = 22.4
+push = 9
 slow = 1
-slow_time = 0.0
+slow_time = 0
+clip = &"stomp"
+effect = &"jump"
+visual = &"stone"
+travel = Vector4(1.5, 0.2, 0.5, 0.0)
+reach = 13
+hint = "Saltá la onda baja"
 
 [sub_resource type="Resource" id="art_2"]
 script = ExtResource("art")
-title = "Tenazas de bronce"
-tint = Color(1.0, 0.4, 0.1922, 1)
-size = Vector3(3, 3, 12)
-strokes = PackedVector4Array(0, 0, 0, 0, -5, 0, -23, 0.5, 5, 0, 23, 0.5)
-warning = 1.45
-damage = 20.0
-push = 13.0
+title = "Colas de Tifón"
+tint = Color(1.0, 0.4706, 0.2902, 1)
+size = Vector3(3.447, 2.4, 16.086)
+strokes = PackedVector4Array(0.0, 0.0, -42, 0, 0.0, 0.0, 42, 0.46, 0.0, 0.0, -42, 0.84, 0.0, 0.0, 42, 1.3)
+warning = 1.475
+active = 0.32
+recovery = 1.20
+damage = 19.0
+push = 7
 slow = 1
-slow_time = 0.0
+slow_time = 0
+clip = &"sweep"
+effect = &"burn"
+visual = &"flame"
+travel = Vector4(1.2, -2.2, 0.0, 247.0)
+reach = 15
+hint = "Dejá el suelo encendido"
 
 [sub_resource type="Resource" id="art_3"]
 script = ExtResource("art")
-title = "Forja de Tifón"
-tint = Color(1.0, 0.4, 0.1922, 1)
-size = Vector3(4, 3, 4)
-strokes = PackedVector4Array(0, 0, 0, 0, -5, 0, 0, 0.33, 5, 0, 0, 0.33, 0, 5, 0, 0.66, 0, -5, 0, 0.66, 0, 0, 45, 1.1)
-warning = 1.35
-damage = 23.0
-push = 13.0
+title = "Rugido de la caldera"
+tint = Color(1.0, 0.4706, 0.2902, 1)
+size = Vector3(2.849, 2.4, 12.773)
+strokes = PackedVector4Array(-0.0, 0.0, 0, 0, 3.93, 1.179, 33, 0.22, -3.93, 1.179, -33, 0.22)
+warning = 1.494
+active = 0.21
+recovery = 1.20
+damage = 26.4
+push = 18
 slow = 1
-slow_time = 0.0
+slow_time = 0
+clip = &"slam"
+effect = &"repel"
+visual = &"gust"
+travel = Vector4(-1.0, 1.5, 0.55, -60.0)
+reach = 17
+hint = "Esquivá hacia un costado"
 
 [resource]
 script = ExtResource("1")

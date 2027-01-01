@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Vínculo de marfil"
+tint = Color(0.8627, 0.6392, 1.0, 1)
+size = Vector3(1.992, 2.4, 8.211)
+strokes = PackedVector4Array(-0.0, 0.0, 0, 0, -0.0, 0.0, -90, 0.27)
+warning = 0.980
+active = 0.21
+recovery = 0.58
+damage = 17.4
+push = 3
+slow = 0.7
+slow_time = 1.8
+clip = &"brace"
+effect = &"mend"
+visual = &"web"
+travel = Vector4(-1.4, 1.2, 0.0, -34.0)
+reach = 8.3
+hint = "Interrumpí la curación del custodio"
+
 [resource]
 script = ExtResource("base")
 id = &"basan_custodio_del_ancla"
@@ -26,3 +47,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

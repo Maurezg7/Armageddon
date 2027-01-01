@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HumbabaData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="HumbabaData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/humbaba_data.gd" id="1_hum"]
 [ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2_step"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_slam.tres" id="3_slam"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_sweep.tres" id="4_sweep"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_stomp.tres" id="5_stomp"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="Resource_s1"]
 script = ExtResource("2_step")
@@ -21,6 +22,26 @@ script = ExtResource("2_step")
 attack = ExtResource("4_sweep")
 pause_after = 1.38
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Pozas de Kaliya"
+tint = Color(0.2902, 0.6706, 1.0, 1)
+size = Vector3(3.651, 2.4, 3.874)
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, -3.576, -1.49, 0, 0.31, 3.576, 1.49, 0, 0.62)
+warning = 1.190
+active = 0.21
+recovery = 0.94
+damage = 17.0
+push = 4
+slow = 0.58
+slow_time = 1.8
+clip = &"sweep"
+effect = &"venom"
+visual = &"poison"
+travel = Vector4(0.7, -2.2, 0.0, 132.0)
+reach = 10
+hint = "Salí del veneno"
+
 [resource]
 script = ExtResource("1_hum")
 id = &"india_3_kaliya"
@@ -35,3 +56,4 @@ stagger_time = 0.0
 steps = Array[ExtResource("2_step")]([SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3")])
 opening_delay = 1.5
 cycle_pause = 3.5
+signature = SubResource("signature")

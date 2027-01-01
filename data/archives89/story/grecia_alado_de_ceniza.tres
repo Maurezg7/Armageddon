@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 0
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Descenso de ceniza"
+tint = Color(1.0, 0.4706, 0.2902, 1)
+size = Vector3(2.438, 2.4, 7.375)
+strokes = PackedVector4Array(0.0, 0.0, 39, 0)
+warning = 0.900
+active = 0.21
+recovery = 0.58
+damage = 13.4
+push = 8
+slow = 1
+slow_time = 0
+clip = &"bound"
+effect = &"push"
+visual = &"flame"
+travel = Vector4(3.5, -1.2, 0.75, 39.0)
+reach = 10
+hint = "Salí de la línea"
+
 [resource]
 script = ExtResource("base")
 id = &"grecia_alado_de_ceniza"
@@ -26,3 +47,4 @@ stop_distance = 6.10
 aggro_range = 65.0
 attack_cooldown = 1.58
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

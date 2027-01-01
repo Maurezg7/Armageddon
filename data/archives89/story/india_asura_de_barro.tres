@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Presa de barro"
+tint = Color(0.2902, 0.6706, 1.0, 1)
+size = Vector3(3.315, 2.4, 3.315)
+strokes = PackedVector4Array(0.0, 0.0, 0, 0)
+warning = 0.930
+active = 0.21
+recovery = 0.58
+damage = 12.3
+push = 3
+slow = 0.46
+slow_time = 1.8
+clip = &"stomp"
+effect = &"snare"
+visual = &"water"
+travel = Vector4(0.8, 0.2, 0.0, 0.0)
+reach = 4.2
+hint = "Evitá la zona de freno"
+
 [resource]
 script = ExtResource("base")
 id = &"india_asura_de_barro"
@@ -26,3 +47,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

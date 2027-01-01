@@ -229,7 +229,19 @@ func _phase(number: int) -> void:
 	elif team.stage == 14 and number == 3:
 		_say("La forja se desborda. Saltá las ondas bajas.")
 	elif team.stage == 17:
-		_say("Esperá a que clave el kanabō para contraatacar.")
+		if number == 2:
+			_say("¡Llegan los oni de guardia! Despejá los flancos.")
+			_call_escort.call_deferred()
+		else:
+			_say("Esperá a que clave el kanabō para contraatacar.")
+
+
+func _call_escort() -> void:
+	# El daño puede haber acabado con el soberano en el mismo tick.
+	if not is_instance_valid(boss) or boss.health.is_dead() or not fighting:
+		return
+	_spawn("japon_aka_oni",1)
+	_spawn("japon_ao_oni",2)
 
 
 func _dead(enemy: Node3D) -> void:

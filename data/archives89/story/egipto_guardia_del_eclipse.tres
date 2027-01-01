@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Disco del eclipse"
+tint = Color(0.9765, 0.8196, 0.4118, 1)
+size = Vector3(5.994, 2.4, 2.109)
+strokes = PackedVector4Array(0.0, 0.0, 0, 0)
+warning = 0.933
+active = 0.21
+recovery = 0.58
+damage = 12.6
+push = 18
+slow = 1
+slow_time = 0
+clip = &"brace"
+effect = &"repel"
+visual = &"sand"
+travel = Vector4(0.85, 0.8, 0.0, 34.0)
+reach = 4.4
+hint = "Esquivá hacia un costado"
+
 [resource]
 script = ExtResource("base")
 id = &"egipto_guardia_del_eclipse"
@@ -26,3 +47,4 @@ stop_distance = 2.01
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

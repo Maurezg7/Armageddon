@@ -119,3 +119,7 @@ script = ExtResource("attack")
         text+=f'\n[resource]\nscript = ExtResource("base")\nid = &"{unit}"\ndisplay_name = {quote(e["name"])}\nmax_health = {(90 if big else 46 if ranged else 60)+r*4}\n'
         text+=f'move_speed = {3.15 if big else 4.1 if ranged else 4.85}\nstop_distance = {reach*.61:.2f}\naggro_range = 65.0\nattack_cooldown = {1.58 if ranged else 1.13}\nattacks = Array[ExtResource("attack")]([SubResource("hit")])\n'
         (out/name).write_text(text)
+
+# Personalizar después de crear cada ficha base, incluidas las tres fases.
+from realm_arts import apply
+apply(out,book,src)

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -18,6 +19,26 @@ track_ratio = 0.45
 on_hit_slow_multiplier = 0.6
 on_hit_slow_time = 1.7
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Aguijón de estepa"
+tint = Color(0.4392, 0.8824, 0.8235, 1)
+size = Vector3(1.912, 2.4, 5.288)
+strokes = PackedVector4Array(0.0, 0.0, 67, 0, 2.137, 1.012, -12, 0.31)
+warning = 0.840
+active = 0.21
+recovery = 0.58
+damage = 9.2
+push = 4
+slow = 0.58
+slow_time = 1.8
+clip = &"sweep"
+effect = &"venom"
+visual = &"poison"
+travel = Vector4(1.4, -1.2, 0.0, 62.0)
+reach = 5
+hint = "Salí del veneno"
+
 [resource]
 script = ExtResource("base")
 id = &"mesopotamia_escorpion_de_estepa"
@@ -28,3 +49,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

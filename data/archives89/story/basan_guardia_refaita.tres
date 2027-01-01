@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Lanza refaíta"
+tint = Color(0.8627, 0.6392, 1.0, 1)
+size = Vector3(1.897, 2.4, 6.900)
+strokes = PackedVector4Array(0.0, 0.0, 0, 0)
+warning = 0.852
+active = 0.21
+recovery = 0.58
+damage = 17.4
+push = 8
+slow = 1
+slow_time = 0
+clip = &"charge"
+effect = &"push"
+visual = &"spear"
+travel = Vector4(3.2, -0.45, 0.0, 16.0)
+reach = 6
+hint = "Salí de la línea"
+
 [resource]
 script = ExtResource("base")
 id = &"basan_guardia_refaita"
@@ -26,3 +47,4 @@ stop_distance = 2.01
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

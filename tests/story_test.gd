@@ -56,6 +56,8 @@ func stage(index: int) -> bool:
 					foe.health.take_damage(foe.health.max_health*.345)
 					await ticks(3)
 					check(foe.phase == phase, title + " fase %d" % phase)
+					if index == 17 and phase == 2:
+						check(story.remaining.size() == 3 and story.remaining[1].data.id == &"japon_aka_oni" and story.remaining[2].data.id == &"japon_ao_oni", "escolta de Shuten-dōji")
 					if index == 26:
 						check(story.guarded and foe.hurtbox.invulnerable, "trono protegido")
 						hero.position = story.destination

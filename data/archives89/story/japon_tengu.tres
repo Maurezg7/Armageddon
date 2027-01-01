@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 0
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Abanico del tengu"
+tint = Color(0.9843, 0.4314, 0.5961, 1)
+size = Vector3(1.820, 2.4, 8.157)
+strokes = PackedVector4Array(-0.0, 0.0, 0, 0, 2.51, 0.753, 33, 0.22, -2.51, 0.753, -33, 0.22)
+warning = 0.902
+active = 0.21
+recovery = 0.58
+damage = 15.0
+push = 18
+slow = 1
+slow_time = 0
+clip = &"bound"
+effect = &"repel"
+visual = &"gust"
+travel = Vector4(2.8, 1.55, 0.85, -58.0)
+reach = 10.2
+hint = "Esquivá hacia un costado"
+
 [resource]
 script = ExtResource("base")
 id = &"japon_tengu"
@@ -26,3 +47,4 @@ stop_distance = 6.10
 aggro_range = 65.0
 attack_cooldown = 1.58
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

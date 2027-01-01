@@ -14,3 +14,12 @@ extends Resource
 @export var push := 0.0
 @export var slow := 1.0
 @export var slow_time := 0.0
+
+@export_group("Coreografía")
+@export var clip: StringName = &"slam"
+@export var effect: StringName
+@export var visual: StringName
+## Avance y paso lateral en metros, tiempo de vuelo y giro del modelo en grados.
+@export var travel := Vector4.ZERO
+@export var reach := 0.0
+@export var hint := ""

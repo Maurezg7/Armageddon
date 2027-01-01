@@ -1,6 +1,6 @@
 # Archives ’89 · Estado de la alpha jugable
 
-Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `4ff5a6e`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
+Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `2846322`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
 
 ## Qué se puede jugar
 
@@ -13,6 +13,12 @@ David está preseleccionado. Elegí de uno a tres integrantes entre los 24 dispo
 El [repertorio de cada MECA](ARTES_Y_ARMAS.md) incluye tres especiales y una definitiva. Los 24 modelos suman 722 clips, con 30 por unidad y dos adicionales de levitación para Merlin. Hay familias compartidas de movimiento y de impacto. La selección del elemento se conserva por puesto durante la misión. La flotación de Merlin afecta al modelo y mantiene el cuerpo físico sobre el terreno.
 
 [La prueba de artes](../../tests/arts_test.gd) complementa la de maniobras con daño, animación, costes, proyectiles a distancia, drenaje, bloqueo de la definitiva y umbral de fase. La captura de demostración de Merlin usa una tropa inmóvil de entrenamiento y recarga Gracia entre conjuros para mostrar los cuatro en una toma.
+
+## Enemigos de Historia
+
+Los [nueve reinos](PODERES_ENEMIGOS.md) suman 92 técnicas. Se usa una por tropa y subjefe y tres por soberano. El generador [realm_arts.py](../../tools/realm_arts.py) establece la coreografía de cada ficha al ejecutar `python3 tools/story_data.py`. Los gestos del rig provienen de los 15 clips existentes. El desplazamiento, el vuelo balístico, el giro, el orden de los impactos y la respuesta se combinan en Godot.
+
+La [prueba de técnicas](../../tests/realm_arts_test.gd) comprueba en una arena controlada la decisión de la IA, la animación, la inmovilidad de las marcas, el impacto, la evasión y la cancelación. También cubre las réplicas de Raktabija, la curación del custodio y las ventanas de daño adicional. Historia comprueba la escolta de Shuten-dōji y los vínculos de Og. La captura de demostración sitúa a los soberanos cerca del punto de partida de sus escenarios y prepara una fase por rival. No mide la dificultad de una partida de principio a fin.
 
 ## Revisión del hangar y de los escenarios
 
@@ -30,7 +36,7 @@ En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable export
 | G3 · Neo-Babylon | Integrado como prototipo | Tres trazados, rescate, comunicaciones y plaza. Goliat tiene escena, perfil de tres fases y modelo propio. |
 | G4 · Siete frentes | Integrado como prototipo | 21 etapas. Japón incluye cinco tipos de oni, tengu y Orochi. Los 27 subjefes y 38 tropas de toda la campaña tienen ficha, GLB y estadísticas. |
 | G5 · Basán | Integrado como prototipo | Tres etapas, Og con dos vinculaciones defensivas, cierre y epílogo. Nueve escenas de soberano sobre un controlador de fases compartido. |
-| G6 · Pulido | En curso | Importación y 18 suites correctas. Render real de Linux, exportación Linux y Windows. Falta validación nativa Windows, pruebas de usuarios, balance y acabado de producción. |
+| G6 · Pulido | En curso | Importación y 20 suites correctas. Render real de Linux, exportación Linux y Windows. Falta validación nativa Windows, pruebas de usuarios, balance y acabado de producción. |
 
 ## Evidencia y reproducción
 
@@ -41,16 +47,16 @@ Desde la raíz del proyecto se puede repetir la validación con Bash.
 ```bash
 python3 tools/verify_archives89.py
 godot --headless --path . --import
-for suite in smoke feature campaign hazard checkpoint arsenal guardian movement discipline footwork archives89 pilot relay battalion mission_skill world story sortie arts; do
+for suite in smoke feature campaign hazard checkpoint arsenal guardian movement discipline footwork archives89 pilot relay battalion mission_skill world story sortie arts realm_arts; do
   flags=()
   if [[ ! "$suite" =~ ^(smoke|feature|campaign|hazard|checkpoint|arsenal)$ ]]; then
     flags=(--fixed-fps 60)
   fi
-  godot --headless --path . "${flags[@]}" --quit-after 14000 "res://tests/${suite}_test.tscn" || exit 1
+  godot --headless --path . "${flags[@]}" --quit-after 65000 "res://tests/${suite}_test.tscn" || exit 1
 done
 ```
 
-Se registraron 2 122 comprobaciones correctas. La importación y las 19 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
+Se registraron 3 031 comprobaciones correctas contando las líneas OK con o sin sangría. La importación y las 20 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
 
 **Entorno de medición.** Void Linux, Ryzen 5 7520U, 7,1 GiB de RAM utilizables, Radeon 610M, Mesa 26.2.8, Godot 4.8 estable, OpenGL Compatibility. Blender 4.5.18 para las fuentes. Mediciones de la integración anterior al cambio de menú. Tres pasadas por prueba con render a 1920 × 1080 y sincronización vertical desactivada. La tabla usa la mediana de las tres medias de FPS y la mediana del percentil 95 de tiempo de cuadro.
 

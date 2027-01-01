@@ -12,6 +12,7 @@
 - **WASD y mouse** para moverte y mirar, **Espacio** para saltar y **Shift** para esquivar.
 - **Clic izquierdo** encadena golpes. Con Merlin en tierra dispara el elemento activo y genera Gracia al acertar. El **derecho** lanza o hace una caída. **E** ejecuta una técnica y **F** remata.
 - **Z, X y C** seleccionan y lanzan las tres especiales por 40, 30 y 35 de Gracia. **Tab o rueda** alternan sin gastar Gracia en tierra. **Q** repite la elegida. **V** cuesta 100 y ejecuta a las tropas vulnerables en su área. Los jefes y subjefes reciben daño y conservan sus protecciones.
+- [Poderes de los nueve reinos](docs/archives89/PODERES_ENEMIGOS.md) detalla las técnicas de las 38 tropas, los 27 subjefes y los nueve soberanos, con una respuesta para cada ataque. Salí de las marcas antes del impacto, saltá las ondas bajas y aprovechá la marca de vulnerabilidad tras una carga.
 - [Armas, artes marciales y poderes de los 24 MECAS](docs/archives89/ARTES_Y_ARMAS.md) incluye las referencias culturales y los límites de cada interpretación.
 - **1, 2, 3** o **cruceta izquierda, arriba, derecha** para relevar en tierra. Hay seis segundos de espera entre relevos voluntarios. **Esc** abre la pausa y los ajustes. **F3** muestra u oculta los FPS y contadores.
 - En las escoltas mantenete a menos de 12 m del transporte. En el trono de Basán localizá cada vínculo que protege a Og y mantené **R** para romperlo.

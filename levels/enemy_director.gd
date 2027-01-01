@@ -102,7 +102,7 @@ func _revoke_stale_tokens() -> void:
 	var timeout_msec := int(data.token_timeout * 1000.0)
 	for i in range(holders.size() - 1, -1, -1):
 		var holder := holders[i]
-		if holder.state_machine.current_state.name != &"Attack" and now - holder.token_granted_msec > timeout_msec:
+		if holder.state_machine.current_state.name not in [&"Attack", &"GuardianArt"] and now - holder.token_granted_msec > timeout_msec:
 			release_token(holder)
 
 

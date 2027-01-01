@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="HumbabaData" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="HumbabaData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/humbaba_data.gd" id="1_hum"]
 [ext_resource type="Script" path="res://data/humbaba_step_data.gd" id="2_step"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_slam.tres" id="3_slam"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_sweep.tres" id="4_sweep"]
 [ext_resource type="Resource" path="res://data/enemy_attacks/humbaba_stomp.tres" id="5_stomp"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="Resource_s1"]
 script = ExtResource("2_step")
@@ -21,6 +22,26 @@ script = ExtResource("2_step")
 attack = ExtResource("3_slam")
 pause_after = 1.54
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Cuello de látigo"
+tint = Color(0.9765, 0.8196, 0.4118, 1)
+size = Vector3(2.440, 2.4, 6.745)
+strokes = PackedVector4Array(0.0, 0.0, 67, 0, 2.727, 1.292, -12, 0.31)
+warning = 1.164
+active = 0.21
+recovery = 0.94
+damage = 18.6
+push = 8
+slow = 1
+slow_time = 0
+clip = &"sweep"
+effect = &"push"
+visual = &"fang"
+travel = Vector4(0.95, 2.6, 0.0, 145.0)
+reach = 7.8
+hint = "Salí de la línea"
+
 [resource]
 script = ExtResource("1_hum")
 id = &"egipto_3_serpopardo"
@@ -35,3 +56,4 @@ stagger_time = 0.0
 steps = Array[ExtResource("2_step")]([SubResource("Resource_s1"), SubResource("Resource_s2"), SubResource("Resource_s3")])
 opening_delay = 1.5
 cycle_pause = 3.5
+signature = SubResource("signature")

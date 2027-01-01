@@ -5,6 +5,7 @@ extends BaseEnemy
 
 @export var data: EnemyData
 
+var signature_ready := true
 var mark_left := 0.0
 var burn_left := 0.0
 var burn_tick := 0.0
@@ -37,6 +38,15 @@ var attack_ready_at_msec := 0
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var hitbox: Hitbox = $Hitbox
+
+
+func _enter_tree() -> void:
+	# Sólo Historia necesita este estado en tropas y oficiales. Se registra antes
+	# del _ready de la máquina, sin precargar las escenas de los tres arquetipos.
+	if data != null and data.signature != null and not $StateMachine.has_node("GuardianArt"):
+		var cast := load("res://actors/enemies/states/guardian_art_state.gd").new() as State
+		cast.name = &"GuardianArt"
+		$StateMachine.add_child(cast)
 
 
 func _ready() -> void:
@@ -153,6 +163,16 @@ func turn_toward(dir: Vector3, delta: float) -> void:
 
 func forward() -> Vector3:
 	return -global_basis.z
+
+
+func can_use_signature(distance_sq: float) -> bool:
+	var art := data.signature
+	if not signature_ready or art == null or distance_sq > art.reach * art.reach:
+		return false
+	# El blanco debe estar a la vista al fijar las marcas.
+	var ray := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.25,
+			target.global_position + Vector3.UP * 1.25, Layers.WORLD)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 func can_attack() -> bool:

@@ -34,10 +34,16 @@ func physics_update(delta: float) -> void:
 			goal = boss.footwork.guardian_goal(boss as RealmGuardian, dir, distance, _left)
 		elif distance > data.stop_distance:
 			var side := Vector3(-dir.z, 0, dir.x) * boss.circle_sign
-			goal = (dir + side * (.26 if boss.step_index == 1 else -.14)).normalized() * data.move_speed
+			if data.signature != null:
+				goal = boss.footwork.pursuit(boss, dir, distance)
+			else:
+				goal = (dir + side * (.26 if boss.step_index == 1 else -.14)).normalized() * data.move_speed
 	_move(boss, goal, delta)
 	_left -= delta
 	if _left <= 0.0 and not boss.footwork.navigating_air():
+		if boss.can_use_signature(boss.flat_distance_sq_to_target()):
+			machine.transition_to(&"GuardianArt")
+			return
 		if boss is RealmGuardian and (boss as RealmGuardian).has_art_ready():
 			machine.transition_to(&"GuardianArt")
 			return

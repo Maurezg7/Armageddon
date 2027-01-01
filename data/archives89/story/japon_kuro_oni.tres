@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Agujas de tinta"
+tint = Color(0.9843, 0.4314, 0.5961, 1)
+size = Vector3(1.968, 2.4, 7.872)
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, -2.583, 0.0, 15, 0.32)
+warning = 0.990
+active = 0.21
+recovery = 0.58
+damage = 11.7
+push = 4
+slow = 0.58
+slow_time = 1.8
+clip = &"brace"
+effect = &"venom"
+visual = &"shot"
+travel = Vector4(-1.15, -1.35, 0.0, 15.0)
+reach = 9.2
+hint = "Usá una columna o salí de la marca"
+
 [resource]
 script = ExtResource("base")
 id = &"japon_kuro_oni"
@@ -26,3 +47,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

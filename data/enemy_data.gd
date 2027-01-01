@@ -30,3 +30,7 @@ extends Resource
 @export var flank_distance := 2.0
 ## Solo ataca flanqueando si ya está al menos a este ángulo del frente del MECA.
 @export_range(0.0, 180.0) var flank_min_attack_angle_deg := 75.0
+
+@export_group("Historia")
+## Las tropas alternan con un golpe básico. Los subjefes la recuperan al cerrar su ciclo.
+@export var signature: GuardianArt

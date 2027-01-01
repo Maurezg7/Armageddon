@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Quiebro del sátiro"
+tint = Color(1.0, 0.4706, 0.2902, 1)
+size = Vector3(1.934, 2.4, 5.346)
+strokes = PackedVector4Array(0.0, 0.0, 67, 0, 2.161, 1.024, -12, 0.31)
+warning = 0.846
+active = 0.21
+recovery = 0.58
+damage = 13.4
+push = 8
+slow = 1
+slow_time = 0
+clip = &"cleave"
+effect = &"push"
+visual = &"blade"
+travel = Vector4(1.2, -2.25, 0.31, 75.0)
+reach = 5.5
+hint = "Salí de la línea"
+
 [resource]
 script = ExtResource("base")
 id = &"grecia_satiro_del_laberinto"
@@ -26,3 +47,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")

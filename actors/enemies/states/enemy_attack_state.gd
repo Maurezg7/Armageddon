@@ -57,6 +57,8 @@ func physics_update(delta: float) -> void:
 	elif _time < _attack.strike_end():
 		if not _hit_active:
 			_hit_active = true
+			if enemy.data.signature != null and not enemy is Humbaba:
+				enemy.signature_ready = true
 			enemy.motion.animator.speed_scale = 0.2 / maxf(_attack.active, 0.01)
 			enemy.set_telegraph(0.0, _attack.telegraph_color)
 			enemy.hide_ground_marker()

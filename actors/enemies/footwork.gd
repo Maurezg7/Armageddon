@@ -99,6 +99,24 @@ func pursuit(actor: AIEnemy, direction: Vector3, distance: float) -> Vector3:
 	var side := Vector3(-direction.z, 0, direction.x) * actor.flank_side
 	var angle := clampf((distance - 2.35) / 4.0, 0.0, 1.0)
 	var speed := actor.data.move_speed
+	var art := actor.data.signature
+	if art != null:
+		# El pie que conduce y la cadencia anticipan el siguiente ataque.
+		var curve := art.travel.y * .31
+		var tempo := clock * (2.4 + absf(art.travel.x) * .27)
+		match art.clip:
+			&"sweep":
+				curve *= sin(tempo)
+			&"charge":
+				curve *= .35
+				speed *= 1.17
+			&"brace":
+				curve += cos(tempo) * .55
+			&"bound":
+				speed *= 1.04 + .28 * sin(tempo)
+			&"cleave":
+				curve *= 1.0 if actor.signature_ready else -1.0
+		return (direction + side * angle * curve).normalized() * speed
 	if actor is Oni:
 		var cloaked := (actor as Oni).is_cloaked()
 		var curve := 1.12 if cloaked else 0.56

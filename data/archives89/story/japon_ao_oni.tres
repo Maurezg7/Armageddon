@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 [ext_resource type="Script" path="res://data/enemy_data.gd" id="base"]
 [ext_resource type="Script" path="res://data/enemy_attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://data/guardian_art.gd" id="art"]
 
 [sub_resource type="Resource" id="hit"]
 script = ExtResource("attack")
@@ -16,6 +17,26 @@ telegraph_style = 1
 lunge_speed = 3.3
 track_ratio = 0.45
 
+[sub_resource type="Resource" id="signature"]
+script = ExtResource("art")
+title = "Iaijutsu azul"
+tint = Color(0.9843, 0.4314, 0.5961, 1)
+size = Vector3(2.252, 2.4, 6.815)
+strokes = PackedVector4Array(-0.0, 0.0, -39, 0)
+warning = 0.854
+active = 0.21
+recovery = 0.58
+damage = 15.0
+push = 6
+slow = 1
+slow_time = 0
+clip = &"cleave"
+effect = &"cut"
+visual = &"blade"
+travel = Vector4(2.7, 1.6, 0.0, -71.0)
+reach = 6.2
+hint = "Cruzá el filo con Shift"
+
 [resource]
 script = ExtResource("base")
 id = &"japon_ao_oni"
@@ -26,3 +47,4 @@ stop_distance = 1.56
 aggro_range = 65.0
 attack_cooldown = 1.13
 attacks = Array[ExtResource("attack")]([SubResource("hit")])
+signature = SubResource("signature")
