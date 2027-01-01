@@ -11,3 +11,6 @@ power = 0.88
 jump = 13
 advance = 13
 guard = 0.66
+school = "Bastón Shaolin · gunshu"
+specials = PackedStringArray("Salto de nube", "Bastón de jade", "Rueda de nubes", "Pilar del cielo")
+patterns = PackedStringArray("thrust", "spin", "pillar")

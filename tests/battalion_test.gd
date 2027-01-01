@@ -33,10 +33,13 @@ func run() -> void:
 		check(skeletons.size() == 1 and (skeletons[0] as Skeleton3D).get_bone_count() == 17, unit.title + " · esqueleto")
 		var ap := motion.animator
 		var valid := true
-		for clip: String in CLIPS:
+		var clips := Array(CLIPS) + ["special_1","special_2","special_3","ultimate"]
+		if unit.id == "merlin":
+			clips.append_array(["hover","glide"])
+		for clip: String in clips:
 			if ap == null or not ap.has_animation(clip) or ap.get_animation(clip).get_track_count() == 0:
 				valid = false
-		check(valid, unit.title + " · 26 clips")
+		check(valid, unit.title + " · %d clips" % clips.size())
 		if valid and skeletons.size() == 1:
 			_measure(model, skeletons[0] as Skeleton3D, unit)
 		model.queue_free()

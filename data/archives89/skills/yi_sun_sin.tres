@@ -11,3 +11,6 @@ power = 1.03
 damage = 31
 projectiles = 3
 guard = 2
+school = "Artillería · muye de Joseon"
+specials = PackedStringArray("Tortuga", "Doble batería", "Salva de proa", "Ala de grulla")
+patterns = PackedStringArray("battery", "pierce", "rain")

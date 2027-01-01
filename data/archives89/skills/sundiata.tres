@@ -13,3 +13,6 @@ radius = 5
 advance = 4.8
 guard = 2.45
 force = 16
+school = "Lanza · arco de sable mandinga"
+specials = PackedStringArray("León de Mali", "Punta del león", "Arco del Níger", "Rugido de Mandé")
+patterns = PackedStringArray("thrust", "cut", "wall")

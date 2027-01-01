@@ -57,6 +57,8 @@ func display(spec: MechaData, height := 2.36) -> void:
 	_model = spec.avatar.instantiate() as Node3D
 	_stage.add_child(_model)
 	_motion = ActorMotion.new(_model)
+	if _motion.animator.has_animation(&"hover"):
+		_motion.play(&"hover")
 
 
 func _process(_delta: float) -> void:

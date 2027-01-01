@@ -13,3 +13,6 @@ radius = 5
 guard = 1.2
 stun = 0.42
 bonus = 67
+school = "Espada y broquel"
+specials = PackedStringArray("Respuesta", "Tajo de Tizona", "Entrada de escudo", "Colada y Tizona")
+patterns = PackedStringArray("sweep", "bash", "cleave")

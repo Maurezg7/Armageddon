@@ -112,6 +112,9 @@ func _on_grace_changed(current: float, max_value: float) -> void:
 	_grace_bar.max_value = max_value
 	_grace_bar.value = current
 	_grace_label.text = "GRACIA   %d / %d   [Q] %s" % [int(current), int(max_value), ability]
+	if fighter != null and fighter.relay != null and fighter.relay.power != null:
+		var relay := fighter.relay
+		show_arts(relay.power,relay.arts.selected[relay.roster.active],current,"")
 
 
 func _on_boss_health_changed(boss_name: String, current: float, max_value: float) -> void:
@@ -221,3 +224,23 @@ func _label(size: int, parent: Node = self) -> Label:
 	label.add_theme_constant_override(&"outline_size", 6)
 	parent.add_child(label)
 	return label
+
+
+func show_arts(kit: MissionSkill, selected: int, energy: float, feedback: String) -> void:
+	var label := get_node("ControlsLabel") as Label
+	var keys := ["Z","X","C","V"]
+	var lines := PackedStringArray()
+	for i in 4:
+		var prefix := "▶ " if i == selected else ""
+		lines.append("%s%s   %s   %d" % [prefix,keys[i],kit.specials[i],int(ArchiveArts.RULES.costs[i])])
+	var hint := "Rueda / Tab   Alternar     ·     Q   Usar     ·     Esc   Pausa"
+	if kit.id == "merlin":
+		hint = "Clic   Magia     ·     Rueda / Tab   Alternar     ·     Q   Usar"
+	if not feedback.is_empty():
+		hint = feedback
+	elif energy >= ArchiveArts.RULES.costs[3]:
+		hint = "V    DEFINITIVA LISTA"
+	label.offset_top = -124
+	label.offset_left = -604
+	label.text = hint + "\n" + lines[0] + "       /       " + lines[1] + "\n" + lines[2] + "       /       " + lines[3]
+	label.add_theme_font_size_override("font_size",16)

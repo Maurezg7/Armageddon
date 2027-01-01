@@ -29,7 +29,7 @@ func setup(director: WaveDirector, story_mode := false) -> void:
 	shade.add_child(center)
 	_list = VBoxContainer.new()
 	_list.custom_minimum_size.x = 555
-	_list.add_theme_constant_override("separation", 15)
+	_list.add_theme_constant_override("separation", 9)
 	center.add_child(_list)
 	hide()
 
@@ -67,12 +67,25 @@ func _open(title: String) -> void:
 
 func pause_game() -> void:
 	_open("PAUSA    /    " + player.mech.title.to_upper())
-	_label("WASD   Mover     ·     Espacio   Saltar     ·     Shift   Esquivar / desviar\nClic izquierdo   Combo     ·     Clic derecho   Lanzar / caer\nQ   %s     ·     F   Ejecutar" % player.mech.ability, 17)
+	var magic := player.relay != null and player.relay.power.id == "merlin"
+	var primary := "Magia elemental" if magic else "Combo"
+	var active := player.mech.ability
+	if player.relay != null:
+		active = player.relay.power.specials[player.relay.arts.selected[player.relay.roster.active]]
+	_label("WASD   Mover     ·     Espacio   Saltar     ·     Shift   Esquivar / desviar\nClic izquierdo   %s     ·     Clic derecho   Lanzar / caer\nQ   %s     ·     F   Ejecutar" % [primary,active], 17)
 	_label("%s   ·   E   %s   /   E en el aire   %s" % [
 		player.mech.discipline, player.mech.technique, player.mech.aerial], 16)
-	_label("En carrera   ·   Clic izquierdo ×3\n" + player.mech.rush_title, 16)
+	if not magic:
+		_label("En carrera   ·   Clic izquierdo ×3\n" + player.mech.rush_title, 16)
 	if player.relay != null:
-		_label("1 / 2 / 3   o   cruceta ← ↑ →   ·   Relevo en tierra", 15)
+		var kit := player.relay.power
+		_label("1 / 2 / 3   Relevo    ·    Rueda o Tab   Alternar    ·    Q   Usar", 15)
+		var labels := PackedStringArray()
+		for i in kit.specials.size():
+			labels.append("%s   ·   %d" % [kit.specials[i], ArchiveArts.RULES.costs[i]])
+		_label("Z   %s    /    X   %s\nC   %s    /    V   %s" % Array(labels),15,Sortie.MINT)
+		if kit.id == "merlin":
+			_label("Clic izquierdo   Proyectil del elemento activo   ·   Genera Gracia",14)
 		if _story_mode:
 			_label("Mantené R en la baliza. Al salir retomás desde la última activada.", 15)
 	_label("Sensibilidad del mouse", 16, Sortie.MINT)

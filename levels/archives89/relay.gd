@@ -5,6 +5,7 @@ var roster: ArchiveRoster
 var hero: Player
 var power: MissionSkill
 var technique := ArchiveSkill.new()
+var arts := ArchiveArts.new()
 var boosts := PackedFloat32Array()
 var hud: Hud
 # x integridad, y Gracia, z recarga de disciplina.
@@ -26,7 +27,7 @@ func setup(team: ArchiveRoster, player: Player, display: Hud) -> void:
 	hero = player
 	hud = display
 	for id in roster.ids:
-		var state := Vector3(hero.health.max_health, 0, 0)
+		var state := Vector3(hero.health.max_health, ArchiveArts.RULES.opening_grace if roster.full_roster else 0.0, 0)
 		var effect := Vector4.ZERO
 		if roster.stage >= 0:
 			state = roster.resources.get(id, state)
@@ -56,7 +57,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton and event.pressed and hero.is_input_enabled():
+	if hero == null or not hero.is_input_enabled() or hero.health.is_dead():
+		return
+	if event.is_action_pressed(&"next_art") or event.is_action_pressed(&"previous_art"):
+		if hero.state_machine.current_state is MoveState or hero.state_machine.current_state is AirState:
+			arts.cycle(self,1 if event.is_action_pressed(&"next_art") else -1)
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventJoypadButton and event.pressed:
 		match event.button_index:
 			JOY_BUTTON_DPAD_LEFT: _request_slot(0)
 			JOY_BUTTON_DPAD_UP: _request_slot(1)
@@ -85,6 +93,7 @@ func _physics_process(delta: float) -> void:
 			_pending_slot = -1
 			switch_to(slot)
 	technique.step(self, delta)
+	arts.step(self,delta)
 	wait = maxf(0, wait - delta)
 	for i in reserve.size():
 		if i != roster.active:
@@ -113,6 +122,7 @@ func _restore(slot: int) -> void:
 	hero.add_grace(0)
 	hero.form_left = reserve[slot].z
 	hero.restore_relay_effects(effects[slot])
+	arts.refresh(self)
 	_refresh_radio()
 
 

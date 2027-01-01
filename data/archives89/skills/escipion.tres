@@ -12,3 +12,7 @@ radius = 7
 guard = 2.5
 link = 6
 force = 13
+damage = 34
+school = "Gladius y scutum"
+specials = PackedStringArray("Formación", "Punta corta", "Línea cerrada", "Cerco de Zama")
+patterns = PackedStringArray("gladius", "bash", "testudo")

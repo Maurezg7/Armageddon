@@ -11,3 +11,6 @@ power = 1
 damage = 70
 projectiles = 1
 mark = 4
+school = "Espada y honda"
+specials = PackedStringArray("Lanza de Belén", "Corte de Judá", "Piedras del valle", "Estrella de Belén")
+patterns = PackedStringArray("cut", "fan", "star")

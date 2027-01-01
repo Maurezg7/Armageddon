@@ -12,3 +12,6 @@ damage = 64
 radius = 9
 guard = 1.8
 force = 21
+school = "Maza de los bogatýri"
+specials = PackedStringArray("Bogatyr", "Revés de hierro", "Impacto de Kiev", "Tierra de los gigantes")
+patterns = PackedStringArray("sweep", "slam", "quake")

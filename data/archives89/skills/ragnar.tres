@@ -13,3 +13,6 @@ radius = 5
 boost = 1.65
 duration = 6
 force = 6
+school = "Hacha danesa a dos manos"
+specials = PackedStringArray("Berserker", "Filo de escarcha", "Giro del fiordo", "Ragnarök")
+patterns = PackedStringArray("frost", "spin", "storm")

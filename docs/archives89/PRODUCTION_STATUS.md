@@ -1,6 +1,6 @@
 # Archives ’89 · Estado de la alpha jugable
 
-Revisión del 31 de diciembre de 2026 en la rama local `feature/archives89`, basada en `8a940db`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
+Revisión del 1 de enero de 2027 en la rama local `feature/archives89`, basada en `4ff5a6e`. El registro corresponde al árbol de trabajo de esta entrega. No se publicó una versión comercial.
 
 ## Qué se puede jugar
 
@@ -8,9 +8,15 @@ F5 abre el hangar de Historia. La ruta empieza en el hangar de los superviviente
 
 David está preseleccionado. Elegí de uno a tres integrantes entre los 24 disponibles desde el comienzo. Arrastrá sobre el modelo para girarlo. El botón de inicio identifica al MECA que se desplegará. Cambiá con 1, 2, 3 o cruceta izquierda, arriba, derecha. Usá Q para la habilidad y E para la disciplina. Esc abre los ajustes. El [registro de 125 fichas](REGISTRO_ASSETS.md) enlaza las fuentes y sus recursos jugables.
 
+## Artes de combate
+
+El [repertorio de cada MECA](ARTES_Y_ARMAS.md) incluye tres especiales y una definitiva. Los 24 modelos suman 722 clips, con 30 por unidad y dos adicionales de levitación para Merlin. Hay familias compartidas de movimiento y de impacto. La selección del elemento se conserva por puesto durante la misión. La flotación de Merlin afecta al modelo y mantiene el cuerpo físico sobre el terreno.
+
+[La prueba de artes](../../tests/arts_test.gd) complementa la de maniobras con daño, animación, costes, proyectiles a distancia, drenaje, bloqueo de la definitiva y umbral de fase. La captura de demostración de Merlin usa una tropa inmóvil de entrenamiento y recarga Gracia entre conjuros para mostrar los cuatro en una toma.
+
 ## Revisión del hangar y de los escenarios
 
-Se sustituyó la entrada del prototipo por [el hangar de Historia](../../ui/sortie.gd). El [generador de retratos](../../tools/render_portraits.gd) usa la cámara de Godot sobre cada GLB. Los 24 retratos se reutilizan durante el combate. Se abrieron en Blender los editables de Ragnar y San Martín. Cada uno tiene 17 huesos, 26 acciones, tres materiales y 16 mallas incluidas las vistas de detalle. El [test de hangar](../../tests/sortie_test.gd) contrasta el nombre, el GLB y el retrato de las 24 unidades y comprueba 27 regiones de ilustración diferentes. Historia y Simulador usan una sola ambientación por etapa. Los ejercicios excluyen los zigurats y las plataformas del escenario clásico.
+Se sustituyó la entrada del prototipo por [el hangar de Historia](../../ui/sortie.gd). El [generador de retratos](../../tools/render_portraits.gd) usa la cámara de Godot sobre cada GLB. Los 24 retratos se reutilizan durante el combate. Se abrieron en Blender los editables de Ragnar y San Martín. Cada uno tiene 17 huesos, 30 acciones, tres materiales y 16 mallas incluidas las vistas de detalle. El [test de hangar](../../tests/sortie_test.gd) contrasta el nombre, el GLB y el retrato de las 24 unidades y comprueba 27 regiones de ilustración diferentes. La distribución jugable ofrece únicamente Historia. El prototipo y el simulador se mantienen para pruebas y sus menús se crean solo cuando una prueba los solicita. Se excluyeron las diez láminas de catálogo de los ejecutables, conservando las tres de escenarios. Los ejercicios excluyen los zigurats y las plataformas del escenario clásico.
 
 En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable exportado. Se inició la primera misión con San Martín, se hizo el relevo con 1 y se abrió la pausa de Ragnar. El progreso se guardó en una ruta de prueba. F3 permite consultar los contadores.
 
@@ -19,7 +25,7 @@ En Linux se eligieron Ragnar y San Martín usando el menú del ejecutable export
 | Fase | Estado | Evidencia y criterio |
 |---|---|---|
 | G0 · Auditoría | Validado en este equipo | 11 suites previas, 937 comprobaciones. Se conservaron prototipo, 13 láminas, manifiesto y partidas. Tres mediciones de carga clásica. |
-| G1 · David | Integrado | Fuente Blender, GLB de 11 884 triángulos, altura de reposo de 2,39 m incluida la antena, 17 huesos, 26 clips. Cuatro vistas. El piloto prueba impacto, salto, aterrizaje, relevo y colisión. |
+| G1 · David | Integrado | Fuente Blender, GLB de 11 884 triángulos, altura de reposo de 2,39 m incluida la antena, 17 huesos, 30 clips. Cuatro vistas. El piloto prueba impacto, salto, aterrizaje, relevo y colisión. |
 | G2 · Escuadrón | Integrado | 24 perfiles de misión y 24 armaduras, un cuerpo activo y dos reservas. Guardado de formato 2, espera de seis segundos, relevo al caer y restauración de estado. Pruebas de selección inválida, repetición, bloqueo, teclado y evento de cruceta. |
 | G3 · Neo-Babylon | Integrado como prototipo | Tres trazados, rescate, comunicaciones y plaza. Goliat tiene escena, perfil de tres fases y modelo propio. |
 | G4 · Siete frentes | Integrado como prototipo | 21 etapas. Japón incluye cinco tipos de oni, tengu y Orochi. Los 27 subjefes y 38 tropas de toda la campaña tienen ficha, GLB y estadísticas. |
@@ -35,7 +41,7 @@ Desde la raíz del proyecto se puede repetir la validación con Bash.
 ```bash
 python3 tools/verify_archives89.py
 godot --headless --path . --import
-for suite in smoke feature campaign hazard checkpoint arsenal guardian movement discipline footwork archives89 pilot relay battalion mission_skill world story sortie; do
+for suite in smoke feature campaign hazard checkpoint arsenal guardian movement discipline footwork archives89 pilot relay battalion mission_skill world story sortie arts; do
   flags=()
   if [[ ! "$suite" =~ ^(smoke|feature|campaign|hazard|checkpoint|arsenal)$ ]]; then
     flags=(--fixed-fps 60)
@@ -44,7 +50,7 @@ for suite in smoke feature campaign hazard checkpoint arsenal guardian movement 
 done
 ```
 
-Se registraron 2 008 comprobaciones correctas. La importación y las 18 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
+Se registraron 2 122 comprobaciones correctas. La importación y las 19 escenas terminaron con código 0 y sin advertencias ni errores. [Historia](../../tests/story_test.gd) mueve al personaje entre objetivos y aplica daño programado para recorrer las 27 etapas, verificar los 74 modelos, las fases y el epílogo. La prueba no mide la dificultad ni acredita que alguien haya completado la campaña jugando manualmente. Las pruebas de impacto y relevo ejercitan los actores del juego. La cruceta se probó mediante un evento sintético.
 
 **Entorno de medición.** Void Linux, Ryzen 5 7520U, 7,1 GiB de RAM utilizables, Radeon 610M, Mesa 26.2.8, Godot 4.8 estable, OpenGL Compatibility. Blender 4.5.18 para las fuentes. Mediciones de la integración anterior al cambio de menú. Tres pasadas por prueba con render a 1920 × 1080 y sincronización vertical desactivada. La tabla usa la mediana de las tres medias de FPS y la mediana del percentil 95 de tiempo de cuadro.
 

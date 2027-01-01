@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AimAssistData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/aim_assist_data.gd" id="1_aim"]
+
+[resource]
+script = ExtResource("1_aim")
+cone_angle_deg = 27.0
+range = 22.0
+correction_strength = 0.6
+max_correction_deg = 20.0
+stop_distance = 1.3

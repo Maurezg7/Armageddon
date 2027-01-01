@@ -28,7 +28,9 @@ func try_start_jump(event: InputEvent) -> bool:
 
 ## Lanza de Belén (Q) o ejecución (F).
 func try_divine(event: InputEvent) -> bool:
-	if event.is_action_pressed(&"divine_skill") and player.grace >= player.skills.lance_cost:
+	if player.relay != null and player.relay.arts.request(player.relay,event):
+		return true
+	if player.relay == null and event.is_action_pressed(&"divine_skill") and player.grace >= player.skills.lance_cost:
 		machine.transition_to(&"Lance")
 		return true
 	if event.is_action_pressed(&"execute") and player.is_on_floor():

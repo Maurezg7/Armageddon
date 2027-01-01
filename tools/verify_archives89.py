@@ -25,7 +25,11 @@ def inspect(path, human):
     assert len(doc["skins"]) == 1 and not doc.get("cameras"), path
     bones = len(doc["skins"][0]["joints"])
     clips = {a["name"] for a in doc["animations"] if a["channels"]}
-    assert len(clips) == (26 if human else 15), path
+    if human:
+        assert {"special_1", "special_2", "special_3", "ultimate"} <= clips, path
+        if path.stem == "merlin":
+            assert {"hover", "glide"} <= clips, path
+    assert len(clips) == ((32 if path.stem == "merlin" else 30) if human else 15), path
     assert {"run", "idle", "hurt", "dead", "walk"} <= clips, path
     assert ({"swap_in", "swap_out", "jump"} if human else {"slam", "cleave", "charge"}) <= clips, path
     triangles = 0
@@ -74,7 +78,7 @@ def registry():
     print("ARCHIVES89", dict(count), "OK")
     return """# Registro de producción de Archives ’89
 
-Revisión local del 31 de diciembre de 2026 · Equipo de desarrollo de Armageddon con Codex · Godot 4.8 y Blender 4.5.18. La fuente de identidad es cada ficha del paquete de Mauro.
+Revisión local del 1 de enero de 2027 · Equipo de desarrollo de Armageddon con Codex · Godot 4.8 y Blender 4.5.18. La fuente de identidad es cada ficha del paquete de Mauro.
 
 El conteo corresponde a las primitivas trianguladas, articulaciones de la piel y clips con canales del GLB. Los 27 escenarios se construyen en Godot mediante [ArchiveWorld](../../levels/archives89/world/archive_world.gd). No tienen un archivo Blender individual. Las armaduras se cargan con [ArchiveRoster](../../levels/archives89/roster.gd) y los adversarios con [ArchiveStory](../../levels/archives89/story.gd).
 

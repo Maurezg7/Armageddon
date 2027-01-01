@@ -10,7 +10,7 @@ func _init(model: Node3D) -> void:
 	animator = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if animator != null:
 		animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
-		for clip: StringName in [&"idle", &"run", &"walk", &"backstep", &"strafe_l", &"strafe_r"]:
+		for clip: StringName in [&"idle", &"run", &"walk", &"backstep", &"strafe_l", &"strafe_r", &"hover", &"glide"]:
 			if animator.has_animation(clip):
 				animator.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 		play(&"idle")
@@ -43,6 +43,9 @@ func player_state(player: Player, state: StringName) -> void:
 		&"Move":
 			if _clip == &"land" and animator.is_playing():
 				return
+			if player.relay != null and player.relay.power.id == "merlin":
+				play(&"glide" if player.velocity.length_squared() > .09 else &"hover")
+				return
 			locomotion(player.velocity)
 		&"Attack":
 			var state_node := player.state_machine.current_state as AttackState
@@ -58,7 +61,9 @@ func player_state(player: Player, state: StringName) -> void:
 		&"Plunge":
 			play(&"plunge")
 		&"Lance":
-			play(&"lance", player.skills.lance_cast_time + player.skills.lance_recovery)
+			var casting := player.state_machine.current_state as LanceState
+			var name_of_clip: StringName = &"lance" if player.relay == null else (ArchiveArts.CLIPS[casting.art] if casting.art >= 0 else &"light_1")
+			play(name_of_clip, casting.duration, true)
 		&"Execute":
 			play(&"execute", player.skills.execute_time)
 		&"Hurt":

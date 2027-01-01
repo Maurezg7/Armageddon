@@ -12,3 +12,6 @@ jump = 10
 advance = 8
 guard = 1.1
 duration = 0.32
+school = "Maza persa · gorz"
+specials = PackedStringArray("Golpe del Simurgh", "Maza de buey", "Barrido del héroe", "Siete pruebas")
+patterns = PackedStringArray("slam", "spin", "quake")

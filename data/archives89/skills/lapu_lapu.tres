@@ -13,3 +13,6 @@ radius = 6
 side = 3.1
 guard = 0.67
 followup = 0.22
+school = "Arnis · hojas dobles"
+specials = PackedStringArray("Mactán", "Abanico cruzado", "Paso triangular", "Marea de Mactán")
+patterns = PackedStringArray("cross", "oblique", "storm")

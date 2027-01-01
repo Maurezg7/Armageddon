@@ -12,3 +12,6 @@ damage = 50
 radius = 6
 mark = 6
 stun = 0.7
+school = "Pugilato de Uruk"
+specials = PackedStringArray("Muralla de Uruk", "Martillo de puño", "Gancho ascendente", "Puertas de Uruk")
+patterns = PackedStringArray("slam", "launch", "quake")

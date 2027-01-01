@@ -19,7 +19,7 @@ func run() -> void:
 	add_child(host)
 	var menu := host.sortie
 	var book := ArchiveRoster.BOOK
-	check(menu.visible and not host.desk.visible and not host._panel.get_node("Center").visible, "arranque en Historia sin menús superpuestos")
+	check(menu.visible and host.desk == null and not host._panel.has_node("Center"), "arranque en Historia sin menús superpuestos")
 	check(menu._cards.size() == 24 and host.campaign_team.available().size() == 24, "24 disponibles desde la misión inicial")
 	for i in book.mecas.size():
 		var unit := book.mecas[i]
@@ -63,14 +63,14 @@ func run() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	await host._return_to_menu()
 	check(menu.visible and menu.draft == reloaded.ids,"regreso desde combate")
-	menu.simulator.emit()
-	check(not menu.visible and host.desk.visible and host.desk.page.texture is AtlasTexture,"simulador con una sola ilustración")
-	check(host.desk.slots[0].item_count == 25, "simulador con plantilla completa y puesto libre")
-	host.desk._close()
-	menu.classic.emit()
-	check(not menu.visible and host._panel.get_node("Center").visible and host._hangar.visible,"acceso a modo clásico")
-	host._open_history()
-	check(menu.visible and not host._hangar.is_visible_in_tree(),"recuperar hangar principal")
+	check(host.desk == null and host._hangar == null, "sin cargar interfaces del prototipo")
+	check(host._panel.get_child_count() == 1 and host._panel.get_child(0) == menu, "un solo hangar tras volver")
+	var actions := PackedStringArray()
+	for button in menu._rail.get_children():
+		if button is Button and button.position.y < 60:
+			actions.append(button.text)
+	check(actions == PackedStringArray(["Salir"]), "barra de Historia sin modos alternativos")
+	check(menu.launch.visible and not menu.launch.disabled, "listo para volver a desplegar")
 	print("HANGAR: ", "PASS" if failures == 0 else "FAIL")
 	get_tree().quit(0 if failures == 0 else 1)
 

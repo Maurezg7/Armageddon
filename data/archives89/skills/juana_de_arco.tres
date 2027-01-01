@@ -12,3 +12,7 @@ repair = 39
 charge = 18
 radius = 8
 guard = 1
+damage = 34
+school = "Espada y estandarte"
+specials = PackedStringArray("Señal de reunión", "Filo de Orleans", "Círculo protector", "Luz de la Doncella")
+patterns = PackedStringArray("cut", "ward", "sun")

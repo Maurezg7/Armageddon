@@ -10,23 +10,19 @@
 4. Avanzá hacia la baliza, despejá la zona y mantené **R** dentro del círculo con los pies en el suelo. La segunda baliza del hangar rescata al equipo de mantenimiento. El menú muestra la etapa actual y permite reanudar desde la última baliza confirmada.
 
 - **WASD y mouse** para moverte y mirar, **Espacio** para saltar y **Shift** para esquivar.
-- **Clic izquierdo** encadena golpes. El **derecho** lanza o hace una caída. **Q** activa la habilidad del MECA, **E** ejecuta una técnica y **F** remata.
+- **Clic izquierdo** encadena golpes. Con Merlin en tierra dispara el elemento activo y genera Gracia al acertar. El **derecho** lanza o hace una caída. **E** ejecuta una técnica y **F** remata.
+- **Z, X y C** seleccionan y lanzan las tres especiales por 40, 30 y 35 de Gracia. **Tab o rueda** alternan sin gastar Gracia en tierra. **Q** repite la elegida. **V** cuesta 100 y ejecuta a las tropas vulnerables en su área. Los jefes y subjefes reciben daño y conservan sus protecciones.
+- [Armas, artes marciales y poderes de los 24 MECAS](docs/archives89/ARTES_Y_ARMAS.md) incluye las referencias culturales y los límites de cada interpretación.
 - **1, 2, 3** o **cruceta izquierda, arriba, derecha** para relevar en tierra. Hay seis segundos de espera entre relevos voluntarios. **Esc** abre la pausa y los ajustes. **F3** muestra u oculta los FPS y contadores.
 - En las escoltas mantenete a menos de 12 m del transporte. En el trono de Basán localizá cada vínculo que protege a Og y mantené **R** para romperlo.
 
-La campaña tiene 27 etapas en nueve reinos, 24 MECAS y 74 adversarios. Es una primera versión con escenarios modulares, familias de animación compartidas y tres encuentros por etapa. **Simulador** permite consultar el catálogo y practicar en el escenario de cada etapa habilitada contra enemigos clásicos. Historia, simulador y campaña clásica tienen guardados separados.
+La campaña tiene 27 etapas en nueve reinos, 24 MECAS y 74 adversarios. Es una primera versión con escenarios modulares, familias de animación compartidas y tres encuentros por etapa. Historia es el único modo del menú. Las partidas anteriores se conservan por separado.
 
 [Estado y mediciones](docs/archives89/PRODUCTION_STATUS.md) · [Fuentes Blender y modelos por ID](docs/archives89/REGISTRO_ASSETS.md) · [Decisiones de integración](docs/ADR-001-archives89.md) · [Biblia de producción](docs/archives89/README.md)
 
-## Campaña clásica
+## Material de desarrollo
 
-El botón **Modo clásico** abre la campaña de nueve capítulos y Supervivencia. Ahí se conservan los doce MECAS del prototipo y las partidas anteriores. Al elegir una reliquia se guardan el MECA, la próxima oleada, la integridad, la Gracia y las mejoras. Si morís, retomás desde ese punto. Al completar la misión se abre el capítulo siguiente y se reinician las mejoras. Supervivencia tiene progreso independiente. Espacio o Esc omiten la presentación. Esc en combate abre la pausa, los controles y los ajustes.
-
-Cada MECA tiene su habilidad Q y sus propios coeficientes de velocidad y fuerza. El golpe pesado lanza a soldados y Oni. Saltá al conectar y usá hasta tres cortes aéreos. Una esquiva en los primeros 90 ms de contacto desvía el golpe y aturde a los enemigos comunes.
-
-Los nueve guardianes combinan ataques físicos con 27 técnicas de área. Las marcas quedan fijas durante el aviso. El texto bajo la barra del jefe indica cuándo saltar y cuándo salir de la zona.
-
-Cada piloto tiene una guardia, un combo y dos técnicas inspiradas en su disciplina. Consultá [las doce disciplinas](docs/DISCIPLINAS.md).
+El simulador y la campaña clásica quedan disponibles para las pruebas de regresión desde el proyecto fuente. La versión jugable inicia y vuelve siempre a Historia. Las instrucciones sobre el prototipo que siguen son para desarrollo.
 
 ## Producción
 - `docs/PLAN_PRODUCCION.md`: estado y roadmap verificable.

@@ -1,9 +1,7 @@
 class_name Sortie
 extends Control
-## Hangar de Historia. La selección se confirma al desplegar, sin tocar el simulador.
+## Hangar de Historia. La selección se confirma al iniciar la misión.
 signal deploy(index: int)
-signal classic
-signal simulator
 
 const BOOK := ArchiveRoster.BOOK
 const AMBER := Color("#ffbe62")
@@ -147,16 +145,14 @@ func build(roster: ArchiveRoster) -> void:
 	drag.gui_input.connect(preview.rotate_preview)
 	_text(_bay,"ARMAGEDDON",34,15,480,54,36,IVORY,1.0,3)
 	_text(_bay,"///   MECHANICAL ARCHIVES   ’89",36,66,410,21,13,AMBER,.65,2)
-	role = _text(_bay,"",36,550,472,26,14,AMBER,.6,2)
-	call_sign = _text(_bay,"",33,576,488,60,44,IVORY,.95,1)
-	ability = _text(_bay,"",36,640,490,24,17,MINT,.5)
-	detail = _text(_bay,"",36,666,482,46,15,IVORY)
+	role = _text(_bay,"",36,536,472,26,14,AMBER,.6,2)
+	call_sign = _text(_bay,"",33,562,488,60,44,IVORY,.95,1)
+	ability = _text(_bay,"",36,623,490,24,17,MINT,.5)
+	detail = _text(_bay,"",36,647,482,64,15,IVORY)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_rail)
 	_rail.size = Vector2(704,720)
 	_text(_rail,"HISTORIA",0,22,145,34,14,MINT,.8,3)
-	_button(_rail,"Simulador",350,22,120,35,simulator.emit)
-	_button(_rail,"Modo clásico",479,22,131,35,classic.emit)
 	_button(_rail,"Salir",619,22,85,35,Soundscape.quit_game)
 	location = _text(_rail,"",0,69,700,22,13,AMBER,.65,2)
 	mission = _text(_rail,"",0,91,704,43,28,IVORY,.78)
@@ -177,7 +173,8 @@ func build(roster: ArchiveRoster) -> void:
 	for i in BOOK.mecas.size():
 		var unit := BOOK.mecas[i]
 		var b := _button(_rail,"",i%4*178,295+i/4*52,170,46,choose.bind(i))
-		b.tooltip_text = unit.title + "   ·   " + unit.role + "\n" + unit.skill
+		var arts := load("res://data/archives89/skills/%s.tres" % unit.id) as MissionSkill
+		b.tooltip_text = unit.title + "   ·   " + arts.school + "\n" + "   /   ".join(arts.specials)
 		b.accessibility_name = unit.title
 		_cards.append(b)
 		var image := TextureRect.new()
@@ -277,9 +274,10 @@ func _refresh() -> void:
 	preview.display(spec,unit.height_m)
 	role.text = "MECA  %02d    /    %s" % [BOOK.mecas.find(unit)+1,unit.role.to_upper()]
 	call_sign.text = unit.title.to_upper()
-	ability.text = "Q    " + spec.ability + "       ·       E    " + spec.technique
-	var description := unit.skill.get_slice(":",1).strip_edges()
-	detail.text = description.left(1).to_upper() + description.substr(1)
+	var kit := load("res://data/archives89/skills/" + unit.id + ".tres") as MissionSkill
+	ability.text = kit.school + "    ·    E   " + spec.technique
+	ability.add_theme_font_size_override("font_size",15)
+	detail.text = "Z   %s      /      X   %s\nC   %s      /      V   %s" % Array(kit.specials)
 
 
 func _by_id(id: String) -> ArchiveUnit:

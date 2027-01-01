@@ -24,6 +24,9 @@ func handle_input(event: InputEvent) -> void:
 	if try_discipline(event):
 		return
 	if event.is_action_pressed(&"attack_light"):
+		if player.relay != null and player.relay.power.id == "merlin":
+			machine.transition_to(&"Lance",{"art":-1})
+			return
 		var running := Vector2(player.velocity.x, player.velocity.z).length() > player.move_speed * 0.68
 		machine.transition_to(&"Attack", {"attack_id": &"light_1", "rush": running})
 	elif event.is_action_pressed(&"attack_heavy"):

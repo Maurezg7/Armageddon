@@ -44,11 +44,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	roster.full_roster = true
 	campaign_team.full_roster = true
-	_load_checkpoint()
 	if persist_progress:
 		if interactive and "--disable-vsync" not in OS.get_cmdline_args():
 			Soundscape.set_vsync(Soundscape.vsync)
-		roster.read()
 		campaign_team.read(story_path)
 	_build_interface()
 	_open_history()
@@ -101,6 +99,7 @@ func _show_save_failure() -> void:
 	get_tree().create_timer(6.0, true, false, true).timeout.connect(layer.queue_free)
 
 func _show_briefing() -> void:
+	_ensure_legacy_interface()
 	history_mode = false
 	_hide_sortie()
 	desk.hide()
@@ -132,6 +131,8 @@ func _show_briefing() -> void:
 func start_chapter() -> void:
 	if _transitioning:
 		return
+	if not _playing_story:
+		_ensure_legacy_interface()
 	_transitioning = true
 	if is_instance_valid(arena):
 		arena.queue_free()
@@ -201,8 +202,9 @@ func start_chapter() -> void:
 			story.begin()
 	_hide_sortie()
 	_panel.hide()
-	_hangar.process_mode = Node.PROCESS_MODE_DISABLED
-	_hangar.hide()
+	if _hangar != null:
+		_hangar.process_mode = Node.PROCESS_MODE_DISABLED
+		_hangar.hide()
 	if not _survival:
 		mission.restore(waves)
 	if interactive and _show_intro and not _survival and mission.next_wave == 0:
@@ -238,15 +240,18 @@ func _hide_sortie() -> void:
 
 func _open_history() -> void:
 	history_mode = true
-	desk.hide()
-	_panel.get_node("Center").hide()
-	_hangar.process_mode = Node.PROCESS_MODE_DISABLED
+	if desk != null:
+		desk.hide()
+		_panel.get_node("Center").hide()
+		_hangar.process_mode = Node.PROCESS_MODE_DISABLED
+		_panel.move_child(sortie, -1)
 	_panel.show()
 	sortie.open()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _open_archive() -> void:
+	_ensure_legacy_interface()
 	history_mode = false
 	_hide_sortie()
 	desk.team = roster
@@ -349,6 +354,7 @@ func _return_to_menu() -> void:
 
 
 func _select(index: int) -> void:
+	_ensure_legacy_interface()
 	selected = index
 	var spec: MechaData = Arsenal.MECAS[index]
 	_selection.select(index)
@@ -380,6 +386,20 @@ func _build_interface() -> void:
 	_panel = CanvasLayer.new()
 	_panel.layer = 30
 	add_child(_panel)
+	sortie = Sortie.new()
+	_panel.add_child(sortie)
+	sortie.build(campaign_team)
+	sortie.deploy.connect(_deploy)
+
+
+## El prototipo y el simulador se conservan para las pruebas de regresión.
+## Historia no construye sus menús ni abre sus archivos de progreso.
+func _ensure_legacy_interface() -> void:
+	if desk != null:
+		return
+	_load_checkpoint()
+	if persist_progress:
+		roster.read()
 	_backdrop = TextureRect.new()
 	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -440,12 +460,6 @@ func _build_interface() -> void:
 	desk.hide()
 	desk.build(roster)
 	desk.closed.connect(_open_history)
-	sortie = Sortie.new()
-	_panel.add_child(sortie)
-	sortie.build(campaign_team)
-	sortie.classic.connect(_show_briefing)
-	sortie.simulator.connect(_open_archive)
-	sortie.deploy.connect(_deploy)
 	desk.deploy.connect(_deploy)
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation",12)

@@ -13,3 +13,6 @@ projectiles = 1
 guard = 1.6
 repair = 20
 charge = 10
+school = "Artillería · arco de shotel"
+specials = PackedStringArray("Adwa", "Filo curvo", "Disparo de altura", "Tormenta de Adwa")
+patterns = PackedStringArray("sweep", "pierce", "rain")

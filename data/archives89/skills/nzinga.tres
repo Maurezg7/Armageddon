@@ -13,3 +13,6 @@ radius = 13
 mark = 7
 link = 6
 charge = 12
+school = "Lanza de Ndongo"
+specials = PackedStringArray("Pacto", "Paso oblicuo", "Red de exploradores", "Cerco de Matamba")
+patterns = PackedStringArray("oblique", "tether", "star")

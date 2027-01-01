@@ -13,3 +13,6 @@ radius = 4
 advance = 7
 guard = 1
 force = 15
+school = "Esgrima de sable corvo"
+specials = PackedStringArray("Cruce", "Finta y fondo", "Parada y respuesta", "Libertad de los Andes")
+patterns = PackedStringArray("lunge", "counter", "cleave")

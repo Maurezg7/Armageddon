@@ -13,6 +13,7 @@ sys.path.insert(0,str(root/'tools'))
 import armature as motion
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import battalion
+import weapon_forms
 catalog=json.loads((root/'docs/archives89/data/armageddon_archives89.json').read_text())
 heights={m['id']:m['height_m'] for m in catalog['mecas']}
 
@@ -513,6 +514,7 @@ base_movement=motion.movement
 motion.movement=relay_clips
 style=variant.guard if variant else 'sword' if standard else 'staff' if commander else 'shield'
 motion.animate(rig,style,False)
+weapon_forms.author(rig,unit)
 if variant:
     helmet=max(v.co.z for o in objects for v in o.data.vertices if o.vertex_groups[v.groups[0].group].name=='Head')
     scale=heights[unit]/helmet
@@ -528,11 +530,11 @@ stats['height_rest']*=rig.scale.z
 stats['helmet_height']=rig.scale.z*max(v.co.z for o in objects for v in o.data.vertices if o.vertex_groups[v.groups[0].group].name=='Head')
 stats['asset']=unit
 stats['style']=style
-assert len(stats['actions'])==26 and stats['bones']==17
+assert len(stats['actions'])==(32 if unit=='merlin' else 30) and stats['bones']==17
 # Distinct hand/boot attachment weights. Check motion in evaluated local joint space.
 pts=motion.clearance_points()
 stats['contacts']={}
-for name in ['idle','walk','run','light_1','heavy_1','swap_in','swap_out','land','dead']:
+for name in ['idle','walk','run','light_1','heavy_1','swap_in','swap_out','land','dead','special_1','special_2','special_3','ultimate'] + (['hover','glide'] if unit=='merlin' else []):
     act=bpy.data.actions[name];rig.animation_data.action=act
     low=[];high=[];blades=[]
     for frame in range(int(act.frame_range[1])+1):

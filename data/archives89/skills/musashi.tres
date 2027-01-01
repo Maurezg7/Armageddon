@@ -14,3 +14,6 @@ guard = 0.55
 followup = 0.14
 bonus = 43
 duration = 1.2
+school = "Niten Ichi-ryū · dos hojas"
+specials = PackedStringArray("Dos Cielos", "Corte a dos tiempos", "Guardia del vacío", "Libro de los cinco anillos")
+patterns = PackedStringArray("cross", "counter", "storm")

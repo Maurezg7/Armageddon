@@ -1,6 +1,6 @@
 class_name MissionSkill
 extends Resource
-## Perfil de maniobra Q. El ID de la unidad es estable aunque su modelo se reemplace.
+## Perfil de combate, escuela y artes de la unidad. El ID de la unidad es estable aunque su modelo se reemplace.
 @export var id: String
 @export var speed := 1.0
 @export var power := 1.0
@@ -28,3 +28,8 @@ extends Resource
 @export var field_refresh := 0.15
 @export_range(0.0, 0.3) var swap_out_time := 0.12
 @export_range(0.0, 0.3) var swap_in_time := 0.16
+
+@export_group("Artes de arma")
+@export var school: String
+@export var specials: PackedStringArray
+@export var patterns: PackedStringArray

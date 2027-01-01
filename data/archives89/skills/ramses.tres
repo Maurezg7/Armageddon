@@ -13,3 +13,6 @@ radius = 7
 guard = 2.2
 stun = 1.5
 duration = 4
+school = "Tahtib · vara egipcia"
+specials = PackedStringArray("Sello del Sol", "Arco del Nilo", "Disco solar", "Juicio de Ra")
+patterns = PackedStringArray("spin", "flare", "sun")

@@ -6,6 +6,7 @@ var counter_armed := false
 var plunge_left := 0.0
 var follow_left := 0.0
 var follow_damage := 0.0
+var cross_direction := Vector3.ZERO
 var rush := Vector3.ZERO
 var burst_left := 0.0
 var _guard_origin := Vector3.ZERO
@@ -19,6 +20,7 @@ func reset(hero: Player) -> void:
 		hero.attack_multiplier /= hero.relay.power.boost
 	burst_left = 0.0
 	counter_armed = false
+	cross_direction = Vector3.ZERO
 	plunge_left = 0.0
 	follow_left = 0.0
 	dodge_left = 0.0
@@ -33,6 +35,8 @@ func overdrive(hero: Player, duration: float) -> void:
 
 func step(relay: ArchiveRelay, delta: float) -> void:
 	var hero := relay.hero
+	if hero.shield_left <= 0:
+		counter_armed = false
 	dodge_left = maxf(0, dodge_left - delta)
 	if _field_left > 0:
 		_field_left = maxf(0, _field_left - delta)
@@ -45,7 +49,11 @@ func step(relay: ArchiveRelay, delta: float) -> void:
 	if follow_left > 0:
 		follow_left = maxf(0, follow_left - delta)
 		if follow_left == 0 and not hero.health.is_dead():
-			_pulse(hero, relay.power, follow_damage)
+			if cross_direction != Vector3.ZERO:
+				ArchiveArts.zone(hero,cross_direction,"cross",follow_damage,false)
+				cross_direction = Vector3.ZERO
+			else:
+				_pulse(hero, relay.power, follow_damage)
 	if plunge_left > 0:
 		plunge_left = maxf(0, plunge_left - delta)
 		if plunge_left == 0 and hero.state_machine.current_state is AirState:
@@ -68,8 +76,8 @@ func parry(hero: Player) -> bool:
 	counter_armed = false
 	var spec := hero.relay.power
 	# El bloqueo nace en el callback de la física. Resolver después del contacto.
-	follow_left = spec.riposte_delay
-	follow_damage = spec.bonus
+	follow_left = maxf(.05,spec.riposte_delay)
+	follow_damage = spec.bonus if spec.bonus > 0 else ArchiveArts.RULES.patterns["counter"].x * 1.5
 	return true
 
 
@@ -147,6 +155,8 @@ static func _pulse(hero: Player, spec: MissionSkill, damage: float) -> void:
 	for enemy: AIEnemy in hero.enemy_registry.enemies.duplicate():
 		var offset := enemy.global_position - hero.global_position
 		if offset.length_squared() > spec.radius * spec.radius or enemy.health.is_dead():
+			continue
+		if enemy.hurtbox.invulnerable or not ArchiveArts.visible_to(hero,enemy.global_position):
 			continue
 		if enemy is Oni and spec.id == "merlin":
 			enemy.reveal(spec.mark)

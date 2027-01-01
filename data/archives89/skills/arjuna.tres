@@ -12,3 +12,6 @@ damage = 105
 projectiles = 1
 mark = 3
 bonus = 33
+school = "Arco · referencia de kalaripayattu"
+specials = PackedStringArray("Flecha del horizonte", "Flechas gemelas", "Lanza de Indra", "Lluvia celeste")
+patterns = PackedStringArray("fan", "pierce", "rain")

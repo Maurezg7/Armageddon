@@ -13,3 +13,6 @@ radius = 5
 advance = -4
 guard = 0.8
 mark = 2
+school = "Capoeira y maculelê"
+specials = PackedStringArray("Palmares", "Media luna", "Cruce de hojas", "Ronda de Palmares")
+patterns = PackedStringArray("spin", "cross", "eclipse")

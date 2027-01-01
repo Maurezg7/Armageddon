@@ -14,3 +14,6 @@ advance = 3.8
 side = 2.6
 guard = 0.5
 force = 9
+school = "Macuahuitl y chimalli"
+specials = PackedStringArray("Águila", "Diente de obsidiana", "Ala de águila", "Sol de Tenochtitlan")
+patterns = PackedStringArray("cut", "launch", "sun")

@@ -6,6 +6,8 @@ extends BaseEnemy
 @export var data: EnemyData
 
 var mark_left := 0.0
+var burn_left := 0.0
+var burn_tick := 0.0
 var _unmarked_color: Color
 var motion: ActorMotion
 var footwork := EnemyFootwork.new()
@@ -53,6 +55,14 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if burn_left > 0.0 and _alive:
+		burn_left -= delta
+		burn_tick -= delta
+		if burn_tick <= 0:
+			burn_tick += .68
+			if not hurtbox.invulnerable and target is Player:
+				ArchiveArts.strike(target as Player,self,ArchiveArts.RULES.burn_damage,"burn",Vector3.ZERO,0,false)
+				Shockwave.spawn(get_parent(),global_position,.83,ArtEffect.FIRE)
 	if mark_left > 0.0:
 		mark_left = maxf(0.0, mark_left - delta)
 		if mark_left == 0.0:

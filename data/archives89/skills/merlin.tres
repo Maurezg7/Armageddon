@@ -12,3 +12,6 @@ damage = 22
 radius = 16
 stun = 1.1
 mark = 5
+school = "Báculo y magia elemental"
+specials = PackedStringArray("Hielo", "Fuego", "Oscuridad", "Eclipse de Avalon")
+patterns = PackedStringArray("fire", "void", "eclipse")

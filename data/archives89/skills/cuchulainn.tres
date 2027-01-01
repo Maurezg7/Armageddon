@@ -13,3 +13,6 @@ radius = 6
 guard = 0.8
 bonus = 81
 force = 7
+school = "Lanza del ciclo del Úlster"
+specials = PackedStringArray("Ráfaga", "Punta de luz", "Revés de Ulster", "Gáe Bolg")
+patterns = PackedStringArray("pierce", "sweep", "star")

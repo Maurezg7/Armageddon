@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="ArtRules" format=3]
+[ext_resource type="Script" path="res://data/archives89/art_rules.gd" id="art"]
+
+[resource]
+script = ExtResource("art")
+costs = PackedFloat32Array(40, 30, 35, 100)
+windups = PackedFloat32Array(0.22, 0.26, 0.30, 0.56)
+recovery = PackedFloat32Array(0.20, 0.28, 0.33, 0.48)
+patterns = Dictionary[String, Vector4]({
+"gladius": Vector4(88, 4.2, 64, 6),
+"testudo": Vector4(255, 9, 300, 22),
+"oblique": Vector4(75, 8, 65, 10),
+"battery": Vector4(37, 24, 12, 3),
+"cut": Vector4(68, 5.8, 115, 9),
+"sweep": Vector4(52, 6.5, 215, 13),
+"lunge": Vector4(82, 9, 42, 10),
+"thrust": Vector4(75, 7, 56, 18),
+"spin": Vector4(53, 5.2, 360, 12),
+"cross": Vector4(39, 5.5, 130, 4),
+"counter": Vector4(44, 5, 135, 7),
+"slam": Vector4(76, 5, 205, 17),
+"launch": Vector4(59, 4.6, 135, 8),
+"bash": Vector4(48, 4.8, 172, 22),
+"ward": Vector4(39, 7, 360, 15),
+"fracture": Vector4(68, 13, 65, 12),
+"flare": Vector4(57, 10, 155, 8),
+"fire": Vector4(63, 22, 90, 7),
+"void": Vector4(48, 13, 360, -16),
+"tether": Vector4(40, 11, 195, -11),
+"frost": Vector4(51, 8, 147, 5),
+"fan": Vector4(35, 22, 58, 3),
+"pierce": Vector4(97, 24, 28, 9),
+"rain": Vector4(230, 23, 110, 12),
+"eclipse": Vector4(250, 13, 360, -13),
+"storm": Vector4(265, 11, 360, 16),
+"pillar": Vector4(285, 16, 145, 22),
+"wall": Vector4(240, 14, 210, 18),
+"star": Vector4(280, 22, 95, 15),
+"quake": Vector4(270, 12, 360, 23),
+"sun": Vector4(225, 14, 360, 11),
+"cleave": Vector4(310, 18, 112, 14)
+})

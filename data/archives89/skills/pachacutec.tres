@@ -12,3 +12,6 @@ damage = 49
 radius = 9
 force = -11
 stun = 1.5
+school = "Martillo y porra andina"
+specials = PackedStringArray("Andén", "Placa sísmica", "Falla del valle", "Piedra del Sol")
+patterns = PackedStringArray("slam", "fracture", "pillar")
