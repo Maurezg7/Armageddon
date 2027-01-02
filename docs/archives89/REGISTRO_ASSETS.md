@@ -216,3 +216,7 @@ El [maestro de estudio](../../production/blender/reviews/merlin/REVISION.md) inc
 ### Leónidas · estudio de referencia
 
 El [maestro de estudio](../../production/blender/reviews/leonidas/REVISION.md) sigue las láminas aportadas por el autor. Contiene coraza de bronce, penacho, capa carmesí asimétrica y soportes independientes para lanza y escudo. Pendiente versión de juego.
+
+### Escipión · estudio de referencia
+
+El [maestro de Escipión](../../production/blender/reviews/escipion/REVISION.md) sigue la lámina del autor. Incluye coraza de águila, cresta romana, capa roja, gladius emisivo y scutum curvo.

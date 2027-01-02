@@ -186,3 +186,5 @@ Los golpes, disciplinas y artes de los MECAS tienen timbres ligados al equipo. L
 Cada tercera etapa de reino tiene un conjunto ceremonial propio junto al patio del soberano. Gat tiene una capilla fortificada, Pazuzu un zigurát, Apofis pilonos con columnas, Tifón un templo columnado, Surtr un salón de la fragua, Shuten-dōji un santuario de cubiertas escalonadas, Vritra una torre ceremonial con agua, Cipactli una plataforma escalonada y Og un recinto megalítico. Son exteriores de fondo. El encuentro conserva su patio, sus rutas y sus colisiones.
 
 El hangar de Historia y el repertorio incorporan un botón Origen. Abre la tradición y una historia breve del MECA seleccionado. Las 24 fichas cuentan el origen ficticio de los chasis y su vínculo con el escuadrón.
+
+Escipión tiene un maestro editable de estudio con gladius emisivo, scutum, capa y seis pila con pivotes propios. El acabado fino, la optimización, el rig y la integración quedan pendientes.
