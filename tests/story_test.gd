@@ -37,7 +37,15 @@ func stage(index: int) -> bool:
 	var plan := story.op
 	check(story.world.stage.stage_id == StringName(plan.id) and story.team.stage == index, plan.id + " ruta")
 	check(not host.waves.is_physics_processing() and host.waves.wave_index == -1, plan.id + " sin oleadas clásicas")
+	if plan.id == "neo_babylon_2":
+		var ramp := story.world.get_node_or_null("EastRoofRamp") as StaticBody3D
+		check(ramp != null and ramp.collision_layer == Layers.WORLD, "Gat tiene acceso físico a la azotea")
+		check(story.world.is_clear(story.world.spawn, 2.0), "entrada de Gat despejada")
+		for objective in story.world.objectives:
+			check(story.world.is_clear(objective, 3.0), "plaza de Gat despejada")
 	hero.set_invulnerable(true)
+	if story is LinearHangarStory:
+		return await linear_hangar(story as LinearHangarStory)
 	for j in 3:
 		var point := story.world.objectives[j]
 		hero.position = point
@@ -88,6 +96,96 @@ func stage(index: int) -> bool:
 	await ticks(6)
 	check(host.campaign_team.cleared == index+1 and host.sortie.visible and host.story == null, plan.id+" salida")
 	return host.story == null
+
+
+func linear_hangar(story: LinearHangarStory) -> bool:
+	var hero := story.waves.player
+	check(story.world.objectives.size() == 6, "Hangar lineal: seis tramos")
+	check(story._district._gates[0].collision_layer == Layers.WORLD, "el hangar comienza cerrado")
+	var old_path := "user://test_hangar_legacy.cfg"
+	var old_save := ConfigFile.new()
+	old_save.set_value("sim", "stage", 0)
+	old_save.set_value("sim", "checkpoint", 2)
+	old_save.set_value("sim", "rescued", true)
+	check(old_save.save(old_path) == OK, "crear guardado previo de Historia")
+	var migrated := ArchiveRoster.new()
+	migrated.read(old_path, true)
+	check(migrated.stage == 0 and migrated.checkpoint == 0 and migrated.rescued, "guardado anterior retoma el hangar sin perder el rescate")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(old_path))
+	var hit := hero.hitbox
+	hit.damage = 10.0
+	story._door_hurtbox.receive_hit(hit)
+	await ticks(2)
+	check(story.team.hangar_door_broken and story._district.service_door.collision_layer == 0, "el impacto en la chapa abre el patio")
+	for section in story.SECTIONS.size():
+		var interactions := 4 if section == 0 else (3 if section == 2 else 1)
+		for step in interactions:
+			if not await walk_linear(story):
+				check(false, "tramo sin acceso: %s" % story.SECTIONS[section])
+				return false
+			if section == story.PRE_BOSS:
+				check(story.remaining.size() == 1 and story.remaining[0].data.id == &"neo_babylon_1_sihon", "Sihón en la plaza de carga")
+				await activate()
+				check(story.point == section, "la salida de Sihón sigue cerrada durante el combate")
+			for enemy in story.remaining.duplicate():
+				seen[String(enemy.data.id)] = true
+				enemy.health.take_damage(99999)
+			if section == 2 and step == 2:
+				check(story._rescued == 2, "dos grupos evacuados")
+			await ticks(3)
+			if section == story.PRE_BOSS and not await walk_linear(story):
+				check(false, "acceso a la puerta de la plaza tras Sihón")
+				return false
+			await activate()
+		if section == 2:
+			check(story.team.checkpoint == 1, "punto de control anterior a Sihón")
+			var path := "user://test_linear_hangar.cfg"
+			check(story.team.save(path, true) == OK, "guardar estado lineal")
+			var restored := ArchiveRoster.new()
+			restored.read(path, true)
+			check(restored.stage == 0 and restored.checkpoint == 1 and restored.hangar_door_broken, "restaurar baliza y destrucción")
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+			host.start_chapter()
+			await ticks(8)
+			story = host.story as LinearHangarStory
+			hero = story.waves.player
+			hero.set_invulnerable(true)
+			check(story.point == story.PRE_BOSS and story._rescued == 2, "reinicio en plaza con el rescate confirmado")
+			check(story._district._gates[2].collision_layer == 0 and story._district._gates[3].collision_layer == Layers.WORLD, "reinicio restaura puertas abiertas y bloqueadas")
+	await ticks(6)
+	check(host.campaign_team.cleared == 1 and host.sortie.visible, "el corredor desbloquea Murallas de Gat")
+	return host.story == null
+
+
+func walk_linear(story: LinearHangarStory) -> bool:
+	var hero := story.waves.player
+	var actions: Array[StringName] = [&"move_left", &"move_right", &"move_forward", &"move_back"]
+	var reached := false
+	for frame in 480:
+		var direction := story.destination - hero.position
+		direction.y = 0.0
+		if direction.length() <= 2.1 and hero.is_on_floor():
+			reached = true
+			break
+		if story.point == 1:
+			for enemy in story.remaining.duplicate():
+				seen[String(enemy.data.id)] = true
+				enemy.health.take_damage(99999)
+		if story.point == story.PRE_BOSS and story.remaining.size() == 1:
+			reached = true
+			break
+		direction = direction.normalized()
+		var inputs := [-direction.x, direction.x, -direction.z, direction.z]
+		for index in actions.size():
+			if inputs[index] > 0.05:
+				Input.action_press(actions[index], inputs[index])
+			else:
+				Input.action_release(actions[index])
+		await get_tree().physics_frame
+	for action in actions:
+		Input.action_release(action)
+	await ticks(5)
+	return reached
 
 
 func activate() -> void:

@@ -4,8 +4,8 @@
 [resource]
 script = ExtResource("base")
 id = "neo_babylon_1"
-briefing = "reactivar el hangar, salvar al equipo de mantenimiento y llegar a la esclusa."
-radio = "David, pérdida de señal en el nivel inferior. No sabemos si queda alguien.   /   Voy a buscarlo."
+briefing = "reactivar tres relés, evacuar dos grupos de técnicos y vencer a Sihón antes de abrir el corredor de carga."
+radio = "David, reactivá los relés. No es una simple señal de radio. Algo volvió al subsuelo."
 tasks = PackedStringArray("Reactivá la alimentación", "Rescatá al equipo de mantenimiento", "Abrí la esclusa")
 squads = PackedStringArray("neo_babylon_refaita_de_bronce", "neo_babylon_centinela_de_hierro,neo_babylon_hondero_de_gat", "neo_babylon_refaita_de_bronce,neo_babylon_rastreador_anacita")
 rescue_point = 1

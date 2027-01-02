@@ -1,0 +1,3911 @@
+{
+  "schema": "armageddon.linear_campaign.proposal.v2",
+  "state": "not_implemented",
+  "mecas": 24,
+  "squad_max": 3,
+  "main_bosses": 9,
+  "subbosses": 27,
+  "troops": 38,
+  "levels": [
+    {
+      "id": "neo_babylon_1",
+      "number": 1,
+      "realm_id": "neo_babylon",
+      "title": "Hangar de los supervivientes",
+      "status": "design_proposal_not_implemented",
+      "district": "Distrito industrial y barrio de refugios",
+      "architecture": "Talleres, depósitos, casas de ladrillo, patios de reparación, vieja terminal de carga y gran zigurát visible hacia el este.",
+      "landmark": "Zigurát distante sobre vieja terminal",
+      "scenic_direction_en": "Underground retro hangar, brick repair workshops, freight yard, shelter road, distant ziggurat, amber work lamps and dusty dawn",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Hangar de reparación",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b02",
+          "name": "Calle de talleres",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Refugio subterráneo",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Plaza de carga",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Puerta al barrio",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b06",
+          "name": "Corredor de evacuación",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Sihón",
+        "source": "Deuteronomio 2–3: rey de Hesbón, no descrito allí como gigante; gigante en la ficción",
+        "visual": "rey guerrero de hombros anchos, corona baja y hacha de bronce",
+        "mechanic": "tajo lento; rodar lateral y castigar costado"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Refaíta de bronce",
+          "role": "frontal"
+        },
+        {
+          "name": "Centinela de hierro",
+          "role": "bloqueador"
+        },
+        {
+          "name": "Hondero de Gat",
+          "role": "proyectil"
+        },
+        {
+          "name": "Rastreador anacita",
+          "role": "flanqueo"
+        }
+      ],
+      "objective": "Reactivar tres relés, sacar a dos grupos de técnicos y abrir corredor de carga.",
+      "optional_objective": "Recuperar herramientas del taller lateral.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Derribar una puerta de chapa abre el patio; caída predefinida de fachada vacía revela el pasillo de servicio, sin bloquear refugio.",
+      "story_event": "El cuerpo de Sihón pierde forma y una sombra converge bajo la ciudad.",
+      "radio": "Control: «No es una simple señal de radio. Algo volvió al subsuelo».",
+      "next_id": "neo_babylon_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/neo_babylon.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Reactivar relés (3)",
+          "beat_id": "b01",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Evacuar técnicos (2 grupos)",
+          "beat_id": "b03",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Sihón",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "neo_babylon_2",
+      "number": 2,
+      "realm_id": "neo_babylon",
+      "title": "Murallas de Gat",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad amurallada de Neo-Babylon",
+      "architecture": "Avenidas de piedra, mercados abovedados, canales de drenaje, casamatas, viviendas, tres fortines y puerta monumental con relieves.",
+      "landmark": "Puerta de bronce con relieves y tres fortines",
+      "scenic_direction_en": "Terracotta residential blocks, vaulted markets, canal bridge, defensive bastions, giant bronze relief gate, sunset smoke",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Mercado amurallado",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Fortín oeste",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Canal de drenaje",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Bastión del puente",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Puerta de Gat",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Avenida interior",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Anac",
+        "source": "Anac/Anakim: tradición de gigantes en Números 13",
+        "visual": "anciano gigante alto y delgado con lanza enorme, piel curtida",
+        "mechanic": "estocadas de alcance; entrar tras la retirada"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Refaíta de bronce",
+          "role": "frontal"
+        },
+        {
+          "name": "Centinela de hierro",
+          "role": "bloqueador"
+        },
+        {
+          "name": "Hondero de Gat",
+          "role": "proyectil"
+        },
+        {
+          "name": "Rastreador anacita",
+          "role": "flanqueo"
+        }
+      ],
+      "objective": "Recuperar tres puestos de comunicación en orden y abrir la puerta de Gat.",
+      "optional_objective": "Recoger transmisión de un refugio por callejón de servicio.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Derrumbe de arcada enemiga abre un atajo; barricadas rompibles; puente principal permanece estructuralmente seguro.",
+      "story_event": "El patrón del retorno coincide con el de Sihón; el escuadrón localiza el foco central.",
+      "radio": "David: «No basta con derribarlos. Hay algo que los trae de vuelta».",
+      "next_id": "neo_babylon_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/neo_babylon.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Restablecer puestos (3, secuenciales)",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Abrir puerta de Gat",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Anac",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "neo_babylon_3",
+      "number": 3,
+      "realm_id": "neo_babylon",
+      "title": "Plaza del desafío",
+      "status": "design_proposal_not_implemented",
+      "district": "Centro monumental y plaza de Gat",
+      "architecture": "Plaza cívica, columnas, casas mercantiles de varios pisos, escalinatas al zigurát, puertas de bronce y terrazas superiores.",
+      "landmark": "Gran zigurát y plaza cívica",
+      "scenic_direction_en": "Broad bronze-gated processional street, terraced merchant homes, ruined colonnades, great stepped ziggurat and civic square, ember twilight",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta interior",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Corredor porticado",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Plaza menor de Talmai",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Avenida del desafío",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Patio del ancla",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Plaza mayor de Goliat",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Talmai",
+        "source": "Números 13:22, descendiente de los anakim",
+        "visual": "gigante bajo y robusto, escudo de cuero y garrote pétreo",
+        "mechanic": "golpes de suelo; saltar y atacar desde arriba"
+      },
+      "main_boss": {
+        "name": "Goliat",
+        "source": "1 Samuel 17: campeón de Gat, armadura de escamas y armas de bronce",
+        "visual": "gigante humanoide atlético, casco de bronce, cota escamada, mandíbula dura y gran lanza; no rey, capa corta",
+        "attack": "barrido de lanza, carga lineal y golpe de escudo",
+        "counter": "disparar a la zona expuesta tras la carga",
+        "concept_scale_m": 6.5
+      },
+      "troop_pool": [
+        {
+          "name": "Refaíta de bronce",
+          "role": "frontal"
+        },
+        {
+          "name": "Centinela de hierro",
+          "role": "bloqueador"
+        },
+        {
+          "name": "Hondero de Gat",
+          "role": "proyectil"
+        },
+        {
+          "name": "Rastreador anacita",
+          "role": "flanqueo"
+        }
+      ],
+      "objective": "Liberar plaza menor, exponer dos vínculos del ancla y cortar el retorno regional.",
+      "optional_objective": "Recuperar registro del ancla en galería lateral.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "La lanza de Goliat rompe columnas vacías y fachadas previstas; una arcada caída abre una salida alternativa; el ancla y refugio no se destruyen accidentalmente.",
+      "story_event": "El primer soberano no vuelve a materializarse; ocho señales restantes revelan una red mundial.",
+      "radio": "Goliat: «Creéis que todavía poseéis esta tierra». David: «Somos quienes la mantienen viva».",
+      "next_id": "mesopotamia_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/neo_babylon.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Liberar plaza menor",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Exponer y cerrar 2 vínculos del ancla antes de la victoria final",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Talmai",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Goliat",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: lanza y escudo en plaza; practicar flancos con arcadas aún intactas.",
+        "Fase 2: cargas telegráficas atraviesan dos fachadas evacuadas D2, abren nuevos ángulos de cobertura.",
+        "Fase 3: breves ventanas tras carga; vínculos expuestos y la puerta de salida se libera al cerrar retorno."
+      ]
+    },
+    {
+      "id": "mesopotamia_1",
+      "number": 4,
+      "realm_id": "mesopotamia",
+      "title": "Estepa del viento",
+      "status": "design_proposal_not_implemented",
+      "district": "Poblado de frontera y estación meteorológica",
+      "architecture": "Barrio de adobe y ladrillo, torres de viento ficticias, silos, canales de riego, pequeña plaza, estación humana analógica y camino hacia la ciudad.",
+      "landmark": "Torre de viento y estelas de frontera",
+      "scenic_direction_en": "Dusty steppe village, wind towers, mudbrick houses, irrigation channels, stelae and retro weather station, ochre storm",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Estación meteorológica",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b02",
+          "name": "Calle de adobe",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Cruce caravanero",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Torre del viento",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Puesto de relevo",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Puerta del poblado",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Anzû",
+        "source": "ave híbrida de león y águila en tradición mesopotámica",
+        "visual": "cuerpo aviar, cabeza leonina, garras y alas plumosas",
+        "mechanic": "picada; cubrirse y castigar al aterrizar"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia de arcilla",
+          "role": "frontal"
+        },
+        {
+          "name": "Escorpión de estepa",
+          "role": "control"
+        },
+        {
+          "name": "Alado del vendaval",
+          "role": "aéreo"
+        },
+        {
+          "name": "Acechador del cedro",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Reactivar estación y escoltar convoy alternando refugios de ráfagas.",
+      "optional_objective": "Reactivar baliza secundaria.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Portones y andamios vacíos se rompen; parapetos caídos abren rutas resguardadas.",
+      "story_event": "Anzû custodia la dirección de las ráfagas; se detecta una señal estable detrás de la tormenta.",
+      "radio": "Control: «El viento gira siempre hacia el mismo punto».",
+      "next_id": "mesopotamia_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/mesopotamia.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Reactivar estación",
+          "beat_id": "b01",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Escoltar convoy hasta relevo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Anzû",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "mesopotamia_2",
+      "number": 5,
+      "realm_id": "mesopotamia",
+      "title": "Bosque de cedros",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad de cedros y desfiladeros",
+      "architecture": "Viviendas de piedra y madera, aserraderos ficticios, puentes de piedra, patios elevados y torres del bosque.",
+      "landmark": "Puente monumental entre cedros enormes",
+      "scenic_direction_en": "Towering cedars surrounding timber and stone dwellings, sawmill courtyard, stone gorge bridge, forest mist and shafts of light",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Aldea de madera",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Sendero del cedral",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Pasarela del barranco",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Patio de aserradero",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Puente de piedra",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Santuario de paso",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Humbaba",
+        "source": "guardián del bosque de cedros en la epopeya de Gilgamesh",
+        "visual": "rostro leonino de surcos, pelo enroscado, torso gigantesco, piel áspera",
+        "mechanic": "pisotón y agarre; esperar pausa pronunciada"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia de arcilla",
+          "role": "frontal"
+        },
+        {
+          "name": "Escorpión de estepa",
+          "role": "control"
+        },
+        {
+          "name": "Alado del vendaval",
+          "role": "aéreo"
+        },
+        {
+          "name": "Acechador del cedro",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Rescatar exploradores y habilitar el puente de evacuación tras romper su bloqueo.",
+      "optional_objective": "Guardar carta de ruta de un depósito.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Troncos y pasarelas secundarias colapsan con aviso; ruta peatonal segura permanece.",
+      "story_event": "Las anclas no están aisladas: el puente de señales conecta territorios.",
+      "radio": "Gilgamesh: «Los caminos dejaron de pertenecer a la gente».",
+      "next_id": "mesopotamia_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/mesopotamia.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Rescatar exploradores",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Habilitar puente",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Humbaba",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "mesopotamia_3",
+      "number": 6,
+      "realm_id": "mesopotamia",
+      "title": "Palacio alado",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad palaciega del viento",
+      "architecture": "Recintos de ladrillo, puertas con relieves alados, residencias con terrazas, plazas de almacenes y gran palacio con patio porticado.",
+      "landmark": "Palacio de relieves alados",
+      "scenic_direction_en": "Winged monumental relief gate, stepped brick palaces, market terraces, porticoed court and storm-lit sky",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta de relieves",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Mercado alto",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Residencia de Lamashtu",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Patio de refugio",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Galería de focos",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Trono de Pazuzu",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Lamashtu",
+        "source": "figura demoníaca mesopotámica con rasgos animales; no subordinada real de Pazuzu",
+        "visual": "humanoide delgado de cara de leona, orejas puntiagudas y garras; manto arcaico",
+        "mechanic": "aullido que ralentiza; salir del cono"
+      },
+      "main_boss": {
+        "name": "Pazuzu",
+        "source": "iconografía mesopotámica de demonio de viento con alas; también función protectora en amuletos",
+        "visual": "rostro leonino/canino, cuatro alas orgánicas, garras, cola de escorpión, brazales de bronce antiguo",
+        "attack": "ráfaga y embestida aérea; aterriza exhausto",
+        "counter": "romper ancla de viento y castigar el aterrizaje",
+        "concept_scale_m": 8.5
+      },
+      "troop_pool": [
+        {
+          "name": "Guardia de arcilla",
+          "role": "frontal"
+        },
+        {
+          "name": "Escorpión de estepa",
+          "role": "control"
+        },
+        {
+          "name": "Alado del vendaval",
+          "role": "aéreo"
+        },
+        {
+          "name": "Acechador del cedro",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Neutralizar tres focos de viento, resguardar el corredor y cortar el nodo regional.",
+      "optional_objective": "Registrar relieves sin dañarlos.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Ráfagas tiran pérgolas y muros vacíos por fases; los portones pueden abrirse desde ambos lados.",
+      "story_event": "Pazuzu revela que cada reino conserva una parte del retorno.",
+      "radio": "Control: «El nodo que cerramos seguía conectado a los demás».",
+      "next_id": "egipto_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/mesopotamia.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Neutralizar focos (3, repartidos hasta galería)",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Asegurar corredor y aislar nodo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Lamashtu",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Pazuzu",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: ráfagas entre pórticos; las banderas advierten la dirección.",
+        "Fase 2: barridos y coberturas de pérgolas D2 caen; refugios de piedra siguen firmes.",
+        "Fase 3: estabilizar el patio al aislar el nodo; atacar la apertura de Pazuzu."
+      ]
+    },
+    {
+      "id": "egipto_1",
+      "number": 7,
+      "realm_id": "egipto",
+      "title": "Canales tomados",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad de canales y muelles",
+      "architecture": "Casas de ladrillo, muelles, puentes bajos, talleres, plazas de mercado, obeliscos ficticios y depósitos de agua.",
+      "landmark": "Obelisco del delta y esclusas de piedra",
+      "scenic_direction_en": "Nile-inspired delta town, mudbrick houses, palm groves, market bridges, sluice works, obelisks and blue-green dawn",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Muelles de carga",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Canal inferior",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Barrio de viviendas",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Patio de esclusas",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Depósito de agua",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Embarcadero",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Ammit",
+        "source": "criatura de juicio de iconografía funeraria; su alianza con Apep es ficción",
+        "visual": "cabeza de cocodrilo, tren delantero de león y posterior de hipopótamo",
+        "mechanic": "mordida y embestida; esquivar a los costados"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Cazador de dunas",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Colmillo del delta",
+          "role": "frontal"
+        },
+        {
+          "name": "Guardia del eclipse",
+          "role": "defensa"
+        },
+        {
+          "name": "Serpiente de arena",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Reactivar dos esclusas y liberar convoy; abrir cauce por etapas.",
+      "optional_objective": "Recoger suministros antes de elevar el agua.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Puertas de almacén y diques pequeños tienen estados predefinidos; apertura crea camino, no inundación global por física.",
+      "story_event": "El agua vuelve a circular; una marca de eclipse aparece en el equipo de telemetría.",
+      "radio": "Ramsés: «No avanzamos hasta que vuelva el agua».",
+      "next_id": "egipto_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/egipto.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Liberar convoy",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Activar esclusas (2) en orden",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Ammit",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "egipto_2",
+      "number": 8,
+      "realm_id": "egipto",
+      "title": "Necrópolis del eclipse",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad funeraria ficticia del eclipse",
+      "architecture": "Barrio de artesanos, calles de piedra, plazas de obeliscos, pórticos, recintos funerarios inventados y bancos de arena.",
+      "landmark": "Pilonos y obeliscos de ciudad funeraria ficticia",
+      "scenic_direction_en": "Sandstone funerary district, sculptors workshops, stone streets, obelisk plazas and monumental pylons under solar eclipse",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Mercado exterior",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Calle de escultores",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Plaza de obeliscos",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Galería de la Esfinge",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Recinto de sombra",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Salida iluminada",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Esfinge",
+        "source": "motivo egipcio de cuerpo leonino y cabeza humana, generalmente guardián",
+        "visual": "león enorme con rostro humano sereno y tocado de piedra",
+        "mechanic": "embestida frontal; rodear y romper protección"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Cazador de dunas",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Colmillo del delta",
+          "role": "frontal"
+        },
+        {
+          "name": "Guardia del eclipse",
+          "role": "defensa"
+        },
+        {
+          "name": "Serpiente de arena",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Abrir dos pasos sellados y recopilar señales temporales de eclipse.",
+      "optional_objective": "Rescatar un archivo en la calle de escultores.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Bloques de mampostería no monumentales y muros de relleno se rompen; monumentos identificatorios protegidos.",
+      "story_event": "Los pulsos coinciden con los nodos anteriores: el retorno está sincronizado.",
+      "radio": "Control: «La sombra cae en pulsos. Cruzá cuando se retire».",
+      "next_id": "egipto_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/egipto.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Abrir pasos (2)",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Registrar pulsos de eclipse",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Esfinge",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "egipto_3",
+      "number": 9,
+      "realm_id": "egipto",
+      "title": "Santuario de la serpiente",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad-templo y santuario de la serpiente",
+      "architecture": "Recintos de piedra, avenidas procesionales inventadas, escalinatas, casas de guardias, canales y grandes patios alrededor del santuario.",
+      "landmark": "Santuario monumental entre canales",
+      "scenic_direction_en": "Massive sandstone entrance, guard houses, processional avenue, water courts, firm islands and serpent sanctuary, eclipse clearing",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta procesional",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Barrio de guardias",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Terraza del Serpopardo",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Islas de piedra",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Patio de conductos",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Recinto de Apofis",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Serpopardo",
+        "source": "motivo artístico híbrido de felino y cuello serpentino, no personaje mítico con relato fijo",
+        "visual": "felino de cuello reptiliano largo, pelaje arena con manchas",
+        "mechanic": "latigazo de cuello; mantener distancia"
+      },
+      "main_boss": {
+        "name": "Apofis (Apep)",
+        "source": "serpiente del caos de la mitología egipcia",
+        "visual": "serpiente colosal negra con escamas reales, vientre ocre, ojos animales, un collar antiguo discreto",
+        "attack": "coil sweep, mordida en línea y ocultación en arena",
+        "counter": "cortar el paso entre islas y atacar cuello expuesto",
+        "concept_scale_m": 28
+      },
+      "troop_pool": [
+        {
+          "name": "Cazador de dunas",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Colmillo del delta",
+          "role": "frontal"
+        },
+        {
+          "name": "Guardia del eclipse",
+          "role": "defensa"
+        },
+        {
+          "name": "Serpiente de arena",
+          "role": "emboscada"
+        }
+      ],
+      "objective": "Mantener tres plataformas firmes, abrir el conducto y cerrar el nodo regional.",
+      "optional_objective": "Rescatar un registro del flujo en terraza alta.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "La serpiente rompe muros periféricos y pilares no críticos; pasarelas alternativas emergen por evento.",
+      "story_event": "Al vencer a Apofis el eclipse se rompe; los nodos responden de forma conjunta.",
+      "radio": "Control: «El eclipse se rompe. Todas las señales cambiaron».",
+      "next_id": "grecia_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/egipto.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Estabilizar plataformas (3)",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Abrir conducto e interrumpir nodo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Serpopardo",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Apofis (Apep)",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: Apofis alterna patios firmes y agua; anticipación en la superficie.",
+        "Fase 2: pasos secundarios cambian de estado, pilares D2 se rompen; tres plataformas seguras permanecen.",
+        "Fase 3: nodo expuesto, eclipse se disipa; ataque en ventanas del perfil y salida del santuario."
+      ]
+    },
+    {
+      "id": "grecia_1",
+      "number": 10,
+      "realm_id": "grecia",
+      "title": "Puerto de las estatuas",
+      "status": "design_proposal_not_implemented",
+      "district": "Puerto y ciudad de mármol",
+      "architecture": "Casas portuarias, almacenes, escalinatas, pórticos, estatuas ficticias, explanada marítima y grúas humanas.",
+      "landmark": "Estatuas colosales ficticias y pórticos del puerto",
+      "scenic_direction_en": "Mediterranean port warehouses, marble statues, stairs, colonnades, human freight cranes, sea and evening sun",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Muelle",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Mercado marítimo",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Calle de almacenes",
+          "kind": "objective",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Patio de grúas",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Terraza de estatuas",
+          "kind": "subboss",
+          "next": "b06",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b06",
+          "name": "Mirador superior",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Talos",
+        "source": "autómata de bronce del mito griego, deliberadamente reinterpretado aquí como gigante orgánico blindado",
+        "visual": "gigante de piel gris cálida cubierto de placas de bronce antiguas; carne visible en articulaciones",
+        "mechanic": "carrera de guardián, impacto; debilidad en tobillo"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Bruto de basalto",
+          "role": "frontal"
+        },
+        {
+          "name": "Sátiro del laberinto",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Serpiente de magma",
+          "role": "zona"
+        },
+        {
+          "name": "Alado de ceniza",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Restablecer dos grúas para mover suministros y habilitar ascenso.",
+      "optional_objective": "Recuperar carga de repuestos en un almacén.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Contenedores y fachadas de almacén dañadas; grúa controlada abre ruta, sin simulación estructural global.",
+      "story_event": "La coalición descubre diferencias entre cuerpos orgánicos y sus armaduras antiguas.",
+      "radio": "Leónidas: «No confundas esa piel bajo el bronce con una máquina».",
+      "next_id": "grecia_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/grecia.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Mover suministros",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Restablecer grúas (2)",
+          "beat_id": "b04",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b05",
+          "profile_name": "Talos",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "grecia_2",
+      "number": 11,
+      "realm_id": "grecia",
+      "title": "Fragua del laberinto",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad de talleres sobre la fragua",
+      "architecture": "Manzanas de canteras y talleres de mármol, puentes sobre roca volcánica, galerías subterráneas, hornos y plazas.",
+      "landmark": "Forja de piedra y puentes basálticos",
+      "scenic_direction_en": "Marble quarry settlement, volcanic forge workshops, basalt bridges, narrow underground galleries and lava-lit yards",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Cantera",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Calle de herreros",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Puente sobre magma",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Patio de la Hidra",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Galería de talleres",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Salida volcánica",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Hidra",
+        "source": "monstruo serpentino policéfalo griego",
+        "visual": "reptil de siete cabezas en esta versión; escamas verdosas y cuello ancho",
+        "mechanic": "cabezazos por turnos; priorizar cabeza marcada"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Bruto de basalto",
+          "role": "frontal"
+        },
+        {
+          "name": "Sátiro del laberinto",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Serpiente de magma",
+          "role": "zona"
+        },
+        {
+          "name": "Alado de ceniza",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Mantener una ruta de escape y abrir el paso de forja.",
+      "optional_objective": "Recuperar una herramienta de enfriamiento.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Puentes secundarios colapsan mediante evento avisado; puertas de talleres rompibles; ruta estable de respaldo.",
+      "story_event": "Los múltiples focos orgánicos del enemigo obligan a atacar ventanas y no solo fuerza bruta.",
+      "radio": "Control: «Identifica la abertura; no ataques a ciegas».",
+      "next_id": "grecia_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/grecia.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Validar ruta estable",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Abrir paso de la forja",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Hidra",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "grecia_3",
+      "number": 12,
+      "realm_id": "grecia",
+      "title": "Caldera de Tifón",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad alta y anfiteatro de Tifón",
+      "architecture": "Terrazas, viviendas de piedra, columnas, escalinatas, miradores y anfiteatro ficticio sobre una caldera.",
+      "landmark": "Anfiteatro ficticio sobre la caldera",
+      "scenic_direction_en": "Terraced stone hillside town, columned avenue, shelters, amphitheater overlooking volcanic caldera, ash and orange sky",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Bastión exterior",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Avenida alta",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Plaza de la Quimera",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Tres refugios de viento",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Anfiteatro",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Borde de Tifón",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Quimera",
+        "source": "híbrido leonino, caprino y serpentino de la iconografía griega",
+        "visual": "león de melena parda, cabeza de cabra sobre espalda, cola serpiente",
+        "mechanic": "carga y aliento caliente; evitar trayectoria"
+      },
+      "main_boss": {
+        "name": "Tifón",
+        "source": "gigante de tormenta representado en arte antiguo con rasgos serpentinos; algunas tradiciones lo asocian con volcanes",
+        "visual": "torso gigantesco muscular, alas oscuras, dos piernas serpentinas, cabello de tormenta",
+        "attack": "onda volcánica, ataques alternados de cola y aullido",
+        "counter": "usar plataformas elevadas y castigar pecho durante respiración",
+        "concept_scale_m": 12
+      },
+      "troop_pool": [
+        {
+          "name": "Bruto de basalto",
+          "role": "frontal"
+        },
+        {
+          "name": "Sátiro del laberinto",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Serpiente de magma",
+          "role": "zona"
+        },
+        {
+          "name": "Alado de ceniza",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Orientar tres refugios, liberar el anfiteatro y cortar el nodo de retorno.",
+      "optional_objective": "Recoger mapa volcánico de un mirador.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Ataques de Tifón rompen arcadas exteriores por fase; graderías seguras y salida de emergencia.",
+      "story_event": "La derrota de Tifón confirma que el terreno también responde al anclaje.",
+      "radio": "Tifón: «Vuestro hierro no comprende la tormenta».",
+      "next_id": "norte_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/grecia.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Orientar refugios (3)",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Aislar nodo volcánico",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Quimera",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Tifón",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: lectura de la tormenta en anfiteatro y zona de preparación.",
+        "Fase 2: Tifón rompe arcadas D2/D3 señaladas, cambiar de refugio entre ataques.",
+        "Fase 3: zona de lucha estable en caldera; castigar recuperación tras sus ataques y aislar nodo."
+      ]
+    },
+    {
+      "id": "norte_1",
+      "number": 13,
+      "realm_id": "norte",
+      "title": "Costa del fiordo",
+      "status": "design_proposal_not_implemented",
+      "district": "Puerto pesquero del fiordo",
+      "architecture": "Casas de madera y piedra, embarcaderos, barco encallado, almacenes, torres de señal y refugios térmicos.",
+      "landmark": "Barco encallado y torre de señal",
+      "scenic_direction_en": "Snowy fjord village, timber and stone homes, stranded longship, lookout beacon and frozen docks in blue dusk",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Refugio térmico",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Casas de ribera",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Muelle",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Barco encallado",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Depósito alto",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Salida del fiordo",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Fenrir",
+        "source": "lobo gigante vinculado al Ragnarök",
+        "visual": "lobo enorme gris oscuro, cadenas antiguas rotas en cuello",
+        "mechanic": "persecución y salto; dodge lateral y contraataque"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Jötunn menor",
+          "role": "frontal"
+        },
+        {
+          "name": "Draugr renacido",
+          "role": "presión"
+        },
+        {
+          "name": "Lobo del fiordo",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Brasa de Muspel",
+          "role": "zona"
+        }
+      ],
+      "objective": "Evacuar tres grupos y sostener corredor térmico durante la ventisca.",
+      "optional_objective": "Reactivar una baliza de calor.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Cobertizos vacíos rompen con impactos; muelle de evacuación y hogares ocupados protegidos.",
+      "story_event": "La misión prioriza salvar población antes que perseguir al soberano.",
+      "radio": "Ragnar: «Tenemos una ventana». Control: «Primero el rescate».",
+      "next_id": "norte_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/norte.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Evacuar grupos (3)",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Mantener corredor térmico operativo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Fenrir",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "norte_2",
+      "number": 14,
+      "realm_id": "norte",
+      "title": "Salón del hielo",
+      "status": "design_proposal_not_implemented",
+      "district": "Fortaleza y poblado helado",
+      "architecture": "Barrio de madera fortificado, salón de piedra, patios, pasarelas elevadas, pilares y puente de hielo.",
+      "landmark": "Gran salón de madera y piedra sobre garganta helada",
+      "scenic_direction_en": "Fortified timber settlement, stone mead hall, raised walkways, frozen ravine crossing and icy mountain silhouettes",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta fortificada",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Barrio de madera",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Salón de hielo",
+          "kind": "objective",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Patio de refugio",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Puente congelado",
+          "kind": "subboss",
+          "next": "b06",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b06",
+          "name": "Paso superior",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": [
+            "o02"
+          ]
+        }
+      ],
+      "subboss": {
+        "name": "Jörmungandr",
+        "source": "serpiente del mundo de mitología nórdica",
+        "visual": "serpiente marina azul gris, aletas pequeñas, cuerpo largo",
+        "mechanic": "barrido desde agua; marcar la cabeza al emerger"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Jötunn menor",
+          "role": "frontal"
+        },
+        {
+          "name": "Draugr renacido",
+          "role": "presión"
+        },
+        {
+          "name": "Lobo del fiordo",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Brasa de Muspel",
+          "role": "zona"
+        }
+      ],
+      "objective": "Defender dos refugios y habilitar el paso superior después de cruzar hielo estable.",
+      "optional_objective": "Guardar suministros térmicos de una casa vacía.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Hielo se fractura por paneles predefinidos, abriendo rutas o cerrando un tramo; paso estable alternativo.",
+      "story_event": "La vibración bajo el hielo anticipa la amenaza; se descubre un camino a la forja.",
+      "radio": "Control: «Hay movimiento debajo. Leé las grietas».",
+      "next_id": "norte_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/norte.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Defender refugios (2)",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Habilitar paso superior",
+          "beat_id": "b06",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b05",
+          "profile_name": "Jörmungandr",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "norte_3",
+      "number": 15,
+      "realm_id": "norte",
+      "title": "Forja de Muspel",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad de forjas de Muspel",
+      "architecture": "Aldea volcánica, talleres de piedra, almacenes, hornos antiguos y plataformas entre hielo y lava.",
+      "landmark": "Horno antiguo entre lava y hielo",
+      "scenic_direction_en": "Volcanic stone workshops, huge furnace, basalt causeways, glacial rock and glowing lava under a dark sky",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Barrio de talleres",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Puente térmico",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Grieta de Níðhöggr",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Patio de válvulas",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Plataforma de forja",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o03"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Plaza de Surtr",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Níðhöggr",
+        "source": "dragón/serpiente relacionado con raíces del árbol cósmico",
+        "visual": "dragón negro de piel rugosa y espinas, raíces entre dientes",
+        "mechanic": "garras y ataque de cola; usar cobertura"
+      },
+      "main_boss": {
+        "name": "Surtr",
+        "source": "gigante de fuego asociado al Ragnarök en la tradición nórdica",
+        "visual": "gigante de piel carbonizada de color carbón, fisuras cálidas orgánicas sobrenaturales, cabellera rojiza y espada de hierro; sin maquinaria",
+        "attack": "tajo ardiente, ondas bajas, impacto que enciende zonas",
+        "counter": "alternar alturas y castigar tras sobrecalentamiento sobrenatural",
+        "concept_scale_m": 11
+      },
+      "troop_pool": [
+        {
+          "name": "Jötunn menor",
+          "role": "frontal"
+        },
+        {
+          "name": "Draugr renacido",
+          "role": "presión"
+        },
+        {
+          "name": "Lobo del fiordo",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Brasa de Muspel",
+          "role": "zona"
+        }
+      ],
+      "objective": "Enfriar dos pasos, liberar las válvulas y cerrar el nodo de Muspel.",
+      "optional_objective": "Recuperar registro térmico del taller.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Muros de talleres se rompen; suelo de lava se activa por paneles avisados, no destrucción indiscriminada.",
+      "story_event": "Los supervivientes ofrecen una ruta hacia Monte Ōe.",
+      "radio": "Ragnar: «La memoria se lleva con nosotros».",
+      "next_id": "japon_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/norte.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Enfriar pasos (2)",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Activar válvulas",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o03",
+          "description": "Aislar nodo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Níðhöggr",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Surtr",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: combate en plaza de piedra con señales de calor.",
+        "Fase 2: Surtr rompe muros de talleres y activa paneles de lava avisados; válvulas mantienen paso frío.",
+        "Fase 3: ruta a la exposición del vínculo, atacar a Surtr en ventana de recuperación; retirar por puente estable."
+      ]
+    },
+    {
+      "id": "japon_1",
+      "number": 16,
+      "realm_id": "japon",
+      "title": "Bosque de los faroles",
+      "status": "design_proposal_not_implemented",
+      "district": "Poblado de montaña de Monte Ōe",
+      "architecture": "Casas de madera y yeso, almacenes, faroles, calles estrechas, puentes y puertas inspiradas en torii, con bosque alrededor.",
+      "landmark": "Puente de madera y portales de montaña",
+      "scenic_direction_en": "Japanese cedar forest market town, timber plaster dwellings, lanterns, canal bridge, forest gate, pale night fog",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Sendero de cedros",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Calle comercial",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Puente de canal",
+          "kind": "objective",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Callejón de faroles",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Patio de redes",
+          "kind": "subboss",
+          "next": "b06",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Puerta de montaña",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Tsuchigumo",
+        "source": "relatos y teatro sobre araña sobrenatural que arroja redes",
+        "visual": "araña orgánica de ocho patas, rostro enmascarado natural, abdomen de pelo",
+        "mechanic": "redes de control; cortar lazos y atacar flanco"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Aka Oni",
+          "role": "fuerza bruta"
+        },
+        {
+          "name": "Ao Oni",
+          "role": "duelista rápido"
+        },
+        {
+          "name": "Ki Oni",
+          "role": "rompe guardia"
+        },
+        {
+          "name": "Midori Oni",
+          "role": "emboscada"
+        },
+        {
+          "name": "Kuro Oni",
+          "role": "hostigamiento"
+        },
+        {
+          "name": "Tengu",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Liberar dos pasos de evacuación y cortar los nudos de red que bloquean la puerta.",
+      "optional_objective": "Registrar las cinco patrullas oni desde un puesto lateral.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Puertas/tabiques de almacenes y puentes secundarios rompibles; los santuarios reconocibles no son objetivos de destrucción.",
+      "story_event": "Las patrullas de cinco colores cumplen funciones diferentes; la red de Tsuchigumo vigila los caminos.",
+      "radio": "Musashi: «Misma bandera, distintas funciones».",
+      "next_id": "japon_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/japon.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Abrir paso de evacuación 1",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Cortar nudos y abrir paso de evacuación 2",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b05",
+          "profile_name": "Tsuchigumo",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "japon_2",
+      "number": 17,
+      "realm_id": "japon",
+      "title": "Fortaleza del brazo perdido",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad castillo del brazo perdido",
+      "architecture": "Comercios y viviendas, muros de castillo, patios, puente sobre garganta y torres, redes orgánicas.",
+      "landmark": "Castillo amurallado y gran puente de madera",
+      "scenic_direction_en": "Japanese castle town, tiled shops, residential lanes, gorge bridge, monumental castle wall and courtyard, rainy amber dusk",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Ciudad baja",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Puente de garganta",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Patio de Ibaraki",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Torre de vigilancia",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Galería del vínculo",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Puerta del castillo",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Ibaraki-dōji",
+        "source": "leyenda del oni que recupera un brazo amputado; vínculo con Shuten en relatos",
+        "visual": "oni azul gris alto, brazo asimétrico regenerado biológicamente, cicatrices y brazal manual",
+        "mechanic": "agarre y finta; esquivar el brazo grande y castigar hombro"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Aka Oni",
+          "role": "fuerza bruta"
+        },
+        {
+          "name": "Ao Oni",
+          "role": "duelista rápido"
+        },
+        {
+          "name": "Ki Oni",
+          "role": "rompe guardia"
+        },
+        {
+          "name": "Midori Oni",
+          "role": "emboscada"
+        },
+        {
+          "name": "Kuro Oni",
+          "role": "hostigamiento"
+        },
+        {
+          "name": "Tengu",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Separar a Ibaraki de su vínculo de regeneración y abrir la ciudadela.",
+      "optional_objective": "Encontrar registro de regeneración de una torre.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Redes y puertas de madera destruidas abren pasos; puente secundario cae con aviso y ruta de muralla permanece.",
+      "story_event": "La regeneración de su extremidad demuestra que el vínculo materializa de nuevo el cuerpo.",
+      "radio": "Ibaraki: «Lo que me arrancáis, lo recupero».",
+      "next_id": "japon_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/japon.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Separar vínculo de Ibaraki durante encuentro",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Abrir acceso ciudadela",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Ibaraki-dōji",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "japon_3",
+      "number": 18,
+      "realm_id": "japon",
+      "title": "Corte del Rey Oni",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudadela y corte del Rey Oni",
+      "architecture": "Calles de piedra, casas de guardias, escaleras, pasos de montaña, palacio excavado y patios de corte.",
+      "landmark": "Palacio montañoso y garganta monumental",
+      "scenic_direction_en": "Japanese mountain citadel, guard houses, stone stairs, winding gorge, huge palace court and tiled terraces, red dusk and mist",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Entrada de ciudadela",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Patios de guardia",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Garganta de Orochi",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Escalinata de los salones",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Patio del ancla",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Corte de Shuten",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Yamata-no-Orochi",
+        "source": "Kojiki: serpiente de ocho cabezas y ocho colas, mito independiente",
+        "visual": "serpiente enorme de ocho cabezas y ocho colas, escamas y vegetación natural",
+        "mechanic": "cabezazos por sectores; reaccionar a cabeza que se eleva"
+      },
+      "main_boss": {
+        "name": "Shuten-dōji",
+        "source": "ogro legendario del monte Ōe o Ibuki en distintas versiones",
+        "visual": "oni rojo gigantesco, cuernos naturales múltiples de diseño, colmillos, pelo negro, placas lamelares ancestrales y kanabō de hierro",
+        "attack": "golpe de garrote, oleada de escoltas y contraataque; cambio de postura",
+        "counter": "eliminar escoltas de apoyo y castigar cuando la maza queda clavada",
+        "concept_scale_m": 10
+      },
+      "troop_pool": [
+        {
+          "name": "Aka Oni",
+          "role": "fuerza bruta"
+        },
+        {
+          "name": "Ao Oni",
+          "role": "duelista rápido"
+        },
+        {
+          "name": "Ki Oni",
+          "role": "rompe guardia"
+        },
+        {
+          "name": "Midori Oni",
+          "role": "emboscada"
+        },
+        {
+          "name": "Kuro Oni",
+          "role": "hostigamiento"
+        },
+        {
+          "name": "Tengu",
+          "role": "aéreo"
+        }
+      ],
+      "objective": "Desactivar dos vínculos de la corte y recuperar el corredor de montaña.",
+      "optional_objective": "Asegurar un sendero de evacuación protegido.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Orochi rompe corredores periféricos por fases; Shuten derriba muros de patios evacuados. Conservar paso seguro.",
+      "story_event": "La caída de la corte permite aislar anclas sin arrasar la infraestructura humana.",
+      "radio": "Musashi: «Los caminos vuelven a quienes los recorren».",
+      "next_id": "india_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/japon.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Desactivar vínculo 1",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Desactivar vínculo 2 y recuperar corredor",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Yamata-no-Orochi",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Shuten-dōji",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: duelo con Shuten-dōji en corte exterior; leer alcance y postura.",
+        "Fase 2: muros de patios evacuados cambian a estado D2, salida lateral permanece.",
+        "Fase 3: vínculo restante aislado, combate final en patio central; reapertura de montaña."
+      ]
+    },
+    {
+      "id": "india_1",
+      "number": 19,
+      "realm_id": "india",
+      "title": "Bosque del monzón",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad ribereña bajo monzón",
+      "architecture": "Casas de piedra y ladrillo, calles elevadas, pasos cubiertos, puentes, mercados y campamento humano.",
+      "landmark": "Puente elevado y mercado de piedra",
+      "scenic_direction_en": "Monsoon forest settlement, regional stone masonry, covered markets, raised bridges, wet terraces, green rain haze",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Campamento humano",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Puente inundado",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Mercado cubierto",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Terraza de piedra",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Puesto de comunicaciones",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Camino de presa",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Mahishasura",
+        "source": "demonio búfalo de tradiciones de Durga",
+        "visual": "coloso búfalo-humanoide musculoso, grandes cuernos y maza antigua",
+        "mechanic": "carga de ariete; esquivar y atacar flanco"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Asura de barro",
+          "role": "frontal"
+        },
+        {
+          "name": "Nagá acechador",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Búfalo de la crecida",
+          "role": "embestida"
+        },
+        {
+          "name": "Eco escarlata",
+          "role": "presión"
+        }
+      ],
+      "objective": "Evacuar dos grupos y recuperar estación de comunicación durante las crecidas.",
+      "optional_objective": "Marcar un refugio secundario.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Toldos y techumbres vacías caen; agua por sectores predefinidos cambia rutas.",
+      "story_event": "El cauce cambia pero el punto de retorno permanece fijo; el equipo ubica la presa.",
+      "radio": "Arjuna: «El cauce cambia, pero la señal sigue fija».",
+      "next_id": "india_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/india.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Evacuar grupos (2)",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Recuperar estación",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Mahishasura",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "india_2",
+      "number": 20,
+      "realm_id": "india",
+      "title": "Compuertas del reino",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad de presas y talleres",
+      "architecture": "Casas de guardas, presa de piedra, estación industrial humana, puentes techados, canales y plazas.",
+      "landmark": "Presa monumental y dos compuertas",
+      "scenic_direction_en": "South Asian stone dam town with guard houses, water channels, covered bridges, huge gates and retro control station",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Barrio de guardas",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Compuerta A",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Patio de Raktabija",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Estación de control",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Compuerta B",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o03"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Paso de presa",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Raktabija",
+        "source": "relato del Devi Māhātmya: el demonio genera duplicados a partir de su sangre; aquí sin gore",
+        "visual": "gigante rojo oscuro de torso fibroso con pequeñas duplicaciones espectrales",
+        "mechanic": "genera copias no gráficas al recibir ataques; ejecutar tras debilitar núcleo"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Asura de barro",
+          "role": "frontal"
+        },
+        {
+          "name": "Nagá acechador",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Búfalo de la crecida",
+          "role": "embestida"
+        },
+        {
+          "name": "Eco escarlata",
+          "role": "presión"
+        }
+      ],
+      "objective": "Abrir compuertas en secuencia segura y evitar que los ecos ocupen el mecanismo.",
+      "optional_objective": "Recoger manual analógico de válvulas.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Paredes secundarias se rompen; compuertas cambian rutas por estados; no generar física de líquido compleja.",
+      "story_event": "Sus ecos revelan que el retorno depende del foco original y no de cada copia.",
+      "radio": "Control: «Localizá el original antes de atacar sus ecos».",
+      "next_id": "india_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/india.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Abrir compuerta A",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Contener ecos durante encuentro",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o03",
+          "description": "Abrir compuerta B",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Raktabija",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "india_3",
+      "number": 21,
+      "realm_id": "india",
+      "title": "Cámara de las aguas",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad subterránea de las aguas",
+      "architecture": "Cavernas con terrazas de piedra, habitaciones de mantenimiento, pasarelas, mercados evacuados y plataformas de cascada.",
+      "landmark": "Gran reservorio bajo terrazas excavadas",
+      "scenic_direction_en": "Immense subterranean water city, carved stone terraces, empty market, maintenance rooms, waterfalls and reservoir in blue light",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Acceso urbano",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Galería baja",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Estanque de Kaliya",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Cámara de caudal",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Ancla de aguas",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Recinto de Vritra",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Kaliya",
+        "source": "serpiente policéfala de relato tradicional independiente",
+        "visual": "naga orgánico de capuchas reptilianas, negro y verde",
+        "mechanic": "veneno ficticio y golpes alternos; usar cobertura"
+      },
+      "main_boss": {
+        "name": "Vritra",
+        "source": "serpiente/adversario del relato védico vinculado con aguas retenidas",
+        "visual": "dragón serpentino orgánico de escamas pizarra-verde, cuello ancho y espinas dorsales naturales",
+        "attack": "presión de agua, embestida y constricción",
+        "counter": "saltar la onda avisada y golpear la garganta en recuperación",
+        "concept_scale_m": 24
+      },
+      "troop_pool": [
+        {
+          "name": "Asura de barro",
+          "role": "frontal"
+        },
+        {
+          "name": "Nagá acechador",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Búfalo de la crecida",
+          "role": "embestida"
+        },
+        {
+          "name": "Eco escarlata",
+          "role": "presión"
+        }
+      ],
+      "objective": "Abrir conductos alternativos antes de cortar el nodo y restituir el agua.",
+      "optional_objective": "Preservar el paso a una habitación de mantenimiento.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Ruptura de pared no estructural abre desagüe; puentes secundarios cambian por evento.",
+      "story_event": "La red pierde estabilidad; se detecta la señal al otro lado del planeta.",
+      "radio": "Arjuna: «El río no te pertenece».",
+      "next_id": "americas_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/india.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Abrir conductos alternativos",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Aislar nodo",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Kaliya",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Vritra",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: Vritra ocupa canal principal; las corrientes anuncian peligro.",
+        "Fase 2: abrir conductos protege zonas transitables y cambia nivel de agua por sector, sin líquido simulado.",
+        "Fase 3: nodo accesible, ventanas de castigo en cámara central; restaurar caudal y salida."
+      ]
+    },
+    {
+      "id": "americas_1",
+      "number": 22,
+      "realm_id": "americas",
+      "title": "Calzadas del lago",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad lacustre mexica ficticia",
+      "architecture": "Calzadas, canales, barrios de casas y patios, mercados, puentes y templos escalonados ficticios; refugios humanos retroindustriales.",
+      "landmark": "Templo escalonado ficticio junto a calzadas",
+      "scenic_direction_en": "Fictional Mexica-inspired island market city, canals, ceremonial stepped platforms, causeways and plazas with misty lake",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Refugio insular",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Mercado lacustre",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Calzada norte",
+          "kind": "traversal",
+          "next": "b04",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Patio del agua",
+          "kind": "subboss",
+          "next": "b05",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Torre de comunicación",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Plaza insular",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Ahuízotl",
+        "source": "criatura acuática mexica; motivo registrado en códices y estudios",
+        "visual": "bestia acuática de hocico canino, cola prensil con mano, pelaje oscuro",
+        "mechanic": "agarra desde borde de agua; evitar zonas señaladas"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia lacustre",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Bestia espinosa",
+          "role": "frontal"
+        },
+        {
+          "name": "Murciélago de cenote",
+          "role": "aéreo"
+        },
+        {
+          "name": "Sierpe de andén",
+          "role": "control"
+        }
+      ],
+      "objective": "Restablecer comunicaciones y escoltar convoy por dos tramos protegidos de calzada.",
+      "optional_objective": "Recoger carta de rutas de una vivienda.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Empalizadas y viviendas evacuadas se rompen; puentes críticos quedan protegidos.",
+      "story_event": "Las comunidades aisladas se vuelven a comunicar.",
+      "radio": "Cuauhtémoc: «Lo primero es devolver a la gente su ruta».",
+      "next_id": "americas_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/americas.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Reconectar comunicaciones",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Escoltar convoy por dos tramos",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b04",
+          "profile_name": "Ahuízotl",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "americas_2",
+      "number": 23,
+      "realm_id": "americas",
+      "title": "Garganta de las terrazas",
+      "status": "design_proposal_not_implemented",
+      "district": "Ruta de ciudades y terrazas de montaña",
+      "architecture": "Dos sectores diferenciados, uno maya ficticio asociado a cenote y otro andino de terrazas y plazas de piedra; no mezclar estilos como si fueran uno. Conexión narrativa por corredor de tránsito de la coalición.",
+      "landmark": "Cenote y luego andenes, dos sectores distintos",
+      "scenic_direction_en": "Distinct Maya-inspired cenote precinct and Andean stone terraces, clearly fictional human transit connection, contrasting jungle and mountains; no cultural fusion",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puesto de tránsito",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Acceso maya ficticio",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Cenote de Camazotz",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Estación intermedia",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Barrio andino diferenciado",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Terraza alta",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Camazotz",
+        "source": "ser murciélago de la tradición k'iche' maya del Popol Vuh; evitar atribuir toda iconografía de murciélago a él",
+        "visual": "criatura murciélago orgánica gigante, membranas amplias y garras",
+        "mechanic": "picada nocturna; seguir sombra y castigar al aterrizar"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia lacustre",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Bestia espinosa",
+          "role": "frontal"
+        },
+        {
+          "name": "Murciélago de cenote",
+          "role": "aéreo"
+        },
+        {
+          "name": "Sierpe de andén",
+          "role": "control"
+        }
+      ],
+      "objective": "Liberar corredores entre el cenote y el puesto andino usando tránsito de la coalición.",
+      "optional_objective": "Recuperar los dos mapas locales sin mezclar sus culturas.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Pasarelas y muros no estructurales se derrumban, desbloqueando rutas de terraza; conservar puentes y monumentos principales.",
+      "story_event": "Las comunidades conocen rutas distintas; su cooperación permite alcanzar la isla primordial.",
+      "radio": "Pachacútec: «Cada valle conoce su camino».",
+      "next_id": "americas_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/americas.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Liberar salida de cenote",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Activar tránsito y liberar corredor andino",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Camazotz",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "americas_3",
+      "number": 24,
+      "realm_id": "americas",
+      "title": "Espalda del primordial",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad insular sobre el primordial",
+      "architecture": "Distrito de viviendas evacuadas, muelles, terrazas y ruinas asentadas sobre una isla orgánica ficticia, con crestas y puentes de piedra.",
+      "landmark": "Muelles y terrazas sobre isla orgánica",
+      "scenic_direction_en": "Evacuated Andean stone district, terraced docks on surreal organic rock island, ravine, large crest and ancient platform, stormy lake",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Muelle de andenes",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Calle de la isla",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Garganta de Amaru",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Cresta alta",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Nodo regional",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Plataforma de Cipactli",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Amaru",
+        "source": "serpiente vinculada a agua, fertilidad y rayo en tradiciones andinas; avatar hostil es ficción, no demonización de la figura",
+        "visual": "manifestación serpentina de escamas verdes y cresta aviar natural",
+        "mechanic": "onda y giro; saltar la onda y alcanzar el flanco"
+      },
+      "main_boss": {
+        "name": "Cipactli",
+        "source": "ser primordial de aspecto espinoso y cocodriliano en tradición mexica de creación",
+        "visual": "bestia colosal crocodiliana con espinas óseas, varias aberturas de mandíbula estilizadas sin gore, lomo rugoso y piel natural",
+        "attack": "barrido de cola, mordida y temblor de la isla",
+        "counter": "usar pasarelas altas; atacar ojos y mandíbula cuando queda expuesto",
+        "concept_scale_m": 26
+      },
+      "troop_pool": [
+        {
+          "name": "Guardia lacustre",
+          "role": "flanqueo"
+        },
+        {
+          "name": "Bestia espinosa",
+          "role": "frontal"
+        },
+        {
+          "name": "Murciélago de cenote",
+          "role": "aéreo"
+        },
+        {
+          "name": "Sierpe de andén",
+          "role": "control"
+        }
+      ],
+      "objective": "Asegurar dos amarres de retirada y cortar el último nodo regional.",
+      "optional_objective": "Guardar una caja de comunicación en refugio costero.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "La isla alterna estados de inclinación acotados; fachadas y pasarelas secundarias caen con aviso; congelar cuerpos físicos en plataformas críticas.",
+      "story_event": "Las señales convergen en Basán; el escuadrón completo queda disponible según el progreso canónico.",
+      "radio": "Control: «No habrá otra señal regional. El origen está en Basán».",
+      "next_id": "basan_1",
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/americas.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Asegurar amarres (2)",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Cerrar nodo regional",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Amaru",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Cipactli",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: Cipactli emerge junto a muelles y cresta; reconocer terreno vivo.",
+        "Fase 2: isla cambia en estados acotados, colapsos D3 avisados; amarres garantizan retirada.",
+        "Fase 3: combate en plataforma firme y exposición del nodo; salir hacia el corredor de la coalición."
+      ]
+    },
+    {
+      "id": "basan_1",
+      "number": 25,
+      "realm_id": "basan",
+      "title": "Meseta de Argob",
+      "status": "design_proposal_not_implemented",
+      "district": "Meseta urbana de Argob",
+      "architecture": "Ciudad-fortaleza de piedra oscura, viviendas fortificadas, patios, torres, murallas y vías de abastecimiento.",
+      "landmark": "Ciudad fortificada de basalto y torres de Argob",
+      "scenic_direction_en": "Basalt plateau fortress settlement, fortified homes, supply camp, shield bastion, huge towers and mountain ridge in gray dawn",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Campamento",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Barrio exterior",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Fortín de escudos",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b04",
+          "name": "Refugio",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b05",
+          "name": "Vía de abastecimiento",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Meseta alta",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Ahimán",
+        "source": "Números 13:22 descendiente de los anakim; alianza ficticia con Og",
+        "visual": "coloso robusto con escudo de hierro y casco antiguo bajo",
+        "mechanic": "bloquea paso y golpea frontalmente; flanquear"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia refaíta",
+          "role": "frontal"
+        },
+        {
+          "name": "Custodio del ancla",
+          "role": "soporte"
+        },
+        {
+          "name": "Bestia de Argob",
+          "role": "ruptura"
+        },
+        {
+          "name": "Remanente",
+          "role": "hostigamiento"
+        }
+      ],
+      "objective": "Abrir ruta de abastecimiento y poner a salvo dos grupos humanos.",
+      "optional_objective": "Recuperar baliza de refugiados.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Casamatas abandonadas y portones pueden romperse; mantener zona de reunión segura.",
+      "story_event": "El escuadrón confirma que no hay otra red exterior; se prepara el asalto final.",
+      "radio": "David: «Esta vez no voy solo».",
+      "next_id": "basan_2",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/basan.png",
+      "art_panel_top_to_bottom": 1,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Abrir ruta de abastecimiento",
+          "beat_id": "b03",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Liberar grupos (2) y llegar a reunión",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Ahimán",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "basan_2",
+      "number": 26,
+      "realm_id": "basan",
+      "title": "Las puertas de Basán",
+      "status": "design_proposal_not_implemented",
+      "district": "Ciudad amurallada y puertas de Basán",
+      "architecture": "Manzanas de viviendas fortificadas, patios, pasajes, torres monumentales y gran puerta; horizonte de Hermón.",
+      "landmark": "Torres de Basán y monumental puerta de roca",
+      "scenic_direction_en": "Deep dark basalt city streets, massive stone portals, courtyards, guard towers, abandoned houses and distant mount Hermon",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta exterior",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Patio de escudos vacío",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b03",
+          "name": "Bastiones de Sesai",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Galería de guardia",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o02"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Torre del paso",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "required_objective_complete",
+          "require_milestones": [
+            "o03"
+          ]
+        },
+        {
+          "id": "b06",
+          "name": "Puerta interior",
+          "kind": "exit",
+          "next": null,
+          "checkpoint_on_entry": false,
+          "gate": "subboss_defeated_and_all_required_objectives",
+          "require_milestones": []
+        }
+      ],
+      "subboss": {
+        "name": "Sesai",
+        "source": "Números 13:22 (Sheshai); alianza ficticia con Og",
+        "visual": "gigante alto y delgado, piel pálida, gran arco antiguo",
+        "mechanic": "disparos telegrafiados; usar columnas"
+      },
+      "main_boss": null,
+      "troop_pool": [
+        {
+          "name": "Guardia refaíta",
+          "role": "frontal"
+        },
+        {
+          "name": "Custodio del ancla",
+          "role": "soporte"
+        },
+        {
+          "name": "Bestia de Argob",
+          "role": "ruptura"
+        },
+        {
+          "name": "Remanente",
+          "role": "hostigamiento"
+        }
+      ],
+      "objective": "Asegurar tres posiciones de avance y abrir el acceso al trono.",
+      "optional_objective": "Recuperar informe de los bastiones.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Balcones vacíos y puertas se destruyen; muros de paso controlados; ruta principal siempre recuperable.",
+      "story_event": "La voz de Og llega por la red de anclas; el centro está detrás de la puerta.",
+      "radio": "Og: «Yo os vi cuando aún no podíais levantar una piedra».",
+      "next_id": "basan_3",
+      "time_target_min": [
+        12,
+        20
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/basan.png",
+      "art_panel_top_to_bottom": 2,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Asegurar posición 1",
+          "beat_id": "b02",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Asegurar posición 2",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o03",
+          "description": "Asegurar posición 3",
+          "beat_id": "b05",
+          "required": true
+        }
+      ],
+      "completion_event": "subboss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Sesai",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02"
+    },
+    {
+      "id": "basan_3",
+      "number": 27,
+      "realm_id": "basan",
+      "title": "Trono del último rey",
+      "status": "design_proposal_not_implemented",
+      "district": "Capital final de Basán y trono",
+      "architecture": "Capital de roca basáltica, avenida hacia gran salón, plazas monumentales, viviendas, arcos, columnas y terrazas del trono.",
+      "landmark": "Capital megalítica y trono del último rey",
+      "scenic_direction_en": "Massive black basalt capital, broad processional avenue, houses, huge pillars and terraces, anchor courtyards and empty megalithic royal hall, dramatic cold light",
+      "beats": [
+        {
+          "id": "b01",
+          "name": "Puerta interior",
+          "kind": "entry",
+          "next": "b02",
+          "checkpoint_on_entry": true,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b02",
+          "name": "Avenida de la capital",
+          "kind": "traversal",
+          "next": "b03",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b03",
+          "name": "Patio de Rafá",
+          "kind": "subboss",
+          "next": "b04",
+          "checkpoint_on_entry": true,
+          "gate": "subboss_defeated",
+          "require_milestones": []
+        },
+        {
+          "id": "b04",
+          "name": "Patios de los vínculos",
+          "kind": "traversal",
+          "next": "b05",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": [
+            "o01"
+          ]
+        },
+        {
+          "id": "b05",
+          "name": "Terraza del trono",
+          "kind": "objective",
+          "next": "b06",
+          "checkpoint_on_entry": false,
+          "gate": "reach_end",
+          "require_milestones": []
+        },
+        {
+          "id": "b06",
+          "name": "Salón de Og",
+          "kind": "main_boss",
+          "next": null,
+          "checkpoint_on_entry": true,
+          "gate": "main_boss_defeated_and_all_required_objectives",
+          "require_milestones": [
+            "o02"
+          ]
+        }
+      ],
+      "subboss": {
+        "name": "Rafá",
+        "source": "comandante original nombrado en alusión a los refaítas; no reconstrucción de un personaje textual",
+        "visual": "gigante de brazos simétricos, guardia real de Basán, maza tallada",
+        "mechanic": "círculos de impacto y ráfagas; salto y esquiva"
+      },
+      "main_boss": {
+        "name": "Og",
+        "source": "Deuteronomio 3:11: rey de Basán, último remanente de los refaítas en ese relato y referencia a lecho de hierro",
+        "visual": "gigante humanoide regio de escala abrumadora, rostro envejecido, pelo y barba grises, corona de hierro, armadura antigua no mecánica, capa vino y maza inspirada libremente en el lecho de hierro",
+        "attack": "fase I fuerza y ondas; II poder sobrenatural y escoltas; III resistencia desesperada, ancla expuesta",
+        "counter": "combinar tres roles, cerrar las anclas del trono y castigar ventanas justas",
+        "concept_scale_m": 18
+      },
+      "troop_pool": [
+        {
+          "name": "Guardia refaíta",
+          "role": "frontal"
+        },
+        {
+          "name": "Custodio del ancla",
+          "role": "soporte"
+        },
+        {
+          "name": "Bestia de Argob",
+          "role": "ruptura"
+        },
+        {
+          "name": "Remanente",
+          "role": "hostigamiento"
+        }
+      ],
+      "objective": "Romper tres vínculos de retorno durante el asalto y abrir la salida final.",
+      "optional_objective": "Recuperar un archivo de la coalición antes del trono.",
+      "optional_branch": "Microdesvío desde el segundo tramo al objetivo opcional y regreso al mismo tramo; nunca evita una puerta obligatoria.",
+      "destruction": "Og derriba fachadas evacuadas y columnas previstas; cada fase modifica coberturas y abre un tramo. Trono y anclas usan estados controlados; no destruir ruta de epílogo.",
+      "story_event": "Og cae, su cuerpo no regresa; epílogo de refugios reabiertos y reparación humana. No hay otro jefe.",
+      "radio": "Og: «No volveré al silencio». David: «No gobernarás a los vivos para escapar de él».",
+      "next_id": null,
+      "time_target_min": [
+        18,
+        28
+      ],
+      "scale": "Medir modelo real, colisión y cámara antes de fijar metros; todos los valores de blockout son propuestas.",
+      "art_sheet": "conceptos/campana_lineal/basan.png",
+      "art_panel_top_to_bottom": 3,
+      "milestones": [
+        {
+          "id": "o01",
+          "description": "Localizar tres vínculos y habilitar trono",
+          "beat_id": "b04",
+          "required": true
+        },
+        {
+          "id": "o02",
+          "description": "Romper tres vínculos durante las fases de Og",
+          "beat_id": "b06",
+          "required": true
+        }
+      ],
+      "completion_event": "boss_defeated_and_all_objectives_then_exit",
+      "encounters": [
+        {
+          "id": "subboss",
+          "beat_id": "b03",
+          "profile_name": "Rafá",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        },
+        {
+          "id": "sovereign",
+          "beat_id": "b06",
+          "profile_name": "Og",
+          "trigger": "enter_after_checkpoint",
+          "organic": true,
+          "required": true
+        }
+      ],
+      "optional_branch_beat_id": "b02",
+      "sovereign_phase_proposal": [
+        "Fase 1: ondas y fuerza física de Og, primer vínculo se expone; desplazamiento entre columnas.",
+        "Fase 2: poder de retorno y escoltas; segundo vínculo, fachadas D2/D3 controladas, corredor seguro permanece.",
+        "Fase 3: resistencia desesperada y tercer vínculo expuesto, no hay resurrección posterior; caída de Og y epílogo."
+      ]
+    }
+  ]
+}

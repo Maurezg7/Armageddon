@@ -10,6 +10,14 @@ func _ready() -> void:
 	_check(menu is Control and menu.get_script() != null, "interfaz principal compilada")
 	_check(LanSession.PORT > 1024 and LanSession.MAX_GUESTS == 3, "sala LAN con cuatro plazas")
 	_check(Soundscape.music_volume >= 0.0 and Soundscape.effects_volume >= 0.0, "ajustes de audio disponibles")
+	menu.call("_show_repertoire")
+	var repertoire := menu.get("_repertoire") as Repertoire
+	var units := repertoire.get("_units") as OptionButton
+	_check(units.item_count == 24, "repertorio de los 24 MECAS")
+	var selector := repertoire.get("_attacks") as ItemList
+	for index in units.item_count:
+		units.item_selected.emit(index)
+		_check(selector.item_count == 4, "artes de " + units.get_item_text(index))
 	menu.call("_show_options")
 	await get_tree().process_frame
 	_check(menu.get("_page").get_child_count() >= 12, "pantalla de opciones construida")

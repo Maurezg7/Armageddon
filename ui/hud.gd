@@ -24,10 +24,17 @@ var _title: Label
 var _subtitle: Label
 var _banner: VBoxContainer
 var _banner_tween: Tween
+var _portrait: TextureRect
+var _formation: Label
+var _pilot_id := ""
+var _formation_text := ""
+var _guardian: RealmGuardian
+const DAVID_PORTRAIT := preload("res://art/ui/archives89/david_head.png")
 
 
 func _ready() -> void:
 	_build_grace()
+	_build_pilot_plate()
 	_debug_label.hide()
 	var controls := get_node("ControlsLabel") as Label
 	controls.text = "WASD   Mover      /      Espacio   Saltar      /      Shift   Esquivar\nClic izq.   Combo      /      Clic der.   Lanzar      /      Esc   Pausa"
@@ -35,17 +42,18 @@ func _ready() -> void:
 	controls.add_theme_constant_override("outline_size",4)
 	_health_bar.add_theme_stylebox_override("background",Sortie._box(Color("#101d23e6"),Color("#34454a")))
 	_health_bar.add_theme_stylebox_override("fill",Sortie._box(Sortie.AMBER,Sortie.AMBER,0))
-	_health_bar.offset_top = -61
-	_health_bar.offset_bottom = -46
+	_health_bar.offset_top = -72
+	_health_bar.offset_bottom = -57
 	_health_label.add_theme_color_override("font_color",Sortie.IVORY)
 	_form_label = _label(16)
 	_form_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_form_label.offset_left = 32
-	_form_label.offset_top = -121
+	_form_label.offset_top = -155
 	_form_label.hide()
 	_build_boss()
 	_build_banner()
 	EventBus.player_health_changed.connect(_on_player_health_changed)
+	EventBus.enemy_spawned.connect(_watch_guardian)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.enemies_alive_changed.connect(_on_enemies_alive_changed)
 	EventBus.grace_changed.connect(_on_grace_changed)
@@ -61,6 +69,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(fighter):
+		_update_formation()
 		var tenth := ceili(fighter.form_left * 10.0)
 		var state := fighter.state_machine.current_state
 		var aerial: bool = state is AirState or (state is DisciplineState and (state as DisciplineState).aerial)
@@ -121,6 +130,8 @@ func _on_boss_health_changed(boss_name: String, current: float, max_value: float
 	_boss_bar.max_value = max_value
 	_boss_bar.value = current
 	_boss_label.text = boss_name
+	if is_instance_valid(_guardian) and _guardian.data.display_name == boss_name:
+		_boss_label.text += "   ·   FASE %d" % _guardian.phase
 	_boss_bar.visible = current > 0.0
 	_boss_label.visible = current > 0.0
 
@@ -133,6 +144,71 @@ func _on_enemies_alive_changed(count: int) -> void:
 func _on_enemy_died(_enemy: Node3D) -> void:
 	_kills += 1
 	_debug_dirty = true
+
+
+func _watch_guardian(enemy: Node3D) -> void:
+	if enemy is RealmGuardian:
+		_guardian = enemy as RealmGuardian
+		_guardian.phase_changed.connect(_show_guardian_phase.bind(_guardian))
+
+
+func _show_guardian_phase(phase: int, guardian: RealmGuardian) -> void:
+	if guardian == _guardian and _boss_label.visible:
+		_boss_label.text = "%s   ·   FASE %d" % [guardian.data.display_name, phase]
+
+
+func _build_pilot_plate() -> void:
+	var plate := Panel.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_theme_stylebox_override("panel", Sortie._box(Color("#1b1712e8"), Color("#86673e")))
+	add_child(plate)
+	move_child(plate, 0)
+	plate.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	plate.offset_left = 20
+	plate.offset_top = -127
+	plate.offset_right = 474
+	plate.offset_bottom = -12
+	_portrait = TextureRect.new()
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.position = Vector2(6, 20)
+	_portrait.size = Vector2(90, 88)
+	plate.add_child(_portrait)
+	_formation = _label(12, plate)
+	_formation.position = Vector2(100, 7)
+	_formation.size.x = 346
+	_formation.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	for control: Control in [_health_bar, _health_label, _grace_bar, _grace_label]:
+		control.offset_left = 120
+		control.offset_right = 456
+	_health_label.offset_top = -94
+	_grace_label.offset_top = -45
+	_grace_label.add_theme_font_size_override("font_size", 13)
+	_grace_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_grace_bar.offset_top = -24
+
+
+func _update_formation() -> void:
+	var id := "david" if fighter.mech.id == &"adan_david" else String(fighter.mech.id)
+	var formation := fighter.mech.title
+	if fighter.relay != null:
+		var team := fighter.relay.roster
+		if team == null or team.ids.is_empty():
+			return
+		id = team.ids[team.active]
+		var slots := PackedStringArray()
+		for i in team.ids.size():
+			var title := team.unit(i).title
+			slots.append("%d %s%s" % [i + 1, "▶ " if i == team.active else "", title])
+		formation = "  /  ".join(slots)
+	if id != _pilot_id:
+		_pilot_id = id
+		var path := "res://art/portraits/%s.png" % id
+		_portrait.texture = DAVID_PORTRAIT if id == "david" else (load(path) as Texture2D if ResourceLoader.exists(path) else null)
+	if formation != _formation_text:
+		_formation_text = formation
+		_formation.text = formation
 
 
 func _build_grace() -> void:

@@ -162,3 +162,15 @@ El [torso maestro de David](../../production/blender/reviews/david_torso/david_t
 El [maestro completo de David](../../production/blender/reviews/david_character/david_character.blend) suma 408 mallas y 530 682 triángulos evaluados. Se reproduce con [david_torso.py](../../tools/blender/david_torso.py) en modo `--assemble` y [david_components.py](../../tools/blender/david_components.py). La boleadora tiene su propio pivote y 18 piezas bajo una colección desmontable. Los renders y la [revisión de la etapa 4](../../production/blender/reviews/david_character/04_REVISION.md) documentan el acabado del maestro previo a la preparación de juego.
 
 La malla de juego de David se entrega en [david.glb](../../production/blender/reviews/david_game/david.glb), [david_boleadora.glb](../../production/blender/reviews/david_game/david_boleadora.glb) y la [fuente Blender con texturas empaquetadas](../../production/blender/reviews/david_game/david_game.blend). El [manifiesto](../../production/blender/reviews/david_game/manifest.json) registra 58 286 triángulos entre los dos archivos, 17 huesos, 30 clips, los ejes y el socket. El [script de preparación y horneado](../../tools/blender/david_game.py) mantiene los materiales PBR reproducibles.
+
+### Interfaz Archives ’89
+
+`art/ui/archives89/` contiene las tres capas visuales aportadas por el autor en `ARMAGEDDON_UI_CODEX.zip`: portada de Neo-Babylon, retrato RGBA de David e ilustración de Lanza de Belén. El repertorio reutiliza los retratos existentes para las artes sin ilustración propia. Las maquetas compuestas quedan como referencia de diseño.
+
+### Campaña urbana
+
+`docs/urban_campaign/concepts/` contiene las tres referencias aportadas por el autor para Neo-Babylon, Japón y Andes. Historia usa el concepto de Neo-Babylon en el briefing de Murallas de Gat. El blockout de Godot se construye proceduralmente en `ArchiveWorld`.
+
+### Neo-Babylon lineal
+
+`art/concepts/linear_campaign/neo_babylon.png` es la lámina de referencia aportada en el ZIP de campaña lineal. Su franja superior se usa en el briefing. La [fuente Blender](../../production/blender/models/escenarios/linear_hangar/neo_babylon_landmarks.blend) contiene el zigurát oriental y el portal de la terminal. Los GLB se reproducen con `/usr/bin/blender -b --factory-startup --python-exit-code 1 -P tools/blender/linear_hangar_kit.py`. Los volúmenes de gameplay se construyen en Godot.

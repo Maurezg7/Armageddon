@@ -427,12 +427,54 @@ func _hangar() -> void:
 			_shape(GLOW,face+Vector3(-.18,.29-r*.13,.12),Vector3(.5+r*.11,.043,.02),_g)
 
 
+## Blockout de Murallas de Gat dentro del perímetro del prototipo.
+func _gat_district() -> void:
+	var market := Vector3(0, 0, 14)
+	for side: float in [-1.0, 1.0]:
+		var stall := market + Vector3(side * 6, 0, 0)
+		for offset: float in [-1.4, 1.4]:
+			_column(stall + Vector3(0, 0, offset), 3.0, .12)
+		_box(stall + Vector3.UP * 3, Vector3(3.4, .18, 4), _a.darkened(.22))
+		_box(stall + Vector3.UP * .9, Vector3(1.6, .16, 3.1), _d)
+		var plaza := Vector3(side * 19, 0, 4)
+		_box(plaza + Vector3.DOWN * .06, Vector3(10, .14, 13), _l)
+		for z: float in [-2.0, 10.0]:
+			_column(Vector3(plaza.x + side * 3.8, 0, z), 5.5, .65)
+		# El canal conserva dos cruces laterales además del paso central.
+		_water(Vector3(side * 16, .018, -9), Vector3(12, .03, 3.2))
+		_box(Vector3(side * 16, .055, -9), Vector3(3.6, .16, 5.2), _l)
+	_box(Vector3(0, .035, -9), Vector3(8, .14, 5.5), _l)
+	_gate(Vector3(0, 0, -24), 13, 9)
+	_gat_roof_ramp()
+
+
+func _gat_roof_ramp() -> void:
+	# Subida al edificio oriental del mercado. No invade las plazas de combate.
+	var pitch := atan2(4.0, 9.0)
+	var center := Vector3(11, 1.85, 25)
+	var dimensions := Vector3(3.7, .26, sqrt(97.0))
+	var ramp := StaticBody3D.new()
+	ramp.name = "EastRoofRamp"
+	ramp.collision_layer = Layers.WORLD
+	ramp.collision_mask = 0
+	ramp.position = center
+	ramp.rotation.x = pitch
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	collision.shape = shape
+	ramp.add_child(collision)
+	add_child(ramp)
+	_box(center, dimensions, _l, Vector3(rad_to_deg(pitch), 0, 0))
+
+
 func _landmarks() -> void:
 	var mid := Vector3(0,0,-39)
 	match _index:
 		0:
 			_hangar()
 		1:
+			_gat_district()
 			for p in [Vector3(-23,0,-43),Vector3(21,0,-44),Vector3(0,0,-68)]:
 				_pyramid(p,6,32,3.7)
 			for side: float in [-1.,1.]:

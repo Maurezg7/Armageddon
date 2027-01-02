@@ -4,7 +4,7 @@
 [resource]
 script = ExtResource("base")
 id = "neo_babylon_2"
-briefing = "liberar tres posiciones de comunicación y derrotar a Sihón y Anac."
+briefing = "liberar tres posiciones de comunicación y derrotar a Anac."
 radio = "¿Viste eso? No está muerto.   /   Volvió a un punto. Necesitamos encontrarlo."
-tasks = PackedStringArray("Restablecé el enlace oeste", "Recuperá la torre de Sihón", "Liberá la antena de Anac")
-squads = PackedStringArray("neo_babylon_centinela_de_hierro,neo_babylon_rastreador_anacita", "neo_babylon_1_sihon", "neo_babylon_2_anac")
+tasks = PackedStringArray("Restablecé el enlace oeste", "Recuperá la torre del fortín", "Liberá la antena de Anac")
+squads = PackedStringArray("neo_babylon_centinela_de_hierro,neo_babylon_rastreador_anacita", "neo_babylon_refaita_de_bronce,neo_babylon_hondero_de_gat", "neo_babylon_2_anac")

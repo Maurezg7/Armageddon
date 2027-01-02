@@ -1,0 +1,12 @@
+# Criterios de aceptación
+- [ ] 27 IDs únicos, 9 reinos, 3 etapas cada uno, 27 subjefes distintos, 9 soberanos; Og es último.
+- [ ] 24 MECAS sin cambios de identidad, 38 tipos de tropas, escuadrón de máximo tres.
+- [ ] Ruta de cada misión conecta 6 zonas con salida, microdesvío vuelve al mismo tramo. Objetivo narrativo aparte del combate.
+- [ ] Casas y edificios regionales modelados, un hito identificable, un paisaje de horizonte, recorrido que pasa por la ciudad, no arena aislada.
+- [ ] Checkpoints entrada/subjefe y antes de jefe mayor si corresponde. Objetivos y encuentros válidos después de cargar partida y de cambiar personaje.
+- [ ] No softlocks por puertas, destrucción o navegación. Test de ruta con todos los estados, combate y rescate.
+- [ ] HUD legible 1280x720 / 1920x1080; centro libre, avisos, jefe/fase, vida/gracia, objetivo y relevos; texto editable.
+- [ ] Profile con datos, comparar baseline; verificar streaming, CPU/GPU, colisión y frame time.
+- [ ] Concept art validado por director de arte; no usar hoja generativa como blueprint; escala, anatomía y construcción se verifican antes del modelado.
+- [ ] Guardado anterior y Supervivencia intactos; confirmar regresión.
+- [ ] Diferenciar continuamente placeholder, blockout, arte aprobado, integración y nivel terminado.

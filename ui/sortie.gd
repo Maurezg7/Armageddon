@@ -209,6 +209,15 @@ func open() -> void:
 	index = mini(team.cleared,26)
 	var scene := BOOK.escenarios[index]
 	landscape.texture = artwork(index)
+	if scene.id == "neo_babylon_1":
+		var concept := load("res://art/concepts/linear_campaign/neo_babylon.png") as Texture2D
+		var banner := AtlasTexture.new()
+		banner.atlas = concept
+		banner.region = Rect2(Vector2.ZERO, Vector2(concept.get_width(), concept.get_height() / 3.0))
+		banner.filter_clip = true
+		landscape.texture = banner
+	if scene.id == "neo_babylon_2":
+		landscape.texture = preload("res://docs/urban_campaign/concepts/neo_babylon_ciudad.png")
 	location.text = "MISIÓN  %02d / 27     •     %s" % [index+1,BOOK.reinos[index / 3].title.get_slice(":",0).to_upper()]
 	mission.text = scene.title
 	var op := ArchiveStory.operation(index)

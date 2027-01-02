@@ -134,3 +134,15 @@ La [etapa 3 · torso de David](../../production/blender/reviews/david_torso/03_R
 La [etapa 4 de David](../../production/blender/reviews/david_character/04_REVISION.md) reúne el torso aprobado con casco, corona, brazos, piernas, capa y equipo. Blender 5.3.1 abrió el maestro y verificó su envolvente de 2,509 m y la suelta independiente de la boleadora. Quedan pendientes de aprobación la preparación de juego, la reducción a 30 000–60 000 triángulos y el GLB de la etapa 5.
 
 La [etapa 5 de David](../../production/blender/reviews/david_game/05_EXPORTACION.md) entregó el paquete para Godot. El personaje usa 56 898 triángulos y la boleadora independiente 1 388. Godot 4.8 importó ambos GLB, encontró 17 huesos y 30 clips, verificó los materiales horneados y comprobó que el socket sigue el ataque de la mano mientras el accesorio separado conserva su transformación. El rendimiento y las intersecciones de la capa durante una partida con el nuevo modelo siguen pendientes de evaluación visual en juego.
+
+### Portada, HUD y repertorio ilustrado
+
+El menú usa la portada de Neo-Babylon suministrada por el autor. Repertorio ofrece las artes de los 24 MECAS con teclas del InputMap y costes de Gracia de los recursos. El HUD incorpora una placa de piloto, indica el integrante activo del escuadrón y muestra la fase que informa el guardián. Queda pendiente ilustrar las demás artes y revisar las pantallas a 720p y 1080p.
+
+### Campaña urbana · piloto de Murallas de Gat
+
+El [paquete urbano del autor](../urban_campaign/README.md) queda como diseño de referencia. Neo-Babylon 02 incorpora un primer trazado jugable de mercado, plazas de los fortines, canal superficial con cruces, rampa a una azotea y puerta monumental. El briefing usa el concepto urbano del paquete. El piloto ocupa el perímetro de 64 m del prototipo y conserva la progresión por balizas de Historia y los encuentros de Sihón y Anac. Quedan pendientes las rutas con objetivos en orden libre, la destrucción D2/D3, el kit de Blender y la revisión humana de movilidad y cámara.
+
+### Campaña lineal · Neo-Babylon 01
+
+Historia abre ahora un Hangar de los supervivientes de seis tramos, con tres relés, dos grupos de técnicos, Sihón y una salida condicionada por los hitos. El patio opcional se abre rompiendo la chapa. Los checkpoints y el combate se verifican en la prueba de Historia. Gat conserva su trazado anterior y a Anac. El [registro del piloto](../linear_campaign/ESTADO_PILOTO.md) identifica las piezas provisionales, los límites de las pruebas y el trabajo pendiente.

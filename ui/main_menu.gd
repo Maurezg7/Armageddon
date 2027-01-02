@@ -9,7 +9,9 @@ const MUTED := Color("#a59b89")
 const RESOLUTIONS := [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
 var _page: VBoxContainer
 var _status: Label
-var _preview: Hangar
+var _illustration: TextureRect
+var _repertoire: Repertoire
+var _exit_dialog: ConfirmationDialog
 var _name: LineEdit
 var _address: LineEdit
 var _ready_button: Button
@@ -27,14 +29,14 @@ func _build() -> void:
 	backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(backdrop)
 	var image := TextureRect.new()
-	image.texture = load("res://art/concepts/frentes.png")
+	image.texture = preload("res://art/ui/archives89/main_menu_neo_babylon.png")
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	image.modulate = Color(0.42, 0.39, 0.34, 0.23)
+	image.modulate = Color(0.87, 0.82, 0.77, 1.0)
 	image.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(image)
 	var shade := ColorRect.new()
-	shade.color = Color("#100d0bd9")
+	shade.color = Color("#100d0b18")
 	shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(shade)
 	var margin := MarginContainer.new()
@@ -67,20 +69,30 @@ func _build() -> void:
 	inset.add_theme_constant_override("margin_top", 25)
 	inset.add_theme_constant_override("margin_bottom", 25)
 	left.add_child(inset)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	inset.add_child(scroll)
 	_page = VBoxContainer.new()
-	_page.add_theme_constant_override("separation", 12)
-	inset.add_child(_page)
-	var right := PanelContainer.new()
-	right.size_flags_horizontal = SIZE_EXPAND_FILL
-	right.size_flags_vertical = SIZE_EXPAND_FILL
-	right.add_theme_stylebox_override("panel", _box(Color("#12100d88"), EDGE, 1))
-	content.add_child(right)
-	_preview = Hangar.new()
-	_preview.custom_minimum_size = Vector2(520, 0)
-	right.add_child(_preview)
-	_preview.display(Arsenal.MECAS[0])
-	var footer := _label("ARCHIVES ’89    ·    TECNOARQUEOLOGÍA SAGRADA", 13, MUTED)
-	layout.add_child(footer)
+	_page.size_flags_horizontal = SIZE_EXPAND_FILL
+	_page.add_theme_constant_override("separation", 10)
+	scroll.add_child(_page)
+	var art_space := Control.new()
+	art_space.size_flags_horizontal = SIZE_EXPAND_FILL
+	content.add_child(art_space)
+	_illustration = TextureRect.new()
+	_illustration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_illustration.mouse_filter = MOUSE_FILTER_IGNORE
+	art_space.add_child(_illustration)
+	_illustration.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_exit_dialog = ConfirmationDialog.new()
+	_exit_dialog.title = "Salir de Armageddon"
+	_exit_dialog.dialog_text = "¿Querés cerrar el juego?"
+	_exit_dialog.ok_button_text = "Salir"
+	_exit_dialog.cancel_button_text = "Volver"
+	_exit_dialog.confirmed.connect(Soundscape.quit_game)
+	add_child(_exit_dialog)
 
 
 func _show_home() -> void:
@@ -88,13 +100,26 @@ func _show_home() -> void:
 	_page.add_child(_label("EL ÚLTIMO MECA", 31, BONE))
 	_page.add_child(_label("Una alianza frente a los Nephilim.\nElegí una ruta para comenzar.", 17, MUTED))
 	_spacer(10)
-	_add_card("JUGAR", "Campaña, simulador y supervivencia", _show_play, true)
+	_add_card("JUGAR", "Campaña, simulador y supervivencia", _show_play, true).grab_focus()
 	_add_card("MULTIPLAYER LAN", "Supervivencia en grupo · hasta 4 pilotos", _show_lan)
 	_add_card("OPCIONES", "Pantalla, sonido y controles", _show_options)
-	_add_card("SALIR", "Cerrar Armageddon", Soundscape.quit_game)
+	_add_card("REPERTORIO", "Consultar los ataques de los 24 MECAS", _show_repertoire)
+	_add_action("SALIR", func() -> void: _exit_dialog.popup_centered())
 	_status = _label("", 14, GOLD)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_page.add_child(_status)
+
+
+func _show_repertoire() -> void:
+	_clear_page()
+	_repertoire = Repertoire.new()
+	_page.add_child(_repertoire)
+	_repertoire.art_changed.connect(func(texture: Texture2D) -> void:
+		_illustration.texture = texture
+		_illustration.show()
+	)
+	_repertoire.build()
+	_add_action("VOLVER", _show_home)
 
 
 func _show_play() -> void:
@@ -122,38 +147,35 @@ func _open_survival() -> void:
 
 
 func _open_campaign_mode(mode: String) -> void:
-	var error := get_tree().change_scene_to_file("res://levels/campaign/campaign.tscn")
+	var host := (load("res://levels/campaign/campaign.tscn") as PackedScene).instantiate() as CampaignHost
+	host.entry_mode = mode
+	var error := get_tree().change_scene_to_node(host)
 	if error != OK:
-		_status.text = "No se pudo abrir la partida (%s)." % error_string(error)
-		return
-	await get_tree().process_frame
-	var host := get_tree().current_scene as CampaignHost
-	if host == null:
-		return
-	match mode:
-		"simulator": host.open_simulator()
-		"survival": host.open_survival()
+		host.free()
+		_page.add_child(_label("No se pudo abrir la partida.", 15, GOLD))
 
 
 func _show_options() -> void:
 	_clear_page()
 	_page.add_child(_label("OPCIONES", 28, BONE))
 	_page.add_child(_label("Los cambios se guardan al volver.", 15, MUTED))
+	_page.add_child(_label("Sonido", 18, GOLD))
 	_add_slider("Volumen general", Soundscape.volume, Soundscape.set_volume)
 	_add_slider("Música", Soundscape.music_volume, Soundscape.set_music_volume)
 	_add_slider("Efectos", Soundscape.effects_volume, Soundscape.set_effects_volume)
-	_add_slider("Sensibilidad del mouse", Soundscape.sensitivity, func(value: float) -> void: Soundscape.sensitivity = value, .0005, .006, .0001)
+	_page.add_child(_label("Gráficos", 18, GOLD))
 	_add_resolution()
 	_add_antialiasing()
 	_add_toggle("Pantalla completa", DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN, _set_fullscreen)
 	_add_toggle("Sincronización vertical", Soundscape.vsync, Soundscape.set_vsync)
+	_page.add_child(_label("Controles", 18, GOLD))
+	_add_slider("Sensibilidad del mouse", Soundscape.sensitivity, func(value: float) -> void: Soundscape.sensitivity = value, .0005, .006, .0001)
 	_add_toggle("Sacudida de cámara", Soundscape.shake, func(value: bool) -> void: Soundscape.shake = value)
 	_spacer(5)
 	_add_action("GUARDAR Y VOLVER", func() -> void:
 		Soundscape.save()
 		_show_home()
 	, true)
-	_add_action("CANCELAR", _show_home)
 	_add_status_if_needed()
 
 
@@ -324,6 +346,7 @@ func _spacer(height: int) -> void:
 
 
 func _clear_page() -> void:
+	_illustration.hide()
 	for child in _page.get_children():
 		_page.remove_child(child)
 		child.queue_free()

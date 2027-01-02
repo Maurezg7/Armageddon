@@ -4,9 +4,10 @@ extends Node
 const CAMPAIGN: CampaignData = preload("res://data/campaign/campaign.tres")
 var roster := ArchiveRoster.new()
 var campaign_team := ArchiveRoster.new()
-var story_path := "user://archives89_story.cfg"
+var story_path := ArchiveRoster.STORY_PATH
 var story: ArchiveStory
 var history_mode := false
+var entry_mode := "campaign"
 var _playing_story := false
 var desk: ArchiveDesk
 var sortie: Sortie
@@ -47,9 +48,12 @@ func _ready() -> void:
 	if persist_progress:
 		if interactive and "--disable-vsync" not in OS.get_cmdline_args():
 			Soundscape.set_vsync(Soundscape.vsync)
-		campaign_team.read(story_path)
+		campaign_team.read(story_path, true)
 	_build_interface()
 	_open_history()
+	match entry_mode:
+		"simulator": open_simulator()
+		"survival": open_survival.call_deferred()
 
 func _load_checkpoint() -> void:
 	if not persist_progress:
@@ -163,7 +167,7 @@ func start_chapter() -> void:
 		arena.remove_child(ruins)
 		ruins.free()
 	if _playing_story:
-		story = ArchiveStory.new()
+		story = LinearHangarStory.new() if drill_index == 0 else ArchiveStory.new()
 		story.prepare(campaign_team, arena, waves)
 		story.recorded.connect(_save_story)
 		story.completed.connect(_story_won)
@@ -229,7 +233,7 @@ func start_chapter() -> void:
 	_transitioning = false
 
 func _save_story() -> void:
-	if persist_progress and campaign_team.save(story_path) != OK:
+	if persist_progress and campaign_team.save(story_path, true) != OK:
 		_show_save_failure()
 
 

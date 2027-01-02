@@ -1,0 +1,7 @@
+# Precedencia y cambios
+- Este diseño de niveles reemplaza el reparto de encuentros y las rutas semiabiertas del paquete urbano anterior. No reemplaza los diseños de los 24 MECAS, nueve soberanos orgánicos, 27 subjefes y 38 tropas. Los 200 Vigilantes pertenecen al trasfondo, no al catálogo de jefes.
+- Prioridad: decisión explícita del usuario > este mapa lineal / JSON > documentos anteriores de historia y niveles. `canon/canon_original.json` y láminas de archivo se conservan como referencia de identidad; sus campos de descripción antigua de niveles no son rutas vigentes.
+- Un MECA humano activo de un escuadrón de hasta tres; nunca convertir enemigos en mecas, aunque usen armadura antigua. Conservar Ramsés robusto; David real del proyecto prevalece sobre hojas anteriores. Og de Basán último jefe; no crear décimo soberano.
+- Redistribución propuesta: Sihón al hangar; Anac a Gat; Anzû a la estepa; Ammit a canales; Talos al puerto; Fenrir al fiordo; Tsuchigumo al bosque; Mahishasura al monzón; Ahuízotl a calzadas; Amaru a isla primordial; Ahimán a Argob; Rafá al tramo previo a Og. El resto mantiene identidad; Camazotz queda en cenote, Ibaraki en fortaleza, Sesai en puertas.
+- Los diseños mitológicos son adaptaciones ficticias. No presentar su retorno como hecho histórico o religioso, ni fusionar culturas. Culto y arquitectura de ficción no equivalen a prácticas religiosas reales.
+- No se ha cambiado el repositorio Godot ni creado mallas definitivas. Las medidas y duraciones son objetivos de diseño, no resultados de pruebas.

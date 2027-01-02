@@ -24,7 +24,7 @@ func run() -> void:
 	for index in [0, 17, 26]:
 		host.campaign_team.cleared = index
 		host.campaign_team.stage = index
-		host.campaign_team.checkpoint = 0 if index == 0 else 2
+		host.campaign_team.checkpoint = 1 if index == 0 else 2
 		host.sortie.open()
 		host.sortie.start()
 		await get_tree().physics_frame

@@ -4,6 +4,7 @@ extends RefCounted
 const BOOK: Archives89 = preload("res://data/archives89/catalog.tres")
 const RULES: RelayRules = preload("res://data/archives89/relay_rules.tres")
 const PATH := "user://archives89.cfg"
+const STORY_PATH := "user://archives89_story.cfg"
 const SAVE_VERSION := 2
 # Adaptadores de entrenamiento en orden del manifiesto. No son los modelos definitivos.
 const FRAMES := [0, 11, 9, 3, 4, 5, 10, 8, 2, 5, 7, 1, 11, 7, 2, 3, 8, 9, 4, 6, 0, 1, 10, 6]
@@ -14,6 +15,8 @@ var checkpoint := 0
 var ids := PackedStringArray(["david"])
 var active := 0
 var rescued := false
+var hangar_door_broken := false
+var hangar_tools_recovered := false
 # Datos persistentes por ID, independientes de la posición en el escuadrón.
 var resources: Dictionary[String, Vector3] = {}
 var effects: Dictionary[String, Vector4] = {}
@@ -105,7 +108,7 @@ func definition(model: ArchiveUnit) -> MechaData:
 	return _frames[id]
 
 
-func read(path := PATH) -> void:
+func read(path := PATH, linear_story := false) -> void:
 	var cfg := ConfigFile.new()
 	var error := cfg.load(path)
 	if error != OK:
@@ -124,6 +127,11 @@ func read(path := PATH) -> void:
 	stage = saved_stage if saved_stage is int and can_enter(saved_stage) else -1
 	var point: Variant = cfg.get_value("sim", "checkpoint", 0)
 	checkpoint = point if stage >= 0 and point is int and point >= 0 and point < 3 else 0
+	if stage == 0 and linear_story:
+		if cfg.get_value("linear_hangar", "active", false) != true:
+			checkpoint = 0
+	hangar_door_broken = cfg.get_value("linear_hangar", "door", false) == true
+	hangar_tools_recovered = cfg.get_value("linear_hangar", "tools", false) == true
 	var saved_rescue: Variant = cfg.get_value("sim", "rescued", false)
 	rescued = saved_rescue is bool and saved_rescue
 	if stage >= 0:
@@ -156,7 +164,7 @@ func read(path := PATH) -> void:
 	select(PackedStringArray(["david"]))
 
 
-func save(path := PATH) -> Error:
+func save(path := PATH, linear_story := false) -> Error:
 	if path == _incompatible_path:
 		return ERR_FILE_UNRECOGNIZED
 	var cfg := ConfigFile.new()
@@ -169,6 +177,10 @@ func save(path := PATH) -> Error:
 	cfg.set_value("sim", "stage", stage)
 	cfg.set_value("sim", "checkpoint", checkpoint)
 	cfg.set_value("sim", "relay", relay_left)
+	if stage == 0 and linear_story:
+		cfg.set_value("linear_hangar", "active", true)
+		cfg.set_value("linear_hangar", "door", hangar_door_broken)
+		cfg.set_value("linear_hangar", "tools", hangar_tools_recovered)
 	for id in resources:
 		cfg.set_value("units", id, resources[id])
 		cfg.set_value("boosts", id, boosts.get(id, 0.0))

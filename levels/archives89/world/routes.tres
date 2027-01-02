@@ -17,9 +17,9 @@ signal_color = Color(0.4118, 1.0, 0.7647, 1)
 [sub_resource type="Resource" id="s1"]
 script = ExtResource("b")
 stage_id = &"neo_babylon_2"
-route = PackedVector2Array(-9, 22, -14, 7, 11, 1, -2, -15)
-cover = PackedVector3Array(-3, 2.2, 12, 17, 4, 14, -22, 6, 0, 20, 4, -7, -15, 3, -10)
-spans = PackedVector2Array(5, 6, 6, 6, 4, 6, 5, 8, 4, 7)
+route = PackedVector2Array(0, 25, -19, 4, 19, 4, 0, -17)
+cover = PackedVector3Array(-11, 5.6, 18, 11, 4, 17, -11, 5, 9, 11, 4, 9, -25, 7, 4, 25, 7, 4, -8, 5, -16, 8, 5, -16)
+spans = PackedVector2Array(6, 7, 7, 7, 6, 5, 7, 5, 4, 11, 4, 11, 5, 8, 5, 8)
 zenith = Color(0.3059, 0.2235, 0.251, 1)
 horizon = Color(0.9412, 0.6275, 0.4, 1)
 masonry = Color(0.5765, 0.4235, 0.3255, 1)

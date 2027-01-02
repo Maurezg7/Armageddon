@@ -210,7 +210,7 @@ func _spawn(id: String, offset: int) -> void:
 		boss = enemy
 		boss.phase_changed.connect(_phase)
 	elif enemy is Humbaba:
-		EventBus.banner_requested.emit(profile.display_name, op.tasks[point])
+		EventBus.banner_requested.emit(profile.display_name, _line)
 	Shockwave.spawn(waves.container, pos, 2.1, world.stage.signal_color)
 
 

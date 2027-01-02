@@ -1,0 +1,1134 @@
+{
+  "files": [
+    {
+      "path": "AGENTS_CAMPAIGN.md",
+      "bytes": 891,
+      "sha256": "82025fdfd3927813248aa6583d3d41e9eac430ab8d9268f2949cc13daed6ec7a"
+    },
+    {
+      "path": "PROMPT_CODEX.md",
+      "bytes": 1602,
+      "sha256": "7b20ae78d82186144fc38711cfe209899eb95d83cd4899e7827ad37516836d45"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1565,
+      "sha256": "b307b169a925471b4779c1b6d7dbef99873255b5f704e421cb7d5b4ff6b81f34"
+    },
+    {
+      "path": "canon/BESTIARIO.md",
+      "bytes": 1779,
+      "sha256": "0ac752d3b19f98a0717cdfe3439bed3aec3b5c9fad862499f65921dcc7e15615"
+    },
+    {
+      "path": "canon/CANON.md",
+      "bytes": 5022,
+      "sha256": "63c5c271b85fe28eaed9a32ffe206fa71fcaefd83aa1324469882a55565f2d5a"
+    },
+    {
+      "path": "canon/DIRECCION_ARTISTICA.md",
+      "bytes": 4259,
+      "sha256": "0c080191e921da431e868502d6b856e11c1ed324dfff8748c09c56ffb9f05d01"
+    },
+    {
+      "path": "canon/ESCUADRON_DE_TRES.md",
+      "bytes": 2381,
+      "sha256": "6b26f06e1ce2a825bfe7bed61d30116eb677c96966582290fe62a4e96c5cc82f"
+    },
+    {
+      "path": "canon/FUENTES.md",
+      "bytes": 4898,
+      "sha256": "3660de91cd6589bb9b076784ac5d2569c1cdc6f4095c9642ed4e3d2f32ce8bf0"
+    },
+    {
+      "path": "canon/MECAS_24.md",
+      "bytes": 13800,
+      "sha256": "203f474467f198aa78e5c923fd208d8d004f8f85f356fc97098355bc30b281d3"
+    },
+    {
+      "path": "canon/REFERENCIAS_PROFESIONALES.md",
+      "bytes": 4021,
+      "sha256": "f3510e556f0d64f3b449bbcabf10aefe8a5ba350e06ff5388fa4eae13d51dc7d"
+    },
+    {
+      "path": "canon/canon_original.json",
+      "bytes": 40566,
+      "sha256": "f5dd9f4cae1ccaa318c0997a0de007097f53ee51455c5a199d0ef498c2d4c323"
+    },
+    {
+      "path": "conceptos/INDICE.md",
+      "bytes": 2018,
+      "sha256": "9c198f537308c42a6facde4e1e44d77679b3d8f57ac9d68bdab7ba0bb67545e3"
+    },
+    {
+      "path": "conceptos/archivo_original/01_mecas_01-12.png",
+      "bytes": 2965633,
+      "sha256": "dafdca703e78dcd77ffd0d15a718904c751a75330e6f9ff85372586f1257cdff"
+    },
+    {
+      "path": "conceptos/archivo_original/02_mecas_13-24.png",
+      "bytes": 3114530,
+      "sha256": "307c1bdb56bb70488bec120cd55c0f30427e3be2d98e7d5a582902e9db421653"
+    },
+    {
+      "path": "conceptos/archivo_original/03_soberanos_organicos.png",
+      "bytes": 3370787,
+      "sha256": "03d7009aa315c5aa777ebf21f941185988218a7e43c8e5340991a2b21ec6879c"
+    },
+    {
+      "path": "conceptos/archivo_original/04_subjefes_reinos_01-03.png",
+      "bytes": 3304958,
+      "sha256": "b40b4a15dc984d848006f2d78c782149c0b015c8f67181d68c5631283a4a90d5"
+    },
+    {
+      "path": "conceptos/archivo_original/05_subjefes_reinos_04-06.png",
+      "bytes": 3343071,
+      "sha256": "a5bce9e51998429555561a78c5e8eb2ce056c86fb7d12c3c3009312765e8ce6b"
+    },
+    {
+      "path": "conceptos/archivo_original/06_subjefes_reinos_07-09.png",
+      "bytes": 3292949,
+      "sha256": "3fc983f0f77b412a205031616412d7453f1e2ea25c49d377b4d0028a1a3e4b12"
+    },
+    {
+      "path": "conceptos/archivo_original/07_corte_oni.png",
+      "bytes": 2703662,
+      "sha256": "66d74ed41b70d0c1ef355dd8bf4098980e6f7bcdb393b1dc91625e6e674012de"
+    },
+    {
+      "path": "conceptos/archivo_original/08_paisajes_nueve_reinos.png",
+      "bytes": 3534703,
+      "sha256": "e11c3e8c99911217b9989e6c19d32696b20510caefa72ab3028b49a840461114"
+    },
+    {
+      "path": "conceptos/archivo_original/09_tropas_reinos_01-04.png",
+      "bytes": 3122042,
+      "sha256": "7b20def4f7a3bdd282456af688b0211c818202a41c0fc57c1d13408c7d391188"
+    },
+    {
+      "path": "conceptos/archivo_original/10_tropas_norte_india_americas_basan.png",
+      "bytes": 3008946,
+      "sha256": "56dffba386e8f0747c03ca440ac9be5990e44b648e2a3968aacc5c3a5a7729dc"
+    },
+    {
+      "path": "conceptos/archivo_original/11_paisajes_niveles_01-09.png",
+      "bytes": 3558268,
+      "sha256": "26d48b4a577864816483de254781bb60ee36369b1ddcdaae07e6d8aaa9500561"
+    },
+    {
+      "path": "conceptos/archivo_original/12_paisajes_niveles_10-18.png",
+      "bytes": 3593573,
+      "sha256": "de853969769b76d60828336f015e4b7c96a457533439740204ac03f103e84f16"
+    },
+    {
+      "path": "conceptos/archivo_original/13_paisajes_niveles_19-27.png",
+      "bytes": 3783587,
+      "sha256": "746b5adbc9ea0c7530e791bb1c5669925ff97f698321795382c024688ceecc71"
+    },
+    {
+      "path": "conceptos/archivo_original/INDICE.md",
+      "bytes": 3231,
+      "sha256": "90fd7ad0dda77cfe22f05fd6b13a98a395428790e334afe32a84508735a20665"
+    },
+    {
+      "path": "conceptos/campana_lineal/americas.png",
+      "bytes": 3688341,
+      "sha256": "3292a2af4f498acc62bcc7b06c5866e8d971f2b17a77036c924477847fc8b9c2"
+    },
+    {
+      "path": "conceptos/campana_lineal/basan.png",
+      "bytes": 3274806,
+      "sha256": "8777e219669e45b4663843c13e9585caefef1e75bf9124e13717170d7221555e"
+    },
+    {
+      "path": "conceptos/campana_lineal/egipto.png",
+      "bytes": 3491913,
+      "sha256": "b98674a40eb38261c715fb83f1e2359d7b8f56bee8ba648602c92740e32211fa"
+    },
+    {
+      "path": "conceptos/campana_lineal/grecia.png",
+      "bytes": 3453713,
+      "sha256": "69fd2fa00c833457103d320296814c0874d2b4ebd6dae38befac23d83add8936"
+    },
+    {
+      "path": "conceptos/campana_lineal/india.png",
+      "bytes": 3525270,
+      "sha256": "5fce0cbceb25b20d71e2df90f7c315c700eeea9e5aefeb57dab05005a6fb72bf"
+    },
+    {
+      "path": "conceptos/campana_lineal/japon.png",
+      "bytes": 3932665,
+      "sha256": "b7ec53af2a87fa1338cc7c420786c4e7e216dd3019bb8c0c2c674fbfa31b42d2"
+    },
+    {
+      "path": "conceptos/campana_lineal/mesopotamia.png",
+      "bytes": 3607835,
+      "sha256": "dfd4e9b80d2e03c6f497f9f58bb3976a61694f32a229c58f104b1bf6866024a4"
+    },
+    {
+      "path": "conceptos/campana_lineal/neo_babylon.png",
+      "bytes": 3305919,
+      "sha256": "27294549c5959c828570477bf436061b6fbef723cba5180227daef87ba04155a"
+    },
+    {
+      "path": "conceptos/campana_lineal/norte.png",
+      "bytes": 3713474,
+      "sha256": "9a004ca6ce3a7859dedf6966f2715869b03718fde9dc07d7327b1ff2376a3a46"
+    },
+    {
+      "path": "conceptos/urbanos_previos/andes_ciudad_terrazas.png",
+      "bytes": 3595526,
+      "sha256": "45aa1b6b0618e3c5875fc5bf5797d7c6b8c2c93d5a85c9e84b7e32d0cbbec9c8"
+    },
+    {
+      "path": "conceptos/urbanos_previos/japon_ciudad_castillo.png",
+      "bytes": 3084232,
+      "sha256": "53abe4bb2a887a6b68ddb2428796061b3085b0f41b2a52f3a8ac9c77130fd4e4"
+    },
+    {
+      "path": "conceptos/urbanos_previos/neo_babylon_ciudad.png",
+      "bytes": 3304439,
+      "sha256": "8c60afa41c070088f3fbb36335df670ebc260aca4866ce7bbd64544606be3a86"
+    },
+    {
+      "path": "data/linear_campaign.json",
+      "bytes": 133185,
+      "sha256": "8dcde1380a1cdb7dd9c783c7fa2a7c61da9137bea469e86efbcd6cd40cb925e7"
+    },
+    {
+      "path": "docs/CANON_Y_CAMBIOS.md",
+      "bytes": 1572,
+      "sha256": "500e440e21e89a3f6fa324b659af01dd504c0f30b06d1bbadd74c691b94c6d3d"
+    },
+    {
+      "path": "docs/DESTRUCCION_Y_RENDIMIENTO.md",
+      "bytes": 2075,
+      "sha256": "adcc3e36589d891b24152da68de0788eef4005ad48123ec2d2f9971f34ec0b07"
+    },
+    {
+      "path": "docs/ESTADO_ENTREGA.md",
+      "bytes": 771,
+      "sha256": "c06ea2a8b6cf4fe82650efc012b1f7c6de08dbd59af4397f3c6bb0c53b906371"
+    },
+    {
+      "path": "docs/GUION_LINEAL.md",
+      "bytes": 5496,
+      "sha256": "2dfe67368102351b866c1ead0b914b082c3473a808d9402c7fbc52fc19ba23b3"
+    },
+    {
+      "path": "docs/INDICE_27_NIVELES.md",
+      "bytes": 3585,
+      "sha256": "2fd4f5bca2d628d40fc966aa849b7e394749a46addeee08cde95251acbbb4321"
+    },
+    {
+      "path": "docs/INTEGRACION_GODOT.md",
+      "bytes": 2962,
+      "sha256": "f3c65298b0a69f8ae13b1a5eadeb21cb31a6f9ffcedcdde0c1308465611e5066"
+    },
+    {
+      "path": "docs/LINEALIDAD_Y_RITMO.md",
+      "bytes": 2631,
+      "sha256": "65effb6ae6fca75a67d99a84d28d042228f6f8b8ccb8370a9ffca66756ef3a4b"
+    },
+    {
+      "path": "docs/QA.md",
+      "bytes": 1314,
+      "sha256": "7f87b9674edd7ed38a6d34b1d2fcfaba76ff6e357b036ebbb5df61a01fd7a1e2"
+    },
+    {
+      "path": "kits/americas.md",
+      "bytes": 2196,
+      "sha256": "9ccf8f44be5ce676fa4041f8a03df9f87c17a77d6baca21521f4a6d618a6457a"
+    },
+    {
+      "path": "kits/basan.md",
+      "bytes": 2089,
+      "sha256": "cf640592020049423b2a7763f604731e63cb0cc4a01080d2b099b58d063c0381"
+    },
+    {
+      "path": "kits/egipto.md",
+      "bytes": 2084,
+      "sha256": "a712aa2e9da05e6ab84bbeb2a4fa44aa3c0f0300b69bed3eee2cd9f15aa6ebf7"
+    },
+    {
+      "path": "kits/grecia.md",
+      "bytes": 2070,
+      "sha256": "ab6ed103d5af8d01937e766a49eaef385cfdc6781c9b7607f42c8a25afa3f285"
+    },
+    {
+      "path": "kits/india.md",
+      "bytes": 2080,
+      "sha256": "e101fd0cc1eeb0cc2069b7cd386d0a217e7118001b256706ae9f8f3c6c72d725"
+    },
+    {
+      "path": "kits/japon.md",
+      "bytes": 2061,
+      "sha256": "a931f7d9cdcc7c7b0ee1562bb7210585a90f1ad0bac7d20a296729d19fd9f3dd"
+    },
+    {
+      "path": "kits/mesopotamia.md",
+      "bytes": 2086,
+      "sha256": "ea86ea3b9b18f39c3d5176cacebef531035f22d128e828515b19d98841c8df87"
+    },
+    {
+      "path": "kits/neo_babylon.md",
+      "bytes": 2127,
+      "sha256": "52db436c310416b8112c51df0846754f72d8221069936c3e6fa21aea93671283"
+    },
+    {
+      "path": "kits/norte.md",
+      "bytes": 2045,
+      "sha256": "7ee2a09d61a2dd925878acdcdfacdbcedc77cf0c65e5a30700bd7b4414931dea"
+    },
+    {
+      "path": "niveles/americas/americas_1.md",
+      "bytes": 3334,
+      "sha256": "403d2759b64df897fdb649d3b27f7e705d57d3365e2398db94e7618446209a43"
+    },
+    {
+      "path": "niveles/americas/americas_2.md",
+      "bytes": 3604,
+      "sha256": "ef57d0818e9c37c6df82f681e66ea373ae8666ad672f3609c138ccdcae892681"
+    },
+    {
+      "path": "niveles/americas/americas_3.md",
+      "bytes": 4169,
+      "sha256": "6a3a31eb6d5474ec432c51f419aeccb275ad9333bc888ba418e517766adbd6fb"
+    },
+    {
+      "path": "niveles/basan/basan_1.md",
+      "bytes": 3226,
+      "sha256": "9fcc5f71428fb6ad6e95810a49f8b9d97c24f3421a02d4cc5ca46842ce4048b6"
+    },
+    {
+      "path": "niveles/basan/basan_2.md",
+      "bytes": 3365,
+      "sha256": "12e184f8b415d2599712fc456f117a95b6a871ebd76fed9d9106d69c27d71ab0"
+    },
+    {
+      "path": "niveles/basan/basan_3.md",
+      "bytes": 4427,
+      "sha256": "f87aa6e4c27aa0ee4b10f7cbc478f30825db5f36ec1048e4d18a6626ea9d15c2"
+    },
+    {
+      "path": "niveles/egipto/egipto_1.md",
+      "bytes": 3337,
+      "sha256": "f3ce9d382dfe703bb3f382c6f82c7c685ba5fa30a77991dc73d3633041fc1ecc"
+    },
+    {
+      "path": "niveles/egipto/egipto_2.md",
+      "bytes": 3398,
+      "sha256": "40d04c1e7c1fb45f0218799375e6c696a30ec4417f6ee54cddbdc72dd49603a2"
+    },
+    {
+      "path": "niveles/egipto/egipto_3.md",
+      "bytes": 4130,
+      "sha256": "3370f513cbd44e5a4f8b64d660403dbfd3e77ecfa948f71f28af51e2509de00f"
+    },
+    {
+      "path": "niveles/grecia/grecia_1.md",
+      "bytes": 3373,
+      "sha256": "aafd7a1d57acf67bd8ead5ac45f6c376d64d6ac8d8e25a224efb45073772a1d5"
+    },
+    {
+      "path": "niveles/grecia/grecia_2.md",
+      "bytes": 3340,
+      "sha256": "89ee212bea755d9251a9cfcf2854124fe52ff36a915ad70453fec73003b23cad"
+    },
+    {
+      "path": "niveles/grecia/grecia_3.md",
+      "bytes": 3952,
+      "sha256": "d13609f9e2647b377cd8a2cd5012a01ebd2f91fabe47547679571a47b4c1c66c"
+    },
+    {
+      "path": "niveles/india/india_1.md",
+      "bytes": 3297,
+      "sha256": "ead16167027eb1c397828afe0b9a408829c7e4424be5b8f73efe0f7795aaa7ee"
+    },
+    {
+      "path": "niveles/india/india_2.md",
+      "bytes": 3394,
+      "sha256": "6abe29d53cfa1d54c9e3d6738c0473c5a7a8c7efa2c5c87852730166aca4fa8e"
+    },
+    {
+      "path": "niveles/india/india_3.md",
+      "bytes": 3953,
+      "sha256": "b967eb70018ca420943fd0b2e288f88c50caa6cee3c6c27e36b38fa33557f84a"
+    },
+    {
+      "path": "niveles/japon/japon_1.md",
+      "bytes": 3475,
+      "sha256": "47c2dcb1660bdf6b9f2f220fb73eabbc4262352c8434d1d5524d676a4e1543d4"
+    },
+    {
+      "path": "niveles/japon/japon_2.md",
+      "bytes": 3466,
+      "sha256": "48fc6574b7449b39a57bf8ef8d354a091de8bfbfe01d05a1b07178ee6ccd4e38"
+    },
+    {
+      "path": "niveles/japon/japon_3.md",
+      "bytes": 4185,
+      "sha256": "085f8a8532a8b9bf2f19c363429facb9a1d0742c434db83f75d093a613bfcfa6"
+    },
+    {
+      "path": "niveles/mesopotamia/mesopotamia_1.md",
+      "bytes": 3395,
+      "sha256": "e67774888c4bb121f820781ad235de909a1121baeb5d79f95751e52f46f8eaf0"
+    },
+    {
+      "path": "niveles/mesopotamia/mesopotamia_2.md",
+      "bytes": 3362,
+      "sha256": "bd55477d43006d39c4f01a3d3357f497b6ff9d4bc1ee515138a4ad92a06cce80"
+    },
+    {
+      "path": "niveles/mesopotamia/mesopotamia_3.md",
+      "bytes": 4023,
+      "sha256": "b19de5c012034d2e9cc97bd6abc6d849c09b11279e9da331cc2022fc42c07aa6"
+    },
+    {
+      "path": "niveles/neo_babylon/neo_babylon_1.md",
+      "bytes": 3475,
+      "sha256": "69986cbc5dcf53e3a82d32977ecde48a28f37ad62cbbbdb8b328ed01120297c3"
+    },
+    {
+      "path": "niveles/neo_babylon/neo_babylon_2.md",
+      "bytes": 3432,
+      "sha256": "3c14f4982ecd5ee08fc2ef602bd6fcd9adc3f92311cb4e44fca1bf6b1129e714"
+    },
+    {
+      "path": "niveles/neo_babylon/neo_babylon_3.md",
+      "bytes": 4255,
+      "sha256": "71310c1b2df47252a24d4108ab47bf8b42fe2b730352affd1645254f3a9dd7c8"
+    },
+    {
+      "path": "niveles/norte/norte_1.md",
+      "bytes": 3234,
+      "sha256": "379ce836d42d184ba37e95ae65a2e4f7ba3cd8460bf3e9872ccf69ab751646aa"
+    },
+    {
+      "path": "niveles/norte/norte_2.md",
+      "bytes": 3329,
+      "sha256": "2e565ab261b6fc5c16691f9e6f31dc6cb50be5d6890b36475e538d5c2bfa586e"
+    },
+    {
+      "path": "niveles/norte/norte_3.md",
+      "bytes": 4037,
+      "sha256": "d1f81b516e4ba6d13dbe03e150b0a3b2ebddc3cb7a1fefed39c493fe8871044d"
+    },
+    {
+      "path": "prompts/jefes/americas_cipactli.md",
+      "bytes": 1675,
+      "sha256": "41081085a3df27e44a062b31b95a753a10651a87369dff3fe748c7aa43c4ab25"
+    },
+    {
+      "path": "prompts/jefes/basan_og.md",
+      "bytes": 1865,
+      "sha256": "17bafa5d8927e38cfb2d2d6ae0296b02adc7ea107b41b9857f8789056f34bc98"
+    },
+    {
+      "path": "prompts/jefes/egipto_apofis_apep.md",
+      "bytes": 1596,
+      "sha256": "5c06e16ed70bbe2e07fb8aedba6efa5dde9aad1b5c3e15ef9b027705fb16031c"
+    },
+    {
+      "path": "prompts/jefes/grecia_tifon.md",
+      "bytes": 1652,
+      "sha256": "c4795fdef0e308a89c07c664db972cae460c73282eb3b458b0ab79d2468aac74"
+    },
+    {
+      "path": "prompts/jefes/india_vritra.md",
+      "bytes": 1613,
+      "sha256": "5f9766bf53ed8493e6c3b6db8bae295c45ef35847c9d8164c11facfbcef6008d"
+    },
+    {
+      "path": "prompts/jefes/japon_shuten_doji.md",
+      "bytes": 1679,
+      "sha256": "19d2b76e0433c335b38dfe44ab89a9aa9e75b5b0ce2b862b4e56be6a2530d838"
+    },
+    {
+      "path": "prompts/jefes/mesopotamia_pazuzu.md",
+      "bytes": 1631,
+      "sha256": "c3a2a92e976b07456af617b427476646489b82267e6ae5505c94744035193dce"
+    },
+    {
+      "path": "prompts/jefes/neo_babylon_goliat.md",
+      "bytes": 1605,
+      "sha256": "7f88ca2abe1719844b1026138d19c29656e72dae9b41df207597425f7d2adad9"
+    },
+    {
+      "path": "prompts/jefes/norte_surtr.md",
+      "bytes": 1642,
+      "sha256": "8cff8ea723c59399f77ed9b5a25f560511fbeae8575ae15475a0b40fc009c2dc"
+    },
+    {
+      "path": "prompts/mecas/arjuna.md",
+      "bytes": 1549,
+      "sha256": "6570d004dbdbfc2ea55b3add6fe618a697cc7b564153c6cfb5ad48e97b7b72bf"
+    },
+    {
+      "path": "prompts/mecas/cuauhtemoc.md",
+      "bytes": 1548,
+      "sha256": "912691ef9f231589546388d2da37b7e50495a9f59e35f0b4ed0eae6e68efe1da"
+    },
+    {
+      "path": "prompts/mecas/cuchulainn.md",
+      "bytes": 1535,
+      "sha256": "4cf24a5aa84efe192fd1454c8b2d95910c9c0c59c36d59bde889e0d7d7098840"
+    },
+    {
+      "path": "prompts/mecas/david.md",
+      "bytes": 1575,
+      "sha256": "f5c5bf4143fbc4c739789611516bb1a99434b9a904b6f3d6364420e18e7e4a6c"
+    },
+    {
+      "path": "prompts/mecas/el_cid.md",
+      "bytes": 1518,
+      "sha256": "e2dbb8a00c51231d8595108e1632401a4ba25dcce269c4677c7eefbb355e4651"
+    },
+    {
+      "path": "prompts/mecas/escipion.md",
+      "bytes": 1503,
+      "sha256": "0f9b68467fe9d6c5bc2842c1510a98e47c0792875114dae7d8bc4fb4e5a435a8"
+    },
+    {
+      "path": "prompts/mecas/gilgamesh.md",
+      "bytes": 1534,
+      "sha256": "9cdd6c354a707fe11003676b364b585644dda8b02e1ba0eb373d11d52800156d"
+    },
+    {
+      "path": "prompts/mecas/ilya_muromets.md",
+      "bytes": 1517,
+      "sha256": "31ec54e358444a62ceebebec1bd0d008b49480c8a87b2ae59853edecb7aa16e6"
+    },
+    {
+      "path": "prompts/mecas/juana_de_arco.md",
+      "bytes": 1538,
+      "sha256": "2d08df8baf3fbbf8786aa44de2f6e12aa223e72213a10e9843b56723f6a24561"
+    },
+    {
+      "path": "prompts/mecas/lapu_lapu.md",
+      "bytes": 1501,
+      "sha256": "2f79b8d14b2a54659c6313ddf5eff2e01e62670cadc3e8ee1aa0abb73f82995c"
+    },
+    {
+      "path": "prompts/mecas/leonidas.md",
+      "bytes": 1525,
+      "sha256": "5e60665b996abe4c6402e56573ff09e7ea9722d0346454406016aa0c28364433"
+    },
+    {
+      "path": "prompts/mecas/merlin.md",
+      "bytes": 1563,
+      "sha256": "14af250f405d9be5b2d6eb498d4a74c0c94262318f0cd19cea155751f471fd65"
+    },
+    {
+      "path": "prompts/mecas/musashi.md",
+      "bytes": 1541,
+      "sha256": "89984071bd75df955a8e13ec71cb498a889aba0940fd3126fae7ac1d5a2c6611"
+    },
+    {
+      "path": "prompts/mecas/nzinga.md",
+      "bytes": 1535,
+      "sha256": "db34c0f426fd31276ccea7aefecab4c3b3a163055dd54bca4650f1d862a5908c"
+    },
+    {
+      "path": "prompts/mecas/pachacutec.md",
+      "bytes": 1520,
+      "sha256": "9a9fe6ee1cb971995c90e79922d51b8bc32c848455d6b1fa2bd29660e1d3c5ee"
+    },
+    {
+      "path": "prompts/mecas/ragnar.md",
+      "bytes": 1544,
+      "sha256": "1308cdb4fbb046b00bca8eae94c972a1b259f0e20b80a4754f46925fa640321c"
+    },
+    {
+      "path": "prompts/mecas/ramses.md",
+      "bytes": 1680,
+      "sha256": "a7250c615c1d46d287869874578ab06f325682fd5dd22293e1e17f9d9c73e8ef"
+    },
+    {
+      "path": "prompts/mecas/rostam.md",
+      "bytes": 1509,
+      "sha256": "af601569d30b5d4db7e3a7adc42627fa07195fa0cc1a2f80b7e7581152c520b0"
+    },
+    {
+      "path": "prompts/mecas/san_martin.md",
+      "bytes": 1561,
+      "sha256": "38ec3db5dd23f31531684a7dacb12dece32f767b836e0e8a722353af7972bc6c"
+    },
+    {
+      "path": "prompts/mecas/sun_wukong.md",
+      "bytes": 1542,
+      "sha256": "a37ad374da938e810bea16078c9139b9be42e34cbc999a84d78392b545a40de4"
+    },
+    {
+      "path": "prompts/mecas/sundiata.md",
+      "bytes": 1500,
+      "sha256": "ed7e476208810487401e40baf068ad57e4837287f9c2834e975ff6e04ad752c0"
+    },
+    {
+      "path": "prompts/mecas/taytu.md",
+      "bytes": 1529,
+      "sha256": "558cdaf15ec08ed237b668f9b23c74256bbc1ff045deaa3e271a18f628aa45ec"
+    },
+    {
+      "path": "prompts/mecas/yi_sun_sin.md",
+      "bytes": 1552,
+      "sha256": "693d2b2278576c9bbf67f524d31055d539dd4bfd6342c3ab70686c90a093ae86"
+    },
+    {
+      "path": "prompts/mecas/zumbi.md",
+      "bytes": 1499,
+      "sha256": "0487429bd5d11657cafc8950e4b67626b18f03554069607b47065995c48e62bb"
+    },
+    {
+      "path": "prompts/paisajes/americas_1.md",
+      "bytes": 1653,
+      "sha256": "52a0b6fbc106dfaf9656c95d0de858486ec8c555b8eccaf623c550e49e7b971f"
+    },
+    {
+      "path": "prompts/paisajes/americas_2.md",
+      "bytes": 1702,
+      "sha256": "ac830a193f9516058491d99465c1d3144bc53ae0cbdd1359008d86fa786ff15f"
+    },
+    {
+      "path": "prompts/paisajes/americas_3.md",
+      "bytes": 1671,
+      "sha256": "3d895e379daa03264e28f3bcf620efaac7757ad984172ae05fecba77fde5767b"
+    },
+    {
+      "path": "prompts/paisajes/basan_1.md",
+      "bytes": 1656,
+      "sha256": "d50feffe2b22230bbc42204bab06baf72b4cd9e9fe62da03d00c8bc70702fdcd"
+    },
+    {
+      "path": "prompts/paisajes/basan_2.md",
+      "bytes": 1658,
+      "sha256": "1bf99c774f4ea2a58b981b908e3a3445debfc8a4ea15b0b8415fa2306c5c5049"
+    },
+    {
+      "path": "prompts/paisajes/basan_3.md",
+      "bytes": 1699,
+      "sha256": "e55bea67e812ce81db88bd459f484bfb63a99dc702e1d050b7836a910cf5f92b"
+    },
+    {
+      "path": "prompts/paisajes/egipto_1.md",
+      "bytes": 1645,
+      "sha256": "473cc2ab94145182f15da6269d0f7eb7212127aa8c1f06522c88fcfb2e20af6a"
+    },
+    {
+      "path": "prompts/paisajes/egipto_2.md",
+      "bytes": 1660,
+      "sha256": "006cf3d75c21f89c3eece968181d88dfb1fc33241bbe10796ad066d11bcd7fd8"
+    },
+    {
+      "path": "prompts/paisajes/egipto_3.md",
+      "bytes": 1670,
+      "sha256": "b7048b288307fcb8acc598080246c4c1b630648b1f2e706f0ad0a9bed59988b9"
+    },
+    {
+      "path": "prompts/paisajes/grecia_1.md",
+      "bytes": 1646,
+      "sha256": "22feebb749e1eade987b4022c87e7d5ed820fb4dfc58be22c8814bbba05d55cb"
+    },
+    {
+      "path": "prompts/paisajes/grecia_2.md",
+      "bytes": 1651,
+      "sha256": "e0acd1e8fcb72be4e90f9e7436dacc588c55c0ccc39e312a331b2e093a019fa9"
+    },
+    {
+      "path": "prompts/paisajes/grecia_3.md",
+      "bytes": 1651,
+      "sha256": "1136f44dfe5fd64426d3c1324071b5e345d8491577d5203f02339bce82b59176"
+    },
+    {
+      "path": "prompts/paisajes/india_1.md",
+      "bytes": 1647,
+      "sha256": "573c0aee71795fcaa6c3c0729c6b214a0b927b11bebd5da9c16a700f537cd7e9"
+    },
+    {
+      "path": "prompts/paisajes/india_2.md",
+      "bytes": 1651,
+      "sha256": "d15b251fd11f179e129d0b4eeaef8c0654adcd83501beab9761eaf5ff270e51a"
+    },
+    {
+      "path": "prompts/paisajes/india_3.md",
+      "bytes": 1663,
+      "sha256": "7ef7b7e60e096aba023b872ff2731044e591c0576460a487e4b3b29e61c9a76d"
+    },
+    {
+      "path": "prompts/paisajes/japon_1.md",
+      "bytes": 1649,
+      "sha256": "382bb744d708f407218c26d8b6423ff9f82c27854e548ba9da0aa9dce1cd035f"
+    },
+    {
+      "path": "prompts/paisajes/japon_2.md",
+      "bytes": 1665,
+      "sha256": "49565d41a100e5310b4d592cf46bc5f975e68d019b704ff51cce70489b4a3841"
+    },
+    {
+      "path": "prompts/paisajes/japon_3.md",
+      "bytes": 1658,
+      "sha256": "87fafaa906d1e0690124096814cb352fafd0ec0e492a29270f8a7721283c273a"
+    },
+    {
+      "path": "prompts/paisajes/mesopotamia_1.md",
+      "bytes": 1651,
+      "sha256": "9a4e4fa7dc8cc9d87631beddb17b15feb4aee9000b9fbaa529c4c148c0713620"
+    },
+    {
+      "path": "prompts/paisajes/mesopotamia_2.md",
+      "bytes": 1658,
+      "sha256": "1f48971df4eacfcbd19ff6862be4f6e2580c72f0b799e430606474013569a574"
+    },
+    {
+      "path": "prompts/paisajes/mesopotamia_3.md",
+      "bytes": 1633,
+      "sha256": "f3fb965b8e1af86da095f6c9600362c03b58766436ae7836ad03ba829a0bc082"
+    },
+    {
+      "path": "prompts/paisajes/neo_babylon_1.md",
+      "bytes": 1671,
+      "sha256": "959b820f620cfbe5eab115455e0a5ccdbe01f6c7b2dc88bf5684d9062f8061e2"
+    },
+    {
+      "path": "prompts/paisajes/neo_babylon_2.md",
+      "bytes": 1651,
+      "sha256": "5e01f93c9395078a1683b638e60603aca83c8e6ca90cd54d17641af36e9a7ab7"
+    },
+    {
+      "path": "prompts/paisajes/neo_babylon_3.md",
+      "bytes": 1673,
+      "sha256": "74131576cb94db85c68d79d1c709fedcb3626526388e03ad393b47f5c20556be"
+    },
+    {
+      "path": "prompts/paisajes/norte_1.md",
+      "bytes": 1640,
+      "sha256": "e7b83a02f353a96a2d4a463d8c165a591d8acfd67c1866583df4e7fdcc3ea8c1"
+    },
+    {
+      "path": "prompts/paisajes/norte_2.md",
+      "bytes": 1646,
+      "sha256": "3c62583897d1b837eda16ccced882fc0e660739beac4204291ef5d241dc312e9"
+    },
+    {
+      "path": "prompts/paisajes/norte_3.md",
+      "bytes": 1635,
+      "sha256": "a7cf61fbcee15c80bce78155fdb32f64397b997aa9cb039b81133118f7bd6dde"
+    },
+    {
+      "path": "prompts/subjefes/americas_1_ahuizotl.md",
+      "bytes": 1443,
+      "sha256": "322c35b1ba6c81dab1de38fb98dd87672a247cff89e872674a11e2fa6cc1e131"
+    },
+    {
+      "path": "prompts/subjefes/americas_2_camazotz.md",
+      "bytes": 1487,
+      "sha256": "cb7c76e309cec18ff184b068596ec10f8734c7451c5ac89bce78d77c4ec98742"
+    },
+    {
+      "path": "prompts/subjefes/americas_3_amaru.md",
+      "bytes": 1486,
+      "sha256": "31bf84f7e8b03be4339737fff25288f734f18b669bbe8b2eaa3be4ad77ba203c"
+    },
+    {
+      "path": "prompts/subjefes/basan_1_ahiman.md",
+      "bytes": 1456,
+      "sha256": "a19d42abd4fd71a0c4228591dea6c1507a360b60a96f365fc66a7f35e26fd3e1"
+    },
+    {
+      "path": "prompts/subjefes/basan_2_sesai.md",
+      "bytes": 1426,
+      "sha256": "39d6210fda9844d893a32544f8259ad73b277cc0142f2cd218cd6af53177794d"
+    },
+    {
+      "path": "prompts/subjefes/basan_3_rafa.md",
+      "bytes": 1500,
+      "sha256": "d0cd0837e9e2efe4029c94ef187147471c134737de93fdec5a68bf6cff4a901b"
+    },
+    {
+      "path": "prompts/subjefes/egipto_1_ammit.md",
+      "bytes": 1430,
+      "sha256": "49e655861f4f5ba6df5725527a483086173899e2812e1d22e386e90c57ea63e6"
+    },
+    {
+      "path": "prompts/subjefes/egipto_2_esfinge.md",
+      "bytes": 1416,
+      "sha256": "eb2d065b7be545a18663b4351fbc141831f966327c08087118115b9c0ae1e81e"
+    },
+    {
+      "path": "prompts/subjefes/egipto_3_serpopardo.md",
+      "bytes": 1439,
+      "sha256": "a1744b97dd4ee75753e9723c119251cc2045b495ff9e241dabcef6d84d1127a7"
+    },
+    {
+      "path": "prompts/subjefes/grecia_1_talos.md",
+      "bytes": 1498,
+      "sha256": "7c9da79fab3d3775241a044744cd16bec29961e473d88e30e41529929a30e37a"
+    },
+    {
+      "path": "prompts/subjefes/grecia_2_hidra.md",
+      "bytes": 1400,
+      "sha256": "e0fa9f51d719ade397f3e0bb747284255b825b29638b76d5180aea16195474fb"
+    },
+    {
+      "path": "prompts/subjefes/grecia_3_quimera.md",
+      "bytes": 1423,
+      "sha256": "2d178d933909eece5810ced3bb0eade9bcaebd1f882fb28bc97876f9dbbad588"
+    },
+    {
+      "path": "prompts/subjefes/india_1_raktabija.md",
+      "bytes": 1499,
+      "sha256": "0922ec2e42d6dc6033800f8f3b76622e567db4cc491256c6120c407dd98b9a76"
+    },
+    {
+      "path": "prompts/subjefes/india_2_mahishasura.md",
+      "bytes": 1401,
+      "sha256": "13827bf872e1149bc84f2f06cde0990d9c405354edde648e9e23cd7b9a9b4ccc"
+    },
+    {
+      "path": "prompts/subjefes/india_3_kaliya.md",
+      "bytes": 1404,
+      "sha256": "52969628f8ccb30012ce7c6373e2f3e43245c4892488ecbd5d3060ec4cd0946f"
+    },
+    {
+      "path": "prompts/subjefes/japon_1_ibaraki_doji.md",
+      "bytes": 1474,
+      "sha256": "62bf5d92869d1bd720d0bb13e15f8601cb994366b12c456fb7be73e2eea62aea"
+    },
+    {
+      "path": "prompts/subjefes/japon_2_tsuchigumo.md",
+      "bytes": 1420,
+      "sha256": "ed0ad1742d41256cd921688d22fe75b86f296fb9a480add2c7a52335196d5cbf"
+    },
+    {
+      "path": "prompts/subjefes/japon_3_yamata_no_orochi.md",
+      "bytes": 1450,
+      "sha256": "9ec530b7dba9c46dfc91c35e93f587574d4494aa6266f28e1528b5cf3382a67c"
+    },
+    {
+      "path": "prompts/subjefes/mesopotamia_1_humbaba.md",
+      "bytes": 1419,
+      "sha256": "bbdfdb6b23909f38db15926220a119a1fcd08505f904da30de59d01059bfa602"
+    },
+    {
+      "path": "prompts/subjefes/mesopotamia_2_anzu.md",
+      "bytes": 1393,
+      "sha256": "ad40a6781d19b6dd0ee528489ba5fbd4f15b453751f0addcba8cc5a3944c1571"
+    },
+    {
+      "path": "prompts/subjefes/mesopotamia_3_lamashtu.md",
+      "bytes": 1445,
+      "sha256": "53d6e7357b49cddfc41240e3a3bd939d011f1122cbb7da3debdef010a6f51373"
+    },
+    {
+      "path": "prompts/subjefes/neo_babylon_1_sihon.md",
+      "bytes": 1430,
+      "sha256": "315f71739248437a2c0d606389c97b49582c99dab4026177518054de64c31a77"
+    },
+    {
+      "path": "prompts/subjefes/neo_babylon_2_anac.md",
+      "bytes": 1387,
+      "sha256": "5eab063c4277f30bcf6a59bf41ee0372a551ffbded59516faa40d54f91f7d058"
+    },
+    {
+      "path": "prompts/subjefes/neo_babylon_3_talmai.md",
+      "bytes": 1379,
+      "sha256": "28be3c87b4a66aeb4c7c6b87738c1fcf84905497320c946582fe2fcca0912318"
+    },
+    {
+      "path": "prompts/subjefes/norte_1_fenrir.md",
+      "bytes": 1366,
+      "sha256": "fe764065962b395e50b03506559beb65b26b4ce918595dc83168231ea384ced1"
+    },
+    {
+      "path": "prompts/subjefes/norte_2_jormungandr.md",
+      "bytes": 1383,
+      "sha256": "794c8539b4857aae7d21c3835d4b7e835c16927d47091bea70677cd70d5436f7"
+    },
+    {
+      "path": "prompts/subjefes/norte_3_nihoggr.md",
+      "bytes": 1395,
+      "sha256": "a7b2e06e2fbd8d3be29d5564357725ff5063fa0d4af752c4d31cd2a185d0d2cd"
+    },
+    {
+      "path": "prompts/tropas/americas_bestia_espinosa.md",
+      "bytes": 1403,
+      "sha256": "384f6103901826f19f64ac496bc160f4a1019dc9919cacc34c114247e0f695c1"
+    },
+    {
+      "path": "prompts/tropas/americas_guardia_lacustre.md",
+      "bytes": 1421,
+      "sha256": "ff9677b50f01dc2bb28e7e71154b0a18ab8abbeaf6ee7306a960b07c16b3c27f"
+    },
+    {
+      "path": "prompts/tropas/americas_murcielago_de_cenote.md",
+      "bytes": 1418,
+      "sha256": "a609ef1b5ee44b79f36ce67e6cb0374199025fea59053ee8fb9ea96ee9ec8a7c"
+    },
+    {
+      "path": "prompts/tropas/americas_sierpe_de_anden.md",
+      "bytes": 1415,
+      "sha256": "ce47cbc2461a0e7880868864d0296bbe994f41069fa78ff460395db03cc6321e"
+    },
+    {
+      "path": "prompts/tropas/basan_bestia_de_argob.md",
+      "bytes": 1440,
+      "sha256": "a2963ff52207fd2b891bd071b987cfbe29f69fe8950b313b41451debd0dd5551"
+    },
+    {
+      "path": "prompts/tropas/basan_custodio_del_ancla.md",
+      "bytes": 1494,
+      "sha256": "907ac94cb463617aead273c22be4554ea6273435cf6a8e6b960ec8c0da1546a5"
+    },
+    {
+      "path": "prompts/tropas/basan_guardia_refaita.md",
+      "bytes": 1466,
+      "sha256": "31ef3ea734624830e71a6e40ba558f365b1fec2e1241b882f86371f0fa5de4e1"
+    },
+    {
+      "path": "prompts/tropas/basan_remanente.md",
+      "bytes": 1484,
+      "sha256": "19e7a19030670afac33eebeb812eb17a1ebbfc4e2d5b80a50f934e1bc9828164"
+    },
+    {
+      "path": "prompts/tropas/egipto_cazador_de_dunas.md",
+      "bytes": 1400,
+      "sha256": "9d69b2a98c573b3de53999c98d175f11ee90094eaf99554d46269978d4b47723"
+    },
+    {
+      "path": "prompts/tropas/egipto_colmillo_del_delta.md",
+      "bytes": 1406,
+      "sha256": "5bac810e23d91d88fe491dfe53021becccb1e8310ce4fd6fd3b63d6e18e0a3a5"
+    },
+    {
+      "path": "prompts/tropas/egipto_guardia_del_eclipse.md",
+      "bytes": 1406,
+      "sha256": "915ac4608715623aaa6c5a5998bb8f8c4f2b78270dd1282b0db3fb1315b68c71"
+    },
+    {
+      "path": "prompts/tropas/egipto_serpiente_de_arena.md",
+      "bytes": 1406,
+      "sha256": "aa799dd4e85f1d1daa1279e8c09a5a86843c096c5f9660575c6db365b0cf9c82"
+    },
+    {
+      "path": "prompts/tropas/grecia_alado_de_ceniza.md",
+      "bytes": 1392,
+      "sha256": "ea74aa765b927e4155303d4357988a050f58dca29cf95dfd2961060cbbc0cced"
+    },
+    {
+      "path": "prompts/tropas/grecia_bruto_de_basalto.md",
+      "bytes": 1396,
+      "sha256": "fb518c8de356a0ba205063047de0ca140654a685ab0bb5082c84df56349cac60"
+    },
+    {
+      "path": "prompts/tropas/grecia_satiro_del_laberinto.md",
+      "bytes": 1440,
+      "sha256": "dec8c4fb9379139cabc986883ec62d3fb7ee7b67375ce80b815e87ca6faf20d1"
+    },
+    {
+      "path": "prompts/tropas/grecia_serpiente_de_magma.md",
+      "bytes": 1406,
+      "sha256": "223e4c529f189948b7e3cccb945de8679ac304a52e0752e4c75e2ce5f56cfc8b"
+    },
+    {
+      "path": "prompts/tropas/india_asura_de_barro.md",
+      "bytes": 1413,
+      "sha256": "8e3089a2ad2cd9df5f3ecaac528e909084741cb8e4c82b831e89d9d2bb7966ed"
+    },
+    {
+      "path": "prompts/tropas/india_bufalo_de_la_crecida.md",
+      "bytes": 1423,
+      "sha256": "93e81f514f53b8e4d9bd9a0bb364f79f960b5f76c6514e6e0974bbd54ed44161"
+    },
+    {
+      "path": "prompts/tropas/india_eco_escarlata.md",
+      "bytes": 1409,
+      "sha256": "06efd55e1fe1664693adc20e74bc34a4d4407417533b456408a6740b74e858c8"
+    },
+    {
+      "path": "prompts/tropas/india_naga_acechador.md",
+      "bytes": 1401,
+      "sha256": "6c7664825f876d1372b86b86ab455f1c7284236413bbfa43b370c22628018a79"
+    },
+    {
+      "path": "prompts/tropas/japon_aka_oni.md",
+      "bytes": 1403,
+      "sha256": "f792209096992957f905497aa9bf757f05f0953d9fcfcbdbd45aeca4d44dcef4"
+    },
+    {
+      "path": "prompts/tropas/japon_ao_oni.md",
+      "bytes": 1395,
+      "sha256": "552133155fc2af20eb4625b91d33746c7913674a7053747bd378e72d0aca574e"
+    },
+    {
+      "path": "prompts/tropas/japon_ki_oni.md",
+      "bytes": 1408,
+      "sha256": "fc676eb1c91a7f6e2b71f3f7d985b183bc3a55ff7d5494769ec47126f1dec93e"
+    },
+    {
+      "path": "prompts/tropas/japon_kuro_oni.md",
+      "bytes": 1394,
+      "sha256": "7f3cdb0c9ebac392b83cd21ffd9b30c2ca713b7a790ec72e4156c66a7fc36a73"
+    },
+    {
+      "path": "prompts/tropas/japon_midori_oni.md",
+      "bytes": 1408,
+      "sha256": "fa68b67d885d896581ae2e4d3aabd89ee32e157f161272e1cfd544917cde71b3"
+    },
+    {
+      "path": "prompts/tropas/japon_tengu.md",
+      "bytes": 1411,
+      "sha256": "e6654c1d9fdd9d0ed710ffe4bb92c91f2b94cde7fcc7527375b48b407e6bbbdc"
+    },
+    {
+      "path": "prompts/tropas/mesopotamia_acechador_del_cedro.md",
+      "bytes": 1403,
+      "sha256": "78f4fbc67e3878b8b5b8d93738a65db9be0c682359b3fe54f039a7cc6c543cea"
+    },
+    {
+      "path": "prompts/tropas/mesopotamia_alado_del_vendaval.md",
+      "bytes": 1406,
+      "sha256": "19ba310a333a4f0dd4275824273ff1599e59f9fc028de676846477b17c08c5c6"
+    },
+    {
+      "path": "prompts/tropas/mesopotamia_escorpion_de_estepa.md",
+      "bytes": 1420,
+      "sha256": "98af82cd03531007c698bc486b9d77842475db6513124e02be3df296586aba4e"
+    },
+    {
+      "path": "prompts/tropas/mesopotamia_guardia_de_arcilla.md",
+      "bytes": 1424,
+      "sha256": "d3416a6029c79aa381a74c99134c74ddebb4a1e91052e80522a39df221a1d779"
+    },
+    {
+      "path": "prompts/tropas/neo_babylon_centinela_de_hierro.md",
+      "bytes": 1407,
+      "sha256": "664c171ac8f2ef2db235aaa0715f6ec132adc48ce660cd4795d33b6bd69735cc"
+    },
+    {
+      "path": "prompts/tropas/neo_babylon_hondero_de_gat.md",
+      "bytes": 1402,
+      "sha256": "982fcc948ce83070f49854d0e568b75f7675a8aadafb12f5786a7b37d4ea431f"
+    },
+    {
+      "path": "prompts/tropas/neo_babylon_rastreador_anacita.md",
+      "bytes": 1407,
+      "sha256": "8f55a1208bc80a2ccb4a5411bbdb2fe145733f1bef198f98780c2c7d790d86c2"
+    },
+    {
+      "path": "prompts/tropas/neo_babylon_refaita_de_bronce.md",
+      "bytes": 1414,
+      "sha256": "de828c14d97c1349f8026e4d8d3eeceb84f085fecd533c223b5e0c57a85e44fe"
+    },
+    {
+      "path": "prompts/tropas/norte_brasa_de_muspel.md",
+      "bytes": 1400,
+      "sha256": "3c352492276a6e6eb8a57c03ac4bcf56265de6312f40652c031126750451dacd"
+    },
+    {
+      "path": "prompts/tropas/norte_draugr_renacido.md",
+      "bytes": 1400,
+      "sha256": "263ea2c029856394db470aab1e15dac75d6091a371e29377f3a82951e5813979"
+    },
+    {
+      "path": "prompts/tropas/norte_jotunn_menor.md",
+      "bytes": 1380,
+      "sha256": "b42c2178784acf3768a77c89c3fcd4ee96658691d68cb35dd5959a24dbcee24f"
+    },
+    {
+      "path": "prompts/tropas/norte_lobo_del_fiordo.md",
+      "bytes": 1380,
+      "sha256": "3f448490038e94ccde4ed30a91c19c75032bc6c79d384b6bd59b9ed149bf084e"
+    },
+    {
+      "path": "referencias_ui/01_menu_principal.png",
+      "bytes": 2636368,
+      "sha256": "0f4003d0b8e4c2fecaca0baba72e3b3d803b12d5c61d857866854ba09977e36e"
+    },
+    {
+      "path": "referencias_ui/02_hud_combate.png",
+      "bytes": 1591697,
+      "sha256": "3d55d963fd82108c75511fb03450b83e372e87832926858b7c9c4778cbade60b"
+    },
+    {
+      "path": "referencias_ui/03_repertorio_david.png",
+      "bytes": 2355505,
+      "sha256": "4a2ecac25bb4c8e60ef3135121b5614986afebe61bf17acceaf3a88d28347e3d"
+    },
+    {
+      "path": "referencias_ui/AGENTS_UI.md",
+      "bytes": 1774,
+      "sha256": "b151ad971fa5f0219b09555633f263f0906817918830b8c0a5cbf5791e6bcf72"
+    },
+    {
+      "path": "referencias_ui/PROMPT_CODEX_UI.md",
+      "bytes": 4094,
+      "sha256": "d2754b10624b7533be30b44bea3b8386a8379ef7e52cf79eb49cf5ba466b0204"
+    },
+    {
+      "path": "referencias_ui/capas/ataques/david_lanza_de_belen.png",
+      "bytes": 2367891,
+      "sha256": "c2b7e7677d711ff8376740c88d8adaa0f9e0fda797862e93ed8a03faab1d6a99"
+    },
+    {
+      "path": "referencias_ui/capas/fondos/main_menu_neo_babylon.png",
+      "bytes": 2414946,
+      "sha256": "ec1f6f520f866889911e7e1a0b8869023d0fd7a8d2d49bb4403d82bcac95e1f5"
+    },
+    {
+      "path": "referencias_ui/capas/retratos/david_head.png",
+      "bytes": 2082601,
+      "sha256": "c97efe4384422baa9ed5578c782d9f31d550d47393ca9d0cad76fc3ea8a9672b"
+    },
+    {
+      "path": "referencias_ui/captura_combate_original.png",
+      "bytes": 383666,
+      "sha256": "bf260edbde8db3c331e775535cea6fed363518709e2a37a4f9e1cf717c4d9613"
+    },
+    {
+      "path": "referencias_ui/docs/ASSETS_POR_CAPAS.md",
+      "bytes": 4103,
+      "sha256": "07898e6068a42d450b719b531eff3bdb645c3cdfdc103e437a3238bcf13f1045"
+    },
+    {
+      "path": "referencias_ui/docs/DATOS_REALES.md",
+      "bytes": 1981,
+      "sha256": "16b1309446f04b466fa9aa354b1b8860e8eae424a6fc0110905bf475f6b78849"
+    },
+    {
+      "path": "referencias_ui/docs/ESTADO_UI.md",
+      "bytes": 1010,
+      "sha256": "4f6acf5c4f3d4f0f4aa8c9d8e8da5cbd0b1c951691d9f20d86c7a06f058d0e4d"
+    },
+    {
+      "path": "referencias_ui/docs/INTEGRACION_GODOT.md",
+      "bytes": 2998,
+      "sha256": "6d1fe662f8aab33c4b3828c3c8b2372e7b7b3c67de24c2d7a9e39ac11a22d214"
+    },
+    {
+      "path": "referencias_ui/docs/QA.md",
+      "bytes": 2069,
+      "sha256": "85caa042adf93b3cd93ed6e3dfa74d7289cccf038aebd9972aa7c95bdb52e0e5"
+    },
+    {
+      "path": "referencias_ui/docs/TOKENS_UI.json",
+      "bytes": 822,
+      "sha256": "691966e6ea2058f8526c1cba143b8dc99ba108720f3e28472a66daa8ba58f1e4"
+    },
+    {
+      "path": "referencias_ui/docs/UI_SPEC.md",
+      "bytes": 4611,
+      "sha256": "e505e32bcc3b2acdf5b73fb3734d974c98f4903ecf5428e38ccd5e89ad079465"
+    },
+    {
+      "path": "referencias_ui/mecha_david.jpeg",
+      "bytes": 490964,
+      "sha256": "0b42938e5df8fc73e6945272cfc09dec41d30605f81e581a356cacacea2c75f7"
+    },
+    {
+      "path": "tools/validate_campaign.py",
+      "bytes": 2344,
+      "sha256": "a8ab24372cc5bf7633c918dd597ccef335714e6041c45b27b514c70228ee5f14"
+    }
+  ]
+}
