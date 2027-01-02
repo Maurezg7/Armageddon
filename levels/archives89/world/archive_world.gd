@@ -71,10 +71,11 @@ func _ready() -> void:
 	_landmarks()
 	_trim()
 	_outskirts()
+	_dress_edges()
 	_flush()
 
 
-func _lighting() -> void:
+func _lighting(interior := false) -> void:
 	var arena := get_parent()
 	var world := arena.get_node_or_null("WorldEnvironment") as WorldEnvironment
 	if world == null:
@@ -90,19 +91,13 @@ func _lighting() -> void:
 	env.sky = Sky.new()
 	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = stage.zenith.lightened(.54).lerp(Color("#cbddfb"),.68)
-	env.ambient_light_energy = .65
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.ambient_light_sky_contribution = .08
-	env.tonemap_exposure = .89
 	env.fog_enabled = true
-	env.fog_density = .0054 if _index != 0 else .003
 	env.fog_light_color = stage.horizon.lerp(stage.zenith, .30).lerp(Color("#b8c5dd"),.23)
 	world.environment = env
 	var sun := arena.get_node("Sun") as DirectionalLight3D
-	sun.light_color = stage.horizon.lightened(.77)
-	sun.light_energy = .98 if _index not in [0,8,15,16,17,26] else .76
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_split_1 = .36
@@ -112,11 +107,9 @@ func _lighting() -> void:
 	sun.directional_shadow_blend_splits = true
 	# Luz de rebote fría en las siluetas, sin otra pasada de sombras.
 	var bounce := DirectionalLight3D.new()
-	bounce.rotation_degrees = Vector3(-19,143,0)
-	bounce.light_color = Color("#bad9ff")
-	bounce.light_energy = .32
 	bounce.light_specular = .26
 	add_child(bounce)
+	DistrictAtmosphere.apply(self, env, sun, bounce, _index, interior)
 	var surface := ShaderMaterial.new()
 	surface.shader = FLOOR_SHADER
 	surface.set_shader_parameter(&"surface_map",STEEL if _index in [0,19] else MINERAL)
@@ -328,7 +321,9 @@ func _column(p: Vector3, h: float, r: float) -> void:
 
 func _tree(p: Vector3, h: float, broad := false) -> void:
 	var foliage := Color("#24453e") if not broad else Color("#206456")
-	if _index == 15:
+	if _index / 3 == 5 and broad:
+		foliage = Color("#a66883")
+	elif _index == 15:
 		foliage = Color("#323a3a")
 	if broad:
 		_shape(ROUND,p+Vector3.UP*h*.52,Vector3(h*.093,h*1.04,h*.093),Color("#463231"))
@@ -601,6 +596,133 @@ func _landmarks() -> void:
 			else:
 				_crate(mid,Vector3(10,5,8))
 				_crane(mid+Vector3(12,0,0),-1)
+
+
+# Conjuntos ficticios de utilería, en el orden de los reinos del atlas.
+const DISTRICT_PROPS := [
+	[&"wreck", &"steel", &"cart", &"cargo", &"truck"],
+	[&"cart", &"reeds", &"pots", &"stone", &"palm"],
+	[&"palm", &"pots", &"stone", &"cart", &"reeds"],
+	[&"pots", &"olive", &"stone", &"cart", &"cargo"],
+	[&"pine", &"timber", &"sled", &"cargo", &"pine"],
+	[&"bamboo", &"cart", &"timber", &"pots", &"broad"],
+	[&"bamboo", &"palm", &"cart", &"pots", &"reeds"],
+	[&"broad", &"stone", &"pots", &"reeds", &"cargo"],
+	[&"wreck", &"stone", &"steel", &"cargo", &"truck"],
+]
+
+
+func _dress_edges() -> void:
+	var props: Array = DISTRICT_PROPS[_index / 3]
+	for side: float in [-1.0, 1.0]:
+		for index in 7:
+			var spot := Vector3(side * _rng.randf_range(24.3, 26.6), 0, -24 + index * 8)
+			if not is_clear(spot, 2.7) or spot.distance_to(spawn) < 5.0:
+				continue
+			var by_objective := false
+			for objective in objectives:
+				if spot.distance_to(objective) < 6.0:
+					by_objective = true
+					break
+			if not by_objective:
+				var offset := 1 if side > 0 else 0
+				_regional_prop(spot, props[(index + offset + _index % 3) % props.size()], side)
+
+
+func _regional_prop(at: Vector3, kind: StringName, side: float) -> void:
+	var wood := _s.lerp(Color("#725339"), .72)
+	var iron := _d.lerp(Color("#393b3c"), .72)
+	match kind:
+		&"cart":
+			_supply_corner(at, 0, side)
+		&"cargo":
+			_supply_corner(at, 2, side)
+		&"truck", &"wreck":
+			_vehicle(at, kind == &"wreck", iron)
+		&"pine", &"broad", &"olive":
+			_tree(at, 3.1 if kind == &"olive" else 4.6, kind != &"pine")
+		&"palm":
+			_shape(ROUND, at + Vector3.UP * 1.65, Vector3(.12, 3.3, .12), wood)
+			for blade in 6:
+				var angle := blade * TAU / 6.0
+				_line(at + Vector3.UP * 3.3, at + Vector3(cos(angle)*1.37, 2.8, sin(angle)*1.37), .24, Color("#626b3e"), ROUND)
+		&"bamboo", &"reeds":
+			for stem in 7:
+				var h := _rng.randf_range(1.6, 3.3) if kind == &"bamboo" else _rng.randf_range(.3, .85)
+				var base := at + Vector3(_rng.randf_range(-.55,.55), 0, _rng.randf_range(-.56,.56))
+				var green := Color("#647243").darkened(stem * .04)
+				_line(base, base + Vector3(.2, h, -.16), .065, green, ROUND)
+				_shape(SPHERE, base + Vector3(.25, h*.81, .03), Vector3(.3, .09, .12), green)
+		&"pots":
+			var clay := _s.lerp(Color("#a36448"), .65)
+			for index in 3:
+				var p := at + Vector3((index - 1) * .72, 0, .24 * (index % 2))
+				var h := .38 + index * .08
+				_shape(SPHERE, p + Vector3.UP * h, Vector3(.30, h, .30), clay.darkened(.08 * index))
+				_shape(ROUND, p + Vector3.UP * (h * 1.85), Vector3(.18, .12, .18), _d)
+		&"sled":
+			_box(at + Vector3.UP*.32, Vector3(1.3,.15,2.2), wood)
+			for x: float in [-.49, .49]:
+				_box(at + Vector3(x,.14,0), Vector3(.12,.18,2.4), iron)
+			_crate(at + Vector3.UP*.4, Vector3(.9,.74,1.4))
+		&"stone":
+			for block in 3:
+				_box(at + Vector3(0,.29,(block-1)*.79), Vector3(.77,.58,.76), _s)
+			_box(at + Vector3.UP*.65, Vector3(.72,.17,2.42), _l)
+		_:
+			var material := iron if kind == &"steel" else wood
+			for z: float in [-.91, .91]:
+				_box(at + Vector3(0,.48,z), Vector3(.2,.96,.2), material)
+			for y: float in [.41, .74]:
+				_box(at + Vector3.UP*y, Vector3(.14,.21,2.21), material)
+			if kind == &"steel":
+				for z: float in [-.62, 0, .62]:
+					_box(at + Vector3(-.09,.75,z), Vector3(.035,.16,.29), _a)
+
+
+func _vehicle(at: Vector3, wreck: bool, iron: Color) -> void:
+	var paint := _s.lerp(Color("#545743"), .65)
+	if wreck:
+		paint = paint.darkened(.35)
+	_box(at + Vector3.UP*.45, Vector3(1.59,.31,3.45), iron)
+	_box(at + Vector3(0,.74,.34), Vector3(1.57,.32,2.35), paint)
+	_box(at + Vector3(0,.96,-1.15), Vector3(1.55,.61,1.0), paint)
+	_box(at + Vector3(0,1.29,-.71), Vector3(1.28,.31,.07), iron)
+	_box(at + Vector3(0,1.52,-1.13), Vector3(1.63,.12,1.1), paint,
+		Vector3(0, 0, 13 if wreck else 0))
+	for x: float in [-.82, .82]:
+		for z: float in [-1.04, 1.04]:
+			if not wreck or x < 0 or z < 0:
+				_shape(ROUND, at + Vector3(x,.36,z), Vector3(.33,.22,.33), iron, Vector3(0,0,90))
+	if wreck:
+		_box(at + Vector3(.65,.93,.57), Vector3(.13,.70,1.0), paint, Vector3(0,34,-21))
+		_shape(ROUND, at + Vector3(1.2,.13,1.38), Vector3(.33,.19,.33), iron)
+
+
+func _supply_corner(at: Vector3, variant: int, side: float) -> void:
+	var wood := _s.lerp(Color("#644e37"), 0.65)
+	var iron := _d.lerp(Color("#343637"), 0.65)
+	match variant:
+		0:
+			# Carretilla de carga. Las ruedas y el eje se leen de perfil.
+			_box(at + Vector3(0, .63, 0), Vector3(1.1, .13, 1.65), wood)
+			for rail: float in [-.56, .56]:
+				_box(at + Vector3(rail, .82, 0), Vector3(.09, .35, 1.72), wood)
+				_box(at + Vector3(rail * .72, .56, .98 * side), Vector3(.08, .09, 1), wood)
+				_shape(ROUND, at + Vector3(rail * 1.13, .34, -.37 * side),
+					Vector3(.34, .13, .34), iron, Vector3(0, 0, 90))
+			_box(at + Vector3(0, .8, -.82 * side), Vector3(1.18, .3, .09), wood)
+			_crate(at + Vector3(0, .7, -.35 * side), Vector3(.62, .42, .6))
+		1:
+			for index in 3:
+				var p := at + Vector3((index - 1) * .62, 0, .23 * (index % 2))
+				_shape(ROUND, p + Vector3.UP * .42, Vector3(.27, .84, .27), wood)
+				for y: float in [.15, .68]:
+					_shape(ROUND, p + Vector3.UP * y, Vector3(.28, .07, .28), iron)
+		2:
+			_crate(at, Vector3(.95, .68, .72))
+			_crate(at + Vector3(.14, .68, 0), Vector3(.62, .42, .64))
+			_box(at + Vector3(-.87, .17, .2), Vector3(.64, .34, .9), _a.darkened(.35))
 
 
 func _trim() -> void:

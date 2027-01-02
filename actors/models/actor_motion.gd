@@ -6,8 +6,9 @@ var animator: AnimationPlayer
 var _clip: StringName
 
 
-func _init(model: Node3D) -> void:
+func _init(model: Node3D, martial_id := "") -> void:
 	animator = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	MartialMotion.apply(animator, martial_id)
 	if animator != null:
 		animator.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 		for clip: StringName in [&"idle", &"run", &"walk", &"backstep", &"strafe_l", &"strafe_r", &"hover", &"glide"]:

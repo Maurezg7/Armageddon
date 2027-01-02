@@ -108,7 +108,7 @@ func replace_avatar() -> void:
 	var model := avatar_scene.instantiate() as Node3D
 	$Visual.add_child(model)
 	FieldMaterials.armor(model)
-	motion = ActorMotion.new(model)
+	motion = ActorMotion.new(model, mech.martial_id if not mech.martial_id.is_empty() else String(mech.id))
 	if _flash_material != null:
 		_setup_flash()
 		_refresh_overlay()

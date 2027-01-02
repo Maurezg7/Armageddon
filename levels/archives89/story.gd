@@ -194,11 +194,14 @@ func _spawn(id: String, offset: int) -> void:
 		scene = load(GUARDIANS + id + ".tscn") as PackedScene
 	var enemy := scene.instantiate() as AIEnemy
 	enemy.data = profile
+	# La escala uniforme conserva la correspondencia entre malla, cuerpo y zonas de golpe.
+	var encounter_scale := 1.20 if profile is OgData else (1.14 if profile is HumbabaData else 1.0)
+	enemy.scale = Vector3.ONE * encounter_scale
 	var pos := destination
 	for j in 14:
 		var angle := offset * 2.4 + j * .73
 		var next := destination + Vector3(cos(angle),0,-sin(angle)) * (4.2 if profile is OgData else 3.5)
-		if world.is_clear(next, 1.86 if profile is OgData else 1.0) and next.distance_to(waves.player.position) > 2.8:
+		if world.is_clear(next, (1.86 if profile is OgData else 1.0) * encounter_scale) and next.distance_to(waves.player.position) > 2.8:
 			pos = next
 			break
 	enemy.position = pos

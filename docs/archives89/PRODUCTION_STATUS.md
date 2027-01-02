@@ -146,3 +146,17 @@ El [paquete urbano del autor](../urban_campaign/README.md) queda como diseño de
 ### Campaña lineal · Neo-Babylon 01
 
 Historia abre ahora un Hangar de los supervivientes de seis tramos, con tres relés, dos grupos de técnicos, Sihón y una salida condicionada por los hitos. El patio opcional se abre rompiendo la chapa. Los checkpoints y el combate se verifican en la prueba de Historia. Gat conserva su trazado anterior y a Anac. El [registro del piloto](../linear_campaign/ESTADO_PILOTO.md) identifica las piezas provisionales, los límites de las pruebas y el trabajo pendiente.
+
+### Coreografía de los MECAS
+
+Los 24 chasis de Historia tienen perfiles propios de guardia, contrapeso y recogida de piernas en las animaciones. El perfil se aplica a una copia de los clips al montar el modelo del piloto. La presentación toma la tradición y el equipo del catálogo. Las poses son una interpretación ficticia para el juego. El realismo visual y la holgura de las armas se tienen que revisar en pantalla.
+
+### Ambientación y escala de encuentros
+
+Historia incorpora carretillas, toneles y suministros en bordes despejados. El Hangar lineal tiene ubicaciones propias. Los soberanos de Historia tienen un factor uniforme de escala de 1,20 y los subjefes de 1,14. El factor se aplica al cuerpo y a las zonas de golpe. La prueba de Historia completó los 27 niveles con estos cambios.
+
+Historia diferencia la utilería de los nueve reinos. Los objetos decorativos se agregan en los bordes del trazado y el Hangar lineal usa ubicaciones propias. El repertorio es una interpretación del mundo ficticio de Archives ’89.
+
+### Iluminación y atmósfera regional
+
+Los escenarios de Historia usan luz principal y rebote ajustados a nueve paletas, con variaciones de orientación, energía, exposición y bruma por etapa. Japón tiene pétalos de sakura. El Norte tiene copos, India lluvia, Américas hojas, Grecia y Basán brasas, y Neo-Babylon, Mesopotamia y Egipto polvo. Los efectos son ambientales y usan el renderizador Compatibility.

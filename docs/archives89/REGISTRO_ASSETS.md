@@ -174,3 +174,19 @@ La malla de juego de David se entrega en [david.glb](../../production/blender/re
 ### Neo-Babylon lineal
 
 `art/concepts/linear_campaign/neo_babylon.png` es la lámina de referencia aportada en el ZIP de campaña lineal. Su franja superior se usa en el briefing. La [fuente Blender](../../production/blender/models/escenarios/linear_hangar/neo_babylon_landmarks.blend) contiene el zigurát oriental y el portal de la terminal. Los GLB se reproducen con `/usr/bin/blender -b --factory-startup --python-exit-code 1 -P tools/blender/linear_hangar_kit.py`. Los volúmenes de gameplay se construyen en Godot.
+
+### Perfiles de coreografía
+
+`actors/models/martial_motion.gd` contiene los ajustes de pose por chasis. Usa las rotaciones de los clips que ya vienen en los GLB y las modifica por instancia. No requiere exportar nuevos modelos.
+
+### Utilería de los distritos
+
+Las carretillas, toneles y pilas de suministros se construyen en `ArchiveWorld` y comparten sus lotes de render. No incorporan colisiones. El trazado reserva espacio cerca de la entrada y los objetivos.
+
+### Utilería regional ampliada
+
+Los 27 niveles de Historia combinan utilería por región con variaciones de ubicación por etapa. Neo-Babylon y Basán usan vehículos de carga, chatarra y barricadas de acero. Mesopotamia y Egipto usan vasijas, piedra, palmeras y juncos. Grecia incorpora olivos, vasijas y piedra. El Norte usa trineos, coníferas y empalizadas. Japón e India incorporan bambú y combinaciones de madera, vasijas y vegetación local. Américas combina follaje, juncos, vasijas y piedra. Los objetos se generan en los lotes del escenario y se sitúan fuera de las zonas despejadas de los encuentros.
+
+### Atmósfera
+
+`levels/archives89/world/district_atmosphere.gd` define los perfiles de luces, bruma y partículas. Los pétalos y hojas son mallas procedurales de baja densidad. Los efectos prescinden de sombras adicionales y se omiten en ejecuciones headless.

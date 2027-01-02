@@ -25,6 +25,7 @@ func build() -> void:
 	for unit in ArchiveRoster.BOOK.mecas:
 		_units.add_item(unit.title)
 	add_child(_units)
+	_school.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_school)
 	_attacks.custom_minimum_size.y = 160
 	_attacks.auto_height = true
@@ -44,7 +45,7 @@ func build() -> void:
 func _select_unit(index: int) -> void:
 	var unit := ArchiveRoster.BOOK.mecas[index]
 	_kit = load("res://data/archives89/skills/%s.tres" % unit.id) as MissionSkill
-	_school.text = _kit.school
+	_school.text = "%s · %s\n%s" % [unit.tradition, _kit.school, unit.equipment]
 	var frame := _roster.definition(unit)
 	_moves.text = "Disciplina · %s\nEn el aire · %s\nEn carrera · %s" % [frame.technique, frame.aerial, frame.rush_title]
 	_attacks.clear()

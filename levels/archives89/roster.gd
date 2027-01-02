@@ -93,6 +93,7 @@ func definition(model: ArchiveUnit) -> MechaData:
 		var spec := base.duplicate() as MechaData
 		var power := load("res://data/archives89/skills/%s.tres" % id) as MissionSkill
 		spec.title = model.title
+		spec.martial_id = id
 		spec.ability = model.skill.get_slice(":", 0)
 		spec.description = model.skill
 		spec.speed = power.speed

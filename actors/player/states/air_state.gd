@@ -31,7 +31,7 @@ func enter(msg: Dictionary = {}) -> void:
 
 func _start_flight(clip: StringName) -> void:
 	# La animación termina antes del contacto. El movimiento físico conserva su trayectoria.
-	flight_left = 1.81 * player.velocity.y / player.gravity
+	flight_left = 1.92 * player.velocity.y / player.gravity
 	if player.motion != null:
 		player.motion.play(clip, flight_left, true)
 

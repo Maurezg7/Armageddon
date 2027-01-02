@@ -37,7 +37,10 @@ func run() -> void:
 			texture_ok = mat.normal_texture == FieldMaterials.MACHINING and mat.roughness_texture == FieldMaterials.WEAR and mat.albedo_texture == FieldMaterials.ENAMEL
 		check(texture_ok and mat.normal_enabled and hull.mesh.surface_get_arrays(0)[Mesh.ARRAY_TANGENT] != null,
 			unit.title + " · relieve y esmalte")
-		var motion := ActorMotion.new(model)
+		var base_player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		var base_jump := base_player.get_animation(&"double_jump")
+		var motion := ActorMotion.new(model, team.frame(0).martial_id)
+		check(_pose_changed(base_jump, motion.animator.get_animation(&"double_jump")), unit.title + " · coreografía propia")
 		motion.animator.advance(.1)
 		await get_tree().physics_frame
 		var skeletons := model.find_children("*","Skeleton3D",true,false)
@@ -58,6 +61,18 @@ func run() -> void:
 	check(geometry.size() == 24, "24 geometrías diferentes")
 	print("BATALLÓN: ", "PASS" if failures == 0 else "FAIL")
 	get_tree().quit(0 if failures == 0 else 1)
+
+
+func _pose_changed(base: Animation, changed: Animation) -> bool:
+	for track in base.get_track_count():
+		if base.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		for key in base.track_get_key_count(track):
+			var before: Quaternion = base.track_get_key_value(track, key)
+			var after: Quaternion = changed.track_get_key_value(track, key)
+			if absf(before.dot(after)) < 0.999:
+				return true
+	return false
 
 
 func _measure(model: Node3D, skeleton: Skeleton3D, unit: ArchiveUnit) -> void:

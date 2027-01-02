@@ -73,3 +73,21 @@ godot --headless --path . res://tests/hazard_test.tscn
 Registrar comandos, salida, código de retorno y errores. Los tests que requieren autoloads corren como escenas. Añadir pruebas de selección, relevo, desbloqueo, guardado, progresión y validación de assets. Headless no prueba calidad visual ni GPU. Probar manualmente y medir con render real antes de afirmar rendimiento.
 
 Actualizar docs/archives89/PRODUCTION_STATUS.md y REGISTRO_ASSETS.md tras cada entrega; señalar qué queda pendiente. No abrir PR ni desplegar sin autorización.
+
+## Flujo de trabajo y elección de modelo
+
+Preferencia del autor para seleccionar modelo y razonamiento cuando la interfaz los permita.
+
+| Tarea | Modelo y razonamiento |
+|---|---|
+| Arquitectura y planificación desde el GDD | Astra, High |
+| Movimiento acrobático, cámara y combos | Sol, High. Astra si se traba |
+| Enemigos, IA y jefes | Sol, Medium o High |
+| Menús, HUD y guardado | Sol, Medium |
+| Renombrados, datos de armas y comentarios | Luna, Medium |
+| Bug que Sol no resolvió en dos intentos | Astra, Extra High |
+
+- Reservar Max y Ultra para casos excepcionales. Si el modelo preferido no está disponible, usar el actual e informar al autor cuando la diferencia sea relevante.
+- Trabajar una mecánica por sesión con un criterio comprobable. Para tareas grandes, separar la planificación con Astra de la implementación con Sol.
+- Antes de comenzar una tarea nueva, revisar Git y crear un punto de retorno local con el trabajo previo correspondiente si hay cambios pendientes autorizados. Preservar los cambios ajenos y subir commits sólo cuando el autor lo pida.
+- Para mecás detallados, usar Blender para el modelado y Godot para la integración. Mantener las referencias aprobadas y el pipeline de arte del proyecto.

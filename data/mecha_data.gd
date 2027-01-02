@@ -1,5 +1,6 @@
 class_name MechaData
 extends Resource
+@export var martial_id := ""
 
 @export var id: StringName
 @export var title: String

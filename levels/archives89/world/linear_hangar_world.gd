@@ -34,13 +34,18 @@ func _ready() -> void:
 	_d = Color("#3b3734")
 	_building_material = StandardMaterial3D.new()
 	_building_material.albedo_color = _d
-	_lighting()
+	_lighting(true)
 	_resize_base()
 	_solids = StaticBody3D.new()
 	_solids.collision_layer = Layers.WORLD
 	_solids.collision_mask = 0
 	add_child(_solids)
 	_district()
+	var props: Array[StringName] = [&"cart", &"steel", &"cargo", &"wreck", &"truck", &"cart"]
+	var positions := [24, -15, -30, -57, -81, -103]
+	for index in props.size():
+		var side := -1.0 if index % 2 == 0 else 1.0
+		_regional_prop(Vector3(7.65 * side, 0, positions[index]), props[index], side)
 	_flush()
 
 
