@@ -70,7 +70,7 @@ func _impact() -> void:
 	player.hitbox.configure(power, push, 0.04, 0.12, true, Vector3(0, 0.12, -reach * 0.38), size)
 	if _trail != null:
 		player.hitbox.get_node("SwingFx").hide()
-	Soundscape.cue(&"Attack", 0.83 / _spec.form_time)
+	Soundscape.mecha_attack(player, "discipline_%d" % _strike, true)
 
 
 func _on_hit(zone: Hurtbox) -> void:

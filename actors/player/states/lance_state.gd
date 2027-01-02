@@ -49,6 +49,7 @@ func physics_update(delta: float) -> void:
 	player.move_and_slide()
 	if not _thrown and _time >= cast_time:
 		_thrown = true
+		Soundscape.mecha_attack(player, "art_%d" % art, art == 3, true)
 		if player.relay != null:
 			player.relay.arts.cast(player.relay,_direction,art)
 		else:

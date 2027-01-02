@@ -113,7 +113,7 @@ func try_air_dash() -> bool:
 func try_aerial_cut() -> bool:
 	if slash_left > 0.0 or hits_left <= 0:
 		return false
-	Soundscape.cue(&"Attack", 1.16)
+	Soundscape.mecha_attack(player, "aerial_cut_%d" % hits_left)
 	flight_left = 0.0
 	hits_left -= 1
 	slash_left = player.mobility.aerial_interval

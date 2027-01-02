@@ -21,6 +21,8 @@ var fullscreen := false
 var resolution := Vector2i(1280, 720)
 var msaa_3d := Viewport.MSAA_2X
 var _voices: Array[AudioStreamPlayer] = []
+var _warning_voice: AudioStreamPlayer
+var _attack_cache: Dictionary[String, AudioStreamWAV] = {}
 var _last_warning := -500
 var _last_hit := -100
 var _quitting := false
@@ -61,6 +63,8 @@ func _ready() -> void:
 		var voice := AudioStreamPlayer.new()
 		add_child(voice)
 		_voices.append(voice)
+	_warning_voice = AudioStreamPlayer.new()
+	add_child(_warning_voice)
 	EventBus.damage_dealt.connect(_hit)
 
 
@@ -107,7 +111,9 @@ func set_music_volume(value: float) -> void:
 func set_effects_volume(value: float) -> void:
 	effects_volume = clampf(value, 0.0, 1.0)
 	for voice in _voices:
-		voice.volume_db = MIX.effects_db + linear_to_db(maxf(effects_volume * volume, 0.0001))
+		_apply_effect_level(voice)
+	if is_instance_valid(_warning_voice):
+		_apply_effect_level(_warning_voice)
 
 
 func _hit(_point: Vector3, _amount: float, heavy: bool) -> void:
@@ -125,13 +131,61 @@ func cue(key: StringName, pitch := 1.0) -> void:
 		if now - _last_warning < 400:
 			return
 		_last_warning = now
+		if is_instance_valid(_warning_voice):
+			_play(_warning_voice, CUES[key], MIX.warning_db, pitch)
+		return
+	var voice := _free_voice()
+	if voice != null:
+		_play(voice, CUES[key], MIX.effects_db, pitch)
+
+
+func mecha_attack(actor: Player, action: String, heavy := false, energy := false) -> void:
+	var id := actor.mech.martial_id if not actor.mech.martial_id.is_empty() else String(actor.mech.id)
+	var kind: StringName = &"energy" if energy else CombatTimbre.WEAPONS.get(id, &"blade")
+	_attack(id, action, kind, heavy, 0.0)
+
+
+func enemy_attack(actor: AIEnemy, action: String, heavy := false) -> void:
+	var id := String(actor.data.id)
+	var fallback: StringName = [&"organic", &"hiss", &"staff", &"wind"][id.hash() % 4]
+	var kind: StringName = CombatTimbre.SOVEREIGNS.get(id, fallback)
+	var camera := get_viewport().get_camera_3d()
+	var distance := actor.global_position.distance_to(camera.global_position) if camera != null else 0.0
+	_attack(id, action, kind, heavy, -minf(distance * .3, 14.0))
+
+
+func _attack(id: String, action: String, kind: StringName, heavy: bool, falloff: float) -> void:
+	if _quitting or effects_volume <= 0.0:
+		return
+	var voice := _free_voice()
+	if voice == null:
+		return
+	var key := "%s/%s/%s/%s" % [id, action, kind, heavy]
+	if not _attack_cache.has(key):
+		if _attack_cache.size() >= 160:
+			_attack_cache.erase(_attack_cache.keys()[0])
+		_attack_cache[key] = CombatTimbre.render(id, action, kind, heavy)
+	_play(voice, _attack_cache[key], MIX.effects_db + falloff)
+
+
+func _free_voice() -> AudioStreamPlayer:
 	for voice in _voices:
 		if not voice.playing:
-			voice.stream = CUES[key]
-			voice.volume_db = (MIX.warning_db if key == &"Warning" else MIX.effects_db) + linear_to_db(maxf(effects_volume * volume, 0.0001))
-			voice.pitch_scale = pitch
-			voice.play()
-			return
+			return voice
+	return null
+
+
+func _play(voice: AudioStreamPlayer, stream: AudioStream, level: float, pitch := 1.0) -> void:
+	voice.stream = stream
+	voice.set_meta(&"cue_level", level)
+	_apply_effect_level(voice)
+	voice.pitch_scale = pitch
+	voice.play()
+
+
+func _apply_effect_level(voice: AudioStreamPlayer) -> void:
+	var level := float(voice.get_meta(&"cue_level", MIX.effects_db))
+	voice.volume_db = level + linear_to_db(maxf(effects_volume * volume, 0.0001))
 
 
 func _notification(what: int) -> void:
@@ -153,6 +207,9 @@ func _stop_audio() -> void:
 	if is_instance_valid(music):
 		music.stop()
 		music.stream = null
+	if is_instance_valid(_warning_voice):
+		_warning_voice.stop()
+		_warning_voice.stream = null
 	for voice in _voices:
 		voice.stop()
 		voice.stream = null

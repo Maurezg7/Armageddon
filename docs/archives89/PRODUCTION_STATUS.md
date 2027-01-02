@@ -176,3 +176,7 @@ Los nueve soberanos atacan con pausas más cortas entre secuencias y causan más
 | Vritra | Canales de presión que golpean los flancos por separado antes del cierre. |
 | Cipactli | Cinco temblores que llegan cada vez más separados. |
 | Og | Ondas de impacto espaciadas con un remate tardío. |
+
+### Sonido de ataques
+
+Los golpes, disciplinas y artes de los MECAS tienen timbres ligados al equipo. Los ataques de enemigos y los sucesivos impactos de las artes reproducen su firma en el momento de ejecución. Los avisos utilizan una voz reservada y conservan su volumen ajustable.

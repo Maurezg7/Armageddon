@@ -119,6 +119,7 @@ func _limited_lunge_speed(delta: float) -> float:
 func _begin_strike() -> void:
 	_hit_active = true
 	player.hitbox.activate(current_attack)
+	Soundscape.mecha_attack(player, String(current_attack.id), current_attack.is_heavy)
 	player.hitbox.damage *= player.attack_multiplier
 	if _trail != null:
 		player.hitbox.get_node("SwingFx").hide()

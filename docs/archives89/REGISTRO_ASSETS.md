@@ -190,3 +190,7 @@ Los 27 niveles de Historia combinan utilería por región con variaciones de ubi
 ### Atmósfera
 
 `levels/archives89/world/district_atmosphere.gd` define los perfiles de luces, bruma y partículas. Los pétalos y hojas son mallas procedurales de baja densidad. Los efectos prescinden de sombras adicionales y se omiten en ejecuciones headless.
+
+### Firmas de combate
+
+`audio/combat_timbre.gd` sintetiza efectos breves a partir de chasis, familia sonora y ataque. Los 24 MECAS, nueve soberanos y 27 subjefes tienen firmas distintas. Se mantienen los archivos preexistentes de música y avisos.

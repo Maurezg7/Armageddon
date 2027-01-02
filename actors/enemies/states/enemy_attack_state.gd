@@ -57,6 +57,7 @@ func physics_update(delta: float) -> void:
 	elif _time < _attack.strike_end():
 		if not _hit_active:
 			_hit_active = true
+			Soundscape.enemy_attack(enemy, String(_attack.id), _attack.is_heavy)
 			if enemy.data.signature != null and not enemy is Humbaba:
 				enemy.signature_ready = true
 			enemy.motion.animator.speed_scale = 0.2 / maxf(_attack.active, 0.01)

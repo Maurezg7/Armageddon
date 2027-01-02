@@ -29,7 +29,7 @@ func physics_update(delta: float) -> void:
 		player.move_and_slide()
 		if player.is_on_floor():
 			_landed = true
-			Soundscape.cue(&"Hurt", 0.68)
+			Soundscape.mecha_attack(player, "plunge", true)
 			if player.motion != null:
 				player.motion.play(&"land", attack.total_time())
 			player.hitbox.activate(attack)

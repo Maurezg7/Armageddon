@@ -118,8 +118,8 @@ func _sound_state(previous: StringName, current: StringName) -> void:
 	if relay != null and previous == &"Dodge" and relay.power.id == "musashi":
 		relay.technique.dodge_left = relay.power.duration
 	if current == &"Execute":
-		Soundscape.cue(&"Attack", 0.72)
-	elif current != &"Hurt" and not (previous == &"Dodge" and current == &"Air"):
+		Soundscape.mecha_attack(self, "execute", true)
+	elif current not in [&"Hurt", &"Attack", &"Lance"] and not (previous == &"Dodge" and current == &"Air"):
 		Soundscape.cue(current)
 
 

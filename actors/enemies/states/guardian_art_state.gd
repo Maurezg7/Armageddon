@@ -185,7 +185,6 @@ func physics_update(delta: float) -> void:
 			if not _landed:
 				_landed = true
 				enemy.motion.animator.speed_scale = 0.6 / maxf(0.4, _end - art.warning)
-				Soundscape.cue(&"Hurt", 0.62)
 				if art.effect == &"expose":
 					enemy.mark_left = maxf(enemy.mark_left,art.recovery + _end - art.warning)
 					enemy.set_mark(true)
@@ -196,6 +195,7 @@ func physics_update(delta: float) -> void:
 					s.marker.hide()
 					s.finished = true
 					continue
+			Soundscape.enemy_attack(enemy, art.title, enemy is Humbaba)
 			RealmEffect.impact(s.marker.get_parent(),art)
 			s.hit.configure(art.damage, art.push, 0, 0, enemy is Humbaba, Vector3.UP * art.size.y / 2.0, art.size, art.slow, art.slow_time)
 		elif _elapsed >= s.impact + art.active:
