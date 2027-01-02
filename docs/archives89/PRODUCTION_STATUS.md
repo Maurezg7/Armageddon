@@ -160,3 +160,19 @@ Historia diferencia la utilería de los nueve reinos. Los objetos decorativos se
 ### Iluminación y atmósfera regional
 
 Los escenarios de Historia usan luz principal y rebote ajustados a nueve paletas, con variaciones de orientación, energía, exposición y bruma por etapa. Japón tiene pétalos de sakura. El Norte tiene copos, India lluvia, Américas hojas, Grecia y Basán brasas, y Neo-Babylon, Mesopotamia y Egipto polvo. Los efectos son ambientales y usan el renderizador Compatibility.
+
+### Ritmo de los soberanos de Historia
+
+Los nueve soberanos atacan con pausas más cortas entre secuencias y causan más daño con sus artes. Conservan las marcas de aviso y las recuperaciones de las artes. Los patrones de cierre se distinguen por su cadencia.
+
+| Soberano | Coreografía ficticia |
+|---|---|
+| Goliat | Guardia frontal de campeón y tres jabalinas espaciadas. |
+| Pazuzu | Presión giratoria del viento con cuatro impactos alrededor del centro. |
+| Apofis | Ataques serpentinos y espiral de cinco impactos que se abre. |
+| Tifón | Golpe central seguido de dos coletazos separados. |
+| Surtr | Dos cruces de fuego, con una pausa entre ambos. |
+| Shuten-dōji | Guardia con kanabō, revés tardío y réplica corta. |
+| Vritra | Canales de presión que golpean los flancos por separado antes del cierre. |
+| Cipactli | Cinco temblores que llegan cada vez más separados. |
+| Og | Ondas de impacto espaciadas con un remate tardío. |

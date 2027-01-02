@@ -63,47 +63,47 @@ knockback = 18.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.52
+pause_after = 1.06
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.52
+pause_after = 1.06
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.15
+pause_after = 0.69
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.15
+pause_after = 0.69
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.15
+pause_after = 0.69
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.78
+pause_after = 0.44
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.78
+pause_after = 0.44
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.78
+pause_after = 0.44
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 0.78
+pause_after = 0.44
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -111,10 +111,10 @@ title = "Viento del este"
 tint = Color(0.4392, 0.8824, 0.8235, 1)
 size = Vector3(3.543, 2.4, 15.320)
 strokes = PackedVector4Array(0.0, 0.0, 90, 0, 0.0, 4.787, 90, 0.34, 0.0, -4.787, 90, 0.51)
-warning = 1.580
+warning = 1.469
 active = 0.21
 recovery = 1.20
-damage = 20.8
+damage = 22.5
 push = 18
 slow = 1
 slow_time = 0
@@ -131,10 +131,10 @@ title = "Picada del vendaval"
 tint = Color(0.4392, 0.8824, 0.8235, 1)
 size = Vector3(3.104, 2.4, 12.416)
 strokes = PackedVector4Array(-0.0, 0.0, 0, 0, 4.074, 0.0, -15, 0.32)
-warning = 1.487
+warning = 1.301
 active = 0.21
 recovery = 1.85
-damage = 22.8
+damage = 25.5
 push = 13
 slow = 1
 slow_time = 0
@@ -150,11 +150,11 @@ script = ExtResource("art")
 title = "Ojo de Pazuzu"
 tint = Color(0.4392, 0.8824, 0.8235, 1)
 size = Vector3(2.786, 2.4, 17.910)
-strokes = PackedVector4Array(0.0, 0.0, 0, 0.0, 0.0, 0.0, 45, 0.21, 0.0, 0.0, 90, 0.42, 0.0, 0.0, 135, 0.63)
-warning = 1.506
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, 0.0, 0.0, 45, 0.24, 0.0, 0.0, 90, 0.51, 0.0, 0.0, 135, 0.77)
+warning = 1.235
 active = 0.21
 recovery = 1.20
-damage = 24.8
+damage = 28.8
 push = -17
 slow = 0.8
 slow_time = 1.8
@@ -163,7 +163,7 @@ effect = &"pull"
 visual = &"gust"
 travel = Vector4(-1.1, 2.0, 0.82, 355.0)
 reach = 18
-hint = "Evitá el agarre"
+hint = "Salí del centro antes de que gire el vendaval"
 
 [resource]
 script = ExtResource("1")
@@ -177,7 +177,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.48
+cycle_pause = 2.15
 armor_color = Color(0.2353, 0.2078, 0.1686, 1)
 motif = "storm"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1")])

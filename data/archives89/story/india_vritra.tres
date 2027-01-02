@@ -67,57 +67,57 @@ knockback = 18.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.34
+pause_after = 1.07
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.34
+pause_after = 1.07
 
 [sub_resource type="Resource" id="p0_2"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.34
+pause_after = 1.07
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.97
+pause_after = 0.64
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.97
+pause_after = 0.64
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 0.97
+pause_after = 0.64
 
 [sub_resource type="Resource" id="p1_3"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 0.97
+pause_after = 0.64
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.60
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.60
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 0.60
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.60
+pause_after = 0.36
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -125,10 +125,10 @@ title = "Canal de presión"
 tint = Color(0.2902, 0.6706, 1.0, 1)
 size = Vector3(3.497, 0.64, 15.120)
 strokes = PackedVector4Array(0.0, 0.0, 90, 0, 0.0, 4.725, 90, 0.34, 0.0, -4.725, 90, 0.51)
-warning = 1.668
+warning = 1.551
 active = 0.21
 recovery = 1.20
-damage = 24.8
+damage = 26.8
 push = 9
 slow = 1
 slow_time = 0
@@ -145,10 +145,10 @@ title = "Marea de Vritra"
 tint = Color(0.2902, 0.6706, 1.0, 1)
 size = Vector3(3.160, 2.4, 11.490)
 strokes = PackedVector4Array(-0.0, 0.0, 0, 0)
-warning = 1.475
+warning = 1.291
 active = 0.21
 recovery = 1.20
-damage = 26.8
+damage = 30.0
 push = 18
 slow = 1
 slow_time = 0
@@ -164,11 +164,11 @@ script = ExtResource("art")
 title = "Aguas cautivas"
 tint = Color(0.2902, 0.6706, 1.0, 1)
 size = Vector3(3.733, 2.4, 8.450)
-strokes = PackedVector4Array(-3.635, 0.0, -18, 0, 3.635, 0.0, 18, 0, 0.0, 0.0, 0, 0.39)
-warning = 1.394
+strokes = PackedVector4Array(-3.635, 0.0, -18, 0, 3.635, 0.0, 18, 0.28, 0.0, 0.0, 0, 0.71)
+warning = 1.143
 active = 0.21
 recovery = 1.20
-damage = 28.8
+damage = 33.4
 push = -17
 slow = 0.8
 slow_time = 1.8
@@ -177,7 +177,7 @@ effect = &"pull"
 visual = &"water"
 travel = Vector4(-1.6, 2.6, 0.0, 288.0)
 reach = 17
-hint = "Evitá el agarre"
+hint = "Buscá el lado libre y esperá el cierre del canal"
 
 [resource]
 script = ExtResource("1")
@@ -191,7 +191,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 2.88
+cycle_pause = 1.92
 armor_color = Color(0.2039, 0.2941, 0.2863, 1)
 motif = "monsoon"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])

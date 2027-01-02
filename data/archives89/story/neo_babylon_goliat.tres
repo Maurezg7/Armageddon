@@ -11,47 +11,47 @@
 [sub_resource type="Resource" id="a1"]
 script = ExtResource("2")
 attack = ExtResource("charge")
-pause_after = 1.3
+pause_after = 1.04
 
 [sub_resource type="Resource" id="a2"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 1.3
+pause_after = 1.04
 
 [sub_resource type="Resource" id="b1"]
 script = ExtResource("2")
 attack = ExtResource("charge")
-pause_after = 1.0
+pause_after = 0.68
 
 [sub_resource type="Resource" id="b2"]
 script = ExtResource("2")
 attack = ExtResource("cleave")
-pause_after = 0.8
+pause_after = 0.54
 
 [sub_resource type="Resource" id="b3"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 1.0
+pause_after = 0.68
 
 [sub_resource type="Resource" id="c1"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 0.5
+pause_after = 0.36
 
 [sub_resource type="Resource" id="c2"]
 script = ExtResource("2")
 attack = ExtResource("charge")
-pause_after = 0.6
+pause_after = 0.42
 
 [sub_resource type="Resource" id="c3"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 0.5
+pause_after = 0.36
 
 [sub_resource type="Resource" id="c4"]
 script = ExtResource("2")
 attack = ExtResource("cleave")
-pause_after = 0.6
+pause_after = 0.42
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -59,10 +59,10 @@ title = "Estocada de Gat"
 tint = Color(1.0, 0.7255, 0.3451, 1)
 size = Vector3(3.077, 2.4, 11.190)
 strokes = PackedVector4Array(0.0, 0.0, 0, 0)
-warning = 1.556
+warning = 1.447
 active = 0.21
 recovery = 1.85
-damage = 20.0
+damage = 21.6
 push = 13
 slow = 1
 slow_time = 0
@@ -79,10 +79,10 @@ title = "Muro del campeón"
 tint = Color(1.0, 0.7255, 0.3451, 1)
 size = Vector3(3.497, 2.4, 13.608)
 strokes = PackedVector4Array(-5.67, 0.0, 0, 0, 5.67, 0.0, 0, 0, 0.0, 0.0, 90, 0.45)
-warning = 1.563
+warning = 1.368
 active = 0.21
 recovery = 1.20
-damage = 22.0
+damage = 24.6
 push = 18
 slow = 1
 slow_time = 0
@@ -98,11 +98,11 @@ script = ExtResource("art")
 title = "Lluvia de jabalinas"
 tint = Color(1.0, 0.7255, 0.3451, 1)
 size = Vector3(4.876, 2.4, 5.174)
-strokes = PackedVector4Array(-0.0, 0.0, 0, 0, 4.776, -1.99, 0, 0.31, -4.776, 1.99, 0, 0.62)
-warning = 1.406
+strokes = PackedVector4Array(-0.0, 0.0, 0, 0, 4.776, -1.99, 0, 0.36, -4.776, 1.99, 0, 0.81)
+warning = 1.153
 active = 0.21
 recovery = 1.20
-damage = 24.0
+damage = 27.8
 push = 8
 slow = 1
 slow_time = 0
@@ -111,7 +111,7 @@ effect = &"push"
 visual = &"shot"
 travel = Vector4(-1.4, -1.9, 0.0, -48.0)
 reach = 18
-hint = "Usá una columna o salí de la marca"
+hint = "Esquivá las tres jabalinas por separado"
 
 [resource]
 script = ExtResource("1")
@@ -125,7 +125,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.0
+cycle_pause = 2.10
 steps = Array[ExtResource("2")]([SubResource("a1"), SubResource("a2")])
 phase_two_steps = Array[ExtResource("2")]([SubResource("b1"), SubResource("b2"), SubResource("b3")])
 phase_three_steps = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4")])

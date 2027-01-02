@@ -63,57 +63,57 @@ knockback = 10.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.38
+pause_after = 1.05
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.38
+pause_after = 1.05
 
 [sub_resource type="Resource" id="p0_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.38
+pause_after = 1.05
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.01
+pause_after = 0.60
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.01
+pause_after = 0.60
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.01
+pause_after = 0.60
 
 [sub_resource type="Resource" id="p1_3"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.01
+pause_after = 0.60
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.64
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.64
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.64
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.64
+pause_after = 0.36
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -121,10 +121,10 @@ title = "Kanabō del monte Ōe"
 tint = Color(0.9843, 0.4314, 0.5961, 1)
 size = Vector3(5.445, 2.4, 5.445)
 strokes = PackedVector4Array(0.0, 0.0, 0, 0)
-warning = 1.632
+warning = 1.518
 active = 0.21
 recovery = 1.85
-damage = 24.0
+damage = 25.9
 push = 13
 slow = 1
 slow_time = 0
@@ -141,10 +141,10 @@ title = "Guardia de los oni"
 tint = Color(0.9843, 0.4314, 0.5961, 1)
 size = Vector3(3.497, 2.4, 13.608)
 strokes = PackedVector4Array(5.67, 0.0, 0, 0, -5.67, 0.0, 0, 0, -0.0, 0.0, -90, 0.45)
-warning = 1.563
+warning = 1.368
 active = 0.21
 recovery = 1.20
-damage = 20.3
+damage = 22.7
 push = 3
 slow = 0.46
 slow_time = 1.8
@@ -160,11 +160,11 @@ script = ExtResource("art")
 title = "Revés de Shuten-dōji"
 tint = Color(0.9843, 0.4314, 0.5961, 1)
 size = Vector3(3.492, 2.4, 16.296)
-strokes = PackedVector4Array(0.0, 0.0, -42, 0, 0.0, 0.0, 42, 0.46)
-warning = 1.382
+strokes = PackedVector4Array(0.0, 0.0, -42, 0, 0.0, 0.0, 42, 0.69, 0.0, 0.0, -56, 0.98)
+warning = 1.133
 active = 0.21
 recovery = 1.20
-damage = 28.0
+damage = 32.5
 push = 18
 slow = 1
 slow_time = 0
@@ -173,7 +173,7 @@ effect = &"repel"
 visual = &"mask"
 travel = Vector4(3.0, -2.4, 0.0, 194.0)
 reach = 16
-hint = "Esquivá hacia un costado"
+hint = "Esperá el revés tardío y la réplica corta"
 
 [resource]
 script = ExtResource("1")
@@ -187,7 +187,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.00
+cycle_pause = 1.86
 armor_color = Color(0.2039, 0.2235, 0.2118, 1)
 motif = "mask"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])

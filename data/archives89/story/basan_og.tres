@@ -11,47 +11,47 @@
 [sub_resource type="Resource" id="a1"]
 script = ExtResource("2")
 attack = ExtResource("cleave")
-pause_after = 1.3
+pause_after = 1.04
 
 [sub_resource type="Resource" id="a2"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 1.3
+pause_after = 1.04
 
 [sub_resource type="Resource" id="b1"]
 script = ExtResource("2")
 attack = ExtResource("charge")
-pause_after = 1.0
+pause_after = 0.65
 
 [sub_resource type="Resource" id="b2"]
 script = ExtResource("2")
 attack = ExtResource("cleave")
-pause_after = 0.8
+pause_after = 0.52
 
 [sub_resource type="Resource" id="b3"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 1.0
+pause_after = 0.65
 
 [sub_resource type="Resource" id="c1"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 0.5
+pause_after = 0.36
 
 [sub_resource type="Resource" id="c2"]
 script = ExtResource("2")
 attack = ExtResource("charge")
-pause_after = 0.6
+pause_after = 0.36
 
 [sub_resource type="Resource" id="c3"]
 script = ExtResource("2")
 attack = ExtResource("quake")
-pause_after = 0.5
+pause_after = 0.36
 
 [sub_resource type="Resource" id="c4"]
 script = ExtResource("2")
 attack = ExtResource("cleave")
-pause_after = 0.6
+pause_after = 0.36
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -59,10 +59,10 @@ title = "Lecho de hierro"
 tint = Color(0.8627, 0.6392, 1.0, 1)
 size = Vector3(10.071, 2.4, 3.543)
 strokes = PackedVector4Array(0.0, 0.0, 0, 0)
-warning = 1.656
+warning = 1.540
 active = 0.21
 recovery = 1.20
-damage = 26.4
+damage = 28.5
 push = 18
 slow = 1
 slow_time = 0
@@ -79,10 +79,10 @@ title = "Puertas de Basán"
 tint = Color(0.8627, 0.6392, 1.0, 1)
 size = Vector3(3.589, 2.4, 13.968)
 strokes = PackedVector4Array(5.82, 0.0, 0, 0, -5.82, 0.0, 0, 0, -0.0, 0.0, -90, 0.45)
-warning = 1.587
+warning = 1.389
 active = 0.21
 recovery = 1.20
-damage = 28.4
+damage = 31.8
 push = -17
 slow = 0.8
 slow_time = 1.8
@@ -98,11 +98,11 @@ script = ExtResource("art")
 title = "Corona quebrada"
 tint = Color(0.8627, 0.6392, 1.0, 1)
 size = Vector3(2.821, 0.64, 18.135)
-strokes = PackedVector4Array(0.0, 0.0, 0, 0.0, 0.0, 0.0, 45, 0.21, 0.0, 0.0, 90, 0.42, 0.0, 0.0, 135, 0.63)
-warning = 1.518
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, 0.0, 0.0, 45, 0.25, 0.0, 0.0, 90, 0.58, 0.0, 0.0, 135, 0.96)
+warning = 1.245
 active = 0.21
 recovery = 1.20
-damage = 30.4
+damage = 35.3
 push = 9
 slow = 1
 slow_time = 0
@@ -111,7 +111,7 @@ effect = &"jump"
 visual = &"mask"
 travel = Vector4(1.1, 0.0, 0.73, 360.0)
 reach = 19
-hint = "Saltá la onda baja"
+hint = "Saltá las ondas y esperá la última antes de entrar"
 
 [resource]
 script = ExtResource("1")
@@ -125,7 +125,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.0
+cycle_pause = 1.62
 steps = Array[ExtResource("2")]([SubResource("a1"), SubResource("a2")])
 phase_two_steps = Array[ExtResource("2")]([SubResource("b1"), SubResource("b2"), SubResource("b3")])
 phase_three_steps = Array[ExtResource("2")]([SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4")])

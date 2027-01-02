@@ -63,57 +63,57 @@ knockback = 10.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.30
+pause_after = 1.00
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.30
+pause_after = 1.00
 
 [sub_resource type="Resource" id="p0_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.30
+pause_after = 1.00
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.94
+pause_after = 0.59
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.94
+pause_after = 0.59
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.94
+pause_after = 0.59
 
 [sub_resource type="Resource" id="p1_3"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 0.94
+pause_after = 0.59
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.57
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.57
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.57
+pause_after = 0.36
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.57
+pause_after = 0.36
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -121,10 +121,10 @@ title = "Cola de Cipactli"
 tint = Color(0.2863, 0.8667, 0.6588, 1)
 size = Vector3(3.171, 0.64, 8.765)
 strokes = PackedVector4Array(-0.0, 0.0, -67, 0, -3.543, 1.679, 12, 0.31)
-warning = 1.556
+warning = 1.447
 active = 0.21
 recovery = 1.20
-damage = 25.6
+damage = 27.6
 push = 9
 slow = 1
 slow_time = 0
@@ -141,10 +141,10 @@ title = "Mandíbula primordial"
 tint = Color(0.2863, 0.8667, 0.6588, 1)
 size = Vector3(3.639, 2.4, 8.235)
 strokes = PackedVector4Array(-3.543, 0.0, -18, 0, 3.543, 0.0, 18, 0, 0.0, 0.0, 0, 0.39)
-warning = 1.475
+warning = 1.291
 active = 0.21
 recovery = 1.85
-damage = 27.6
+damage = 30.9
 push = 13
 slow = 1
 slow_time = 0
@@ -160,11 +160,11 @@ script = ExtResource("art")
 title = "Temblor de la isla"
 tint = Color(0.2863, 0.8667, 0.6588, 1)
 size = Vector3(5.306, 2.4, 5.306)
-strokes = PackedVector4Array(0.0, 0.0, 0, 0, 5.109, 0.0, 23, 0.16, 0.0, 5.109, 45, 0.32, -5.109, 0.0, 67, 0.48, 0.0, -5.109, 90, 0.64)
-warning = 1.494
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, 5.109, 0.0, 23, 0.2, 0.0, 5.109, 45, 0.44, -5.109, 0.0, 67, 0.72, 0.0, -5.109, 90, 1.04)
+warning = 1.225
 active = 0.21
 recovery = 1.20
-damage = 29.6
+damage = 34.3
 push = 18
 slow = 1
 slow_time = 0
@@ -173,7 +173,7 @@ effect = &"repel"
 visual = &"stone"
 travel = Vector4(0.7, -0.6, 0.67, 90.0)
 reach = 17
-hint = "Esquivá hacia un costado"
+hint = "Dejá que los temblores pasen antes de volver"
 
 [resource]
 script = ExtResource("1")
@@ -187,7 +187,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 2.76
+cycle_pause = 1.80
 armor_color = Color(0.3176, 0.2667, 0.2275, 1)
 motif = "beast"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])

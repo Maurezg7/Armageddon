@@ -67,47 +67,47 @@ knockback = 10.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.48
+pause_after = 1.24
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.48
+pause_after = 1.24
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 1.11
+pause_after = 0.79
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.11
+pause_after = 0.79
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.11
+pause_after = 0.79
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.74
+pause_after = 0.46
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.74
+pause_after = 0.46
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.74
+pause_after = 0.46
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.74
+pause_after = 0.46
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -115,10 +115,10 @@ title = "Anillos de arena"
 tint = Color(0.9765, 0.8196, 0.4118, 1)
 size = Vector3(2.576, 0.64, 16.560)
 strokes = PackedVector4Array(-0.0, 0.0, 0, 0.0, -0.0, 0.0, -45, 0.21, -0.0, 0.0, -90, 0.42, -0.0, 0.0, -135, 0.63)
-warning = 1.544
+warning = 1.436
 active = 0.21
 recovery = 1.20
-damage = 21.6
+damage = 23.3
 push = 9
 slow = 1
 slow_time = 0
@@ -135,10 +135,10 @@ title = "Colmillos de Apofis"
 tint = Color(0.9765, 0.8196, 0.4118, 1)
 size = Vector3(3.064, 2.4, 12.256)
 strokes = PackedVector4Array(0.0, 0.0, 0, 0, -4.022, 0.0, 15, 0.32)
-warning = 1.475
+warning = 1.291
 active = 0.21
 recovery = 1.85
-damage = 23.6
+damage = 26.4
 push = 13
 slow = 1
 slow_time = 0
@@ -154,11 +154,11 @@ script = ExtResource("art")
 title = "Noche del delta"
 tint = Color(0.9765, 0.8196, 0.4118, 1)
 size = Vector3(5.238, 2.4, 5.238)
-strokes = PackedVector4Array(0.0, 0.0, 0, 0, 5.044, 0.0, 23, 0.16, 0.0, 5.044, 45, 0.32, -5.044, 0.0, 67, 0.48, 0.0, -5.044, 90, 0.64)
-warning = 1.482
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, 5.044, 0.0, 23, 0.25, 0.0, 5.044, 45, 0.48, -5.044, 0.0, 67, 0.73, 0.0, -5.044, 90, 1.03)
+warning = 1.215
 active = 0.21
 recovery = 1.20
-damage = 25.6
+damage = 29.7
 push = 3
 slow = 0.5
 slow_time = 1.8
@@ -167,7 +167,7 @@ effect = &"veil"
 visual = &"sand"
 travel = Vector4(-1.6, 3.4, 0.0, 210.0)
 reach = 16
-hint = "Seguí la espiral en la arena"
+hint = "Avanzá por fuera de la espiral"
 
 [resource]
 script = ExtResource("1")
@@ -181,7 +181,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.36
+cycle_pause = 2.35
 armor_color = Color(0.4000, 0.3294, 0.2627, 1)
 motif = "serpent"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1")])

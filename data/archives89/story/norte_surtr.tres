@@ -67,57 +67,57 @@ knockback = 10.0
 [sub_resource type="Resource" id="p0_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.41
+pause_after = 1.23
 
 [sub_resource type="Resource" id="p0_1"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.41
+pause_after = 1.23
 
 [sub_resource type="Resource" id="p0_2"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.41
+pause_after = 1.23
 
 [sub_resource type="Resource" id="p1_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.04
+pause_after = 0.75
 
 [sub_resource type="Resource" id="p1_1"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.04
+pause_after = 0.75
 
 [sub_resource type="Resource" id="p1_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 1.04
+pause_after = 0.75
 
 [sub_resource type="Resource" id="p1_3"]
 script = ExtResource("2")
 attack = SubResource("cleave")
-pause_after = 1.04
+pause_after = 0.75
 
 [sub_resource type="Resource" id="p2_0"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.67
+pause_after = 0.38
 
 [sub_resource type="Resource" id="p2_1"]
 script = ExtResource("2")
 attack = SubResource("charge")
-pause_after = 0.67
+pause_after = 0.38
 
 [sub_resource type="Resource" id="p2_2"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.67
+pause_after = 0.38
 
 [sub_resource type="Resource" id="p2_3"]
 script = ExtResource("2")
 attack = SubResource("quake")
-pause_after = 0.67
+pause_after = 0.38
 
 [sub_resource type="Resource" id="art_1"]
 script = ExtResource("art")
@@ -125,10 +125,10 @@ title = "Espada de ceniza"
 tint = Color(1.0, 0.3451, 0.1647, 1)
 size = Vector3(3.637, 2.4, 11.004)
 strokes = PackedVector4Array(0.0, 0.0, 39, 0, 0.0, 0.0, 39, 0.84)
-warning = 1.556
+warning = 1.447
 active = 0.32
 recovery = 1.20
-damage = 18.1
+damage = 19.5
 push = 7
 slow = 1
 slow_time = 0
@@ -145,10 +145,10 @@ title = "Oleadas de Muspel"
 tint = Color(1.0, 0.3451, 0.1647, 1)
 size = Vector3(3.543, 0.64, 15.320)
 strokes = PackedVector4Array(-0.0, 0.0, -90, 0, -0.0, 4.787, -90, 0.34, -0.0, -4.787, -90, 0.51)
-warning = 1.475
+warning = 1.291
 active = 0.21
 recovery = 1.20
-damage = 25.2
+damage = 28.2
 push = 9
 slow = 1
 slow_time = 0
@@ -164,11 +164,11 @@ script = ExtResource("art")
 title = "Fragua de Surtr"
 tint = Color(1.0, 0.3451, 0.1647, 1)
 size = Vector3(3.242, 2.4, 13.362)
-strokes = PackedVector4Array(0.0, 0.0, 0, 0, 0.0, 0.0, 90, 0.27, 0.0, 0.0, 0, 0.84, 0.0, 0.0, 90, 1.11)
-warning = 1.494
+strokes = PackedVector4Array(0.0, 0.0, 0, 0, 0.0, 0.0, 90, 0.32, 0.0, 0.0, 0, 0.92, 0.0, 0.0, 90, 1.3)
+warning = 1.225
 active = 0.32
 recovery = 1.20
-damage = 21.2
+damage = 24.6
 push = 7
 slow = 1
 slow_time = 0
@@ -177,7 +177,7 @@ effect = &"burn"
 visual = &"flame"
 travel = Vector4(2.2, 0.0, 0.7, 22.0)
 reach = 17
-hint = "Dejá el suelo encendido"
+hint = "Esquivá los dos cruces con una pausa entre ellos"
 
 [resource]
 script = ExtResource("1")
@@ -191,7 +191,7 @@ aggro_range = 70.0
 stop_distance = 4.0
 stagger_time = 0.0
 opening_delay = 2.0
-cycle_pause = 3.12
+cycle_pause = 2.05
 armor_color = Color(0.2196, 0.3059, 0.3451, 1)
 motif = "muspel"
 steps = Array[ExtResource("2")]([SubResource("p0_0"), SubResource("p0_1"), SubResource("p0_2")])
