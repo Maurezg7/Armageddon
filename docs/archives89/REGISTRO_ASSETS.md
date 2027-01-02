@@ -194,3 +194,25 @@ Los 27 niveles de Historia combinan utilería por región con variaciones de ubi
 ### Firmas de combate
 
 `audio/combat_timbre.gd` sintetiza efectos breves a partir de chasis, familia sonora y ataque. Los 24 MECAS, nueve soberanos y 27 subjefes tienen firmas distintas. Se mantienen los archivos preexistentes de música y avisos.
+
+### Recintos ceremoniales
+
+Los nueve templos son conjuntos originales construidos en `ArchiveWorld._sovereign_temple()`. Sus componentes de piedra, madera, ladrillo, agua y lava se integran en los lotes existentes de cada escenario.
+
+### Ragnar · blockout a partir de las láminas del autor
+
+[Revisión de Ragnar](../../production/blender/reviews/ragnar_blockout/REVISION.md). El archivo editable, las cuatro vistas y la comparación corresponden al estudio de proporciones con hacha y escudo. Se reproduce con `/usr/bin/blender -b --factory-startup -P tools/blender/ragnar_blockout.py -- --out production/blender/reviews/ragnar_blockout --round 2 --render`.
+
+Ragnar tiene un [maestro de detalle](../../production/blender/reviews/ragnar_detalle/REVISION.md) con eslabones, herrajes, grabados y materiales editables. El modelo conserva equipo separado y pose de estudio. El rig y la versión de juego están pendientes.
+
+### Sun Wukong · estudio de referencia
+
+El [maestro de estudio y su revisión](../../production/blender/reviews/sun_wukong/REVISION.md) se generaron a partir de las vistas frontal y trasera del autor. Incluye máscara, plumas, hombreras, faldones, cintas, propulsores y bastón con pivote independiente. Pendiente versión de juego.
+
+### Merlin · estudio de referencia
+
+El [maestro de estudio](../../production/blender/reviews/merlin/REVISION.md) incluye placas azul y oro, capa astral, reactor dorsal y báculo independiente. Está construido a partir de las láminas aportadas por el autor. Pendiente versión de juego.
+
+### Leónidas · estudio de referencia
+
+El [maestro de estudio](../../production/blender/reviews/leonidas/REVISION.md) sigue las láminas aportadas por el autor. Contiene coraza de bronce, penacho, capa carmesí asimétrica y soportes independientes para lanza y escudo. Pendiente versión de juego.

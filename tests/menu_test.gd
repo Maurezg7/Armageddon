@@ -15,9 +15,18 @@ func _ready() -> void:
 	var units := repertoire.get("_units") as OptionButton
 	_check(units.item_count == 24, "repertorio de los 24 MECAS")
 	var selector := repertoire.get("_attacks") as ItemList
+	var origin := repertoire.get_node("OriginButton") as Button
 	for index in units.item_count:
+		units.select(index)
 		units.item_selected.emit(index)
+		var unit := ArchiveRoster.BOOK.mecas[index]
+		_check(not String(MechaOrigin.STORIES.get(unit.id, "")).is_empty(), "historia de " + unit.title)
 		_check(selector.item_count == 4, "artes de " + units.get_item_text(index))
+	origin.pressed.emit()
+	var profile := repertoire.get_children().back() as AcceptDialog
+	_check(is_instance_valid(profile) and profile.visible and profile.title.contains(units.get_item_text(units.selected)), "Origen abre la ficha del MECA seleccionado")
+	if profile != null:
+		profile.hide()
 	menu.call("_show_options")
 	await get_tree().process_frame
 	_check(menu.get("_page").get_child_count() >= 12, "pantalla de opciones construida")

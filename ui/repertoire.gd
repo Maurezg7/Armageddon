@@ -25,6 +25,13 @@ func build() -> void:
 	for unit in ArchiveRoster.BOOK.mecas:
 		_units.add_item(unit.title)
 	add_child(_units)
+	var origin := Button.new()
+	origin.text = "Origen"
+	origin.name = "OriginButton"
+	origin.pressed.connect(func() -> void:
+		MechaOrigin.show_for(self, ArchiveRoster.BOOK.mecas[_units.selected])
+	)
+	add_child(origin)
 	_school.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_school)
 	_attacks.custom_minimum_size.y = 160

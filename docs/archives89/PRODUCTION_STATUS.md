@@ -180,3 +180,9 @@ Los nueve soberanos atacan con pausas más cortas entre secuencias y causan más
 ### Sonido de ataques
 
 Los golpes, disciplinas y artes de los MECAS tienen timbres ligados al equipo. Los ataques de enemigos y los sucesivos impactos de las artes reproducen su firma en el momento de ejecución. Los avisos utilizan una voz reservada y conservan su volumen ajustable.
+
+### Templos de los soberanos
+
+Cada tercera etapa de reino tiene un conjunto ceremonial propio junto al patio del soberano. Gat tiene una capilla fortificada, Pazuzu un zigurát, Apofis pilonos con columnas, Tifón un templo columnado, Surtr un salón de la fragua, Shuten-dōji un santuario de cubiertas escalonadas, Vritra una torre ceremonial con agua, Cipactli una plataforma escalonada y Og un recinto megalítico. Son exteriores de fondo. El encuentro conserva su patio, sus rutas y sus colisiones.
+
+El hangar de Historia y el repertorio incorporan un botón Origen. Abre la tradición y una historia breve del MECA seleccionado. Las 24 fichas cuentan el origen ficticio de los chasis y su vínculo con el escuadrón.

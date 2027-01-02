@@ -154,6 +154,7 @@ func build(roster: ArchiveRoster) -> void:
 	_rail.size = Vector2(704,720)
 	_text(_rail,"HISTORIA",0,22,145,34,14,MINT,.8,3)
 	_button(_rail,"Salir",619,22,85,35,Soundscape.quit_game)
+	_button(_rail,"Origen",513,22,94,35,_show_origin)
 	location = _text(_rail,"",0,69,700,22,13,AMBER,.65,2)
 	mission = _text(_rail,"",0,91,704,43,28,IVORY,.78)
 	brief = _text(_rail,"",0,136,704,43,15,MUTED)
@@ -287,6 +288,13 @@ func _refresh() -> void:
 	ability.text = kit.school + "    ·    E   " + spec.technique
 	ability.add_theme_font_size_override("font_size",15)
 	detail.text = "Z   %s      /      X   %s\nC   %s      /      V   %s" % Array(kit.specials)
+
+
+func _show_origin() -> void:
+	if draft.is_empty():
+		return
+	var current := slot if slot < draft.size() else 0
+	MechaOrigin.show_for(self, _by_id(draft[current]))
 
 
 func _by_id(id: String) -> ArchiveUnit:

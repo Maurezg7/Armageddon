@@ -463,7 +463,110 @@ func _gat_roof_ramp() -> void:
 	_box(center, dimensions, _l, Vector3(rad_to_deg(pitch), 0, 0))
 
 
+func _temple_steps(at: Vector3, width: float, count: int, rise: float, stone: Color) -> void:
+	for step in count:
+		var h := rise * (step + 1)
+		_box(at + Vector3(0, h * .5, -step * 1.1), Vector3(width, h, 1.13), stone)
+
+
+func _sovereign_temple() -> void:
+	# Anclado detrás del límite norte: el patio existente sigue siendo el espacio de duelo.
+	var at := Vector3(0, 0, -45)
+	match _index:
+		2: # Goliat · capilla fortificada de Gat
+			_box(at + Vector3(0, 2, -3), Vector3(31, 4, 18), _s)
+			_temple_steps(at + Vector3(0,0,12), 12, 6, .63, _l)
+			_gate(at + Vector3(0, 4, 2), 13, 12)
+			for side: float in [-1.,1.]:
+				_box(at + Vector3(side*12, 8, -3), Vector3(6, 16, 13), _s)
+				for merlon in 4:
+					_box(at + Vector3(side*12, 16.4, merlon*2.8-7), Vector3(5.9, .85, 1.3), _l)
+				_box(at + Vector3(side*8, 9, 3.6), Vector3(1.2, 7, .25), Color("#a44830"))
+		5: # Pazuzu · zigurát de terrazas y ladrillo vidriado
+			_pyramid(at + Vector3(0,0,-4), 6, 33, 2.9)
+			_temple_steps(at + Vector3(0,0,12), 7, 17, 1.0, _l)
+			_gate(at + Vector3(0,17.4,-2), 7, 6)
+			for side: float in [-1.,1.]:
+				for row in 5:
+					_box(at + Vector3(side*(8-row*.7), row*2.9+1.7, 8-row*1.6), Vector3(3.2,.72,1.8), Color("#30667a"))
+		8: # Apofis · santuario de pilonos y sala hipóstila
+			_temple_steps(at + Vector3(0,0,12), 13, 5, .49, _l)
+			_box(at + Vector3(0,2,-2), Vector3(29,4,20), _s)
+			for side: float in [-1.,1.]:
+				for course in 3:
+					_box(at + Vector3(side*11,4+course*4,3), Vector3(14-course*1.75,4.2,6-course*.75), _s.lightened(.10))
+				_box(at + Vector3(side*11,14.7,3), Vector3(11,.8,5), _a)
+				for row in 3:
+					_column(at + Vector3(side*4.7,2,-2-row*4), 8.4, 1.2)
+			_box(at + Vector3(0,10.6,-6), Vector3(13,1.2,17), _l)
+			_shape(SPHERE,at + Vector3(0,13.2,0), Vector3(2.5,2.5,.42), _a)
+		11: # Tifón · templo columnado de la caldera
+			_box(at + Vector3(0,1,0), Vector3(32,2,19), _s)
+			_temple_steps(at + Vector3(0,0,12), 15, 4, .49, _l)
+			for i in 7:
+				_column(at + Vector3((i-3)*4.25,2,7.2), 9, .86)
+			_box(at + Vector3(0,11.8,0), Vector3(32,1.5,18), _l)
+			for side: float in [-1.,1.]:
+				_box(at + Vector3(side*8,14.4,0), Vector3(17,1.1,19), _a, Vector3(0,0,-side*17.0))
+				_water(at + Vector3(side*20,.11,1), Vector3(3,.16,15), true)
+			_box(at + Vector3(0,6,-5), Vector3(17,8,6), _s)
+		14: # Surtr · salón de madera en la fragua
+			_box(at + Vector3(0,4,-3), Vector3(19,8,24), Color("#463128"))
+			for side: float in [-1.,1.]:
+				_box(at + Vector3(side*5.1,12,-3), Vector3(15,1,25.8), _d, Vector3(0,0,-side*49.0))
+				_box(at + Vector3(side*4,6,9), Vector3(.95,12,.96), Color("#55382a"))
+				_shape(GLOW,at + Vector3(side*6,2.05,10), Vector3(.7,.94,.7), Color("#ff9a48"))
+				_box(at + Vector3(side*9,.55,-3), Vector3(3,1.1,27), _s)
+			_box(at + Vector3(0,3,9.2), Vector3(6,6,.4), _d)
+		17: # Shuten-dōji · santuario de madera y cubiertas escalonadas
+			_gate(at + Vector3(0,0,10), 12, 8, 1)
+			for tier in 3:
+				var width := 21.0 - tier * 4
+				var h := 4.0 + tier * 4.5
+				_box(at + Vector3(0,h-1.5,-4), Vector3(width-3,4.5,13-tier*2), Color("#ae8c69"))
+				_box(at + Vector3(0,h+1,-4), Vector3(width,1.0,16-tier*2), _d)
+				for side: float in [-1.,1.]:
+					_box(at + Vector3(side*(width*.48),h+1.27,-4), Vector3(2.5,.6,16-tier*2), _d, Vector3(0,0,side*18))
+					_box(at + Vector3(side*(width*.38),h-1.5,1.8-tier), Vector3(.55,4,.9), Color("#79342d"))
+			_shape(CONE,at + Vector3(0,16,-4),Vector3(.65,2.6,.65),_a)
+		20: # Vritra · santuario de torre esculpida y agua
+			_box(at + Vector3(0,2,-3), Vector3(30,4,21), _s)
+			_temple_steps(at + Vector3(0,0,12), 11, 7, .56, _l)
+			for tier in 8:
+				var width := 15.5-tier*1.45
+				var h := 5.1+tier*1.95
+				_box(at + Vector3(0,h,-4), Vector3(width,1.95,width*.85), _s)
+				_box(at + Vector3(0,h+.71,-4), Vector3(width+.8,.24,width*.85+.8), _l)
+				for side: float in [-1.,1.]:
+					_shape(ROUND,at + Vector3(side*width*.34,h,-3+width*.43),Vector3(.45,1.5,.45),_a)
+			_shape(SPHERE,at + Vector3(0,21,-4),Vector3(1.25,1.55,1.25),_a)
+			for side: float in [-1.,1.]:
+				_water(at + Vector3(side*12,.14,5),Vector3(5,.13,22))
+		23: # Cipactli · plataforma ceremonial escalonada
+			_pyramid(at + Vector3(0,0,-4), 7, 35, 2.5)
+			_temple_steps(at + Vector3(0,0,11), 7.6, 15, 1.17, _l)
+			_box(at + Vector3(0,19.2,-2), Vector3(11,3.4,7.5), _s)
+			_box(at + Vector3(0,21.2,-2), Vector3(12.3,.6,8), _l)
+			for side: float in [-1.,1.]:
+				_box(at + Vector3(side*4.7,19.8,1.8), Vector3(1.1,3,.65), _a)
+				_shape(ROCK,at + Vector3(side*5,1.4,10),Vector3(2,2.5,2.8),_d)
+		26: # Og · recinto megalítico de Basán
+			_shape(ROCK,Vector3(0,18,-94),Vector3(40,57,35),_d)
+			_box(at + Vector3(0,2.5,-6), Vector3(33,5,18), _d)
+			_temple_steps(at + Vector3(0,0,12), 11.5, 7, .71, _s)
+			for side: float in [-1.,1.]:
+				for row in 4:
+					_box(at + Vector3(side*(7+row*2.1),9-row,-2-row*2.8), Vector3(3,18-row*2,4), _s,
+						Vector3(0,side*8,0))
+				_box(at + Vector3(side*7,9.5,1), Vector3(.75,6.5,.45), _a)
+			_box(at + Vector3(0,18.6,-2), Vector3(17.5,2.6,6.2), _d)
+			_box(at + Vector3(0,10,-8), Vector3(10.5,14,2.3), _d.darkened(.35))
+
+
 func _landmarks() -> void:
+	if _index % 3 == 2:
+		_sovereign_temple()
+		return
 	var mid := Vector3(0,0,-39)
 	match _index:
 		0:
@@ -475,14 +578,6 @@ func _landmarks() -> void:
 			for side: float in [-1.,1.]:
 				_crane(Vector3(side*34,0,side*14),-side)
 			_gate(mid,22,14)
-		2:
-			_gate(mid,27,23)
-			for side: float in [-1.,1.]:
-				_pyramid(mid+Vector3(side*30,0,-14),7,33,3.75)
-				_box(mid+Vector3(side*6,10,0),Vector3(11.9,20,2),_a)
-				for j in 4:
-					_box(mid+Vector3(side*6,3+j*4,1.1),Vector3(11.7,.55,.5),_d)
-			_box(mid+Vector3(0,11,1.8),Vector3(4,4,.7),_l,Vector3(0,0,45))
 		3:
 			_crane(mid+Vector3(19,0,1),-1)
 			_shape(ROUND,mid+Vector3(0,9,0),Vector3(1.35,18,1.35),_l)
@@ -531,23 +626,19 @@ func _landmarks() -> void:
 					for j in 7:
 						var rad := TAU*j/7.
 						_box(trunk+Vector3(sin(rad)*2,12,cos(rad)*2),Vector3(1,.45,6),Color("#497755"),Vector3(15,rad_to_deg(rad),0))
-		7,8:
+		7:
 			for j in 6:
 				var h := 17.0+(_index-7)*6+j%2*4
 				var p := mid+Vector3((j-2.5)*11,0,0)
 				_box(p+Vector3.UP*h*.5,Vector3(3,h,3),_s)
 				_shape(CONE,p+Vector3.UP*(h+2),Vector3(2.2,4,2.2),_a,Vector3(0,45,0))
 			_pyramid(Vector3(0,0,-57),5,31,3)
-		10,11,14:
+		10:
 			_water(Vector3(0,1.9,-44),Vector3(100,1,24),true)
-			if _index == 10:
-				_crane(mid+Vector3(-12,0,0),1)
-			else:
-				_shape(ROCK,Vector3(0,12,-85),Vector3(37,44,37),_d)
-				_shape(GLOW,Vector3(0,34,-85),Vector3(26,1,13),Color("#fa703b"))
+			_crane(mid+Vector3(-12,0,0),1)
 			for j in 12:
 				var rad := (j+.5)*PI/12.
-				_column(Vector3(cos(rad)*48,0,-sin(rad)*48),13 if _index!=14 else 22,2.1)
+				_column(Vector3(cos(rad)*48,0,-sin(rad)*48),13,2.1)
 		13,19,20:
 			for i in 9:
 				var p := mid+Vector3((i-4)*8,0,0)
@@ -558,38 +649,22 @@ func _landmarks() -> void:
 				_crane(mid+Vector3(15,6,0),-1)
 			else:
 				_gate(mid+Vector3(0,0,4),26,23)
-		16,17:
+		16:
 			for i in 4:
 				_box(mid+Vector3(0,4+i*6,-8),Vector3(31-i*5,7,19-i*2),_l)
 				_box(mid+Vector3(0,6+i*6,-8),Vector3(39-i*5,1.7,22-i*2),_d)
 				for side: float in [-1.,1.]:
 					_box(mid+Vector3(side*(20-i*2.5),7+i*6,-8),Vector3(5,1.35,22-i*2),_d,Vector3(0,0,side*19))
 			_gate(mid+Vector3(0,0,6),22,16,1)
-			if _index == 17:
-				for side: float in [-1.,1.]:
-					for j in 10:
-						_shape(ROCK,Vector3(side*37,8,-27+j*6),Vector3(6,_rng.randf_range(17,34),5),_d)
 		22:
 			for side: float in [-1.,1.]:
 				for j in 9:
 					_box(Vector3(side*(35+j*2),j*2,-9),Vector3(9,4,64-j*2),_s)
 			_gate(mid,12,15)
-		23:
-			for j in 21:
-				var angle := j*TAU/21.
-				_shape(CONE,Vector3(sin(angle)*42,6,cos(angle)*42),Vector3(6,_rng.randf_range(14,31),5),_a,Vector3(13,rad_to_deg(angle),0))
-		24,25,26:
+		24,25:
 			_shape(ROCK,Vector3(0,18,-94),Vector3(40,57,35),_d)
 			_shape(CONE,Vector3(0,50,-94),Vector3(18,22,15),_l)
-			if _index == 26:
-				_box(mid+Vector3(0,16,-8),Vector3(20,32,5),_d)
-				_box(mid+Vector3(0,5,-1),Vector3(22,10,12),_s)
-				for side: float in [-1.,1.]:
-					_box(mid+Vector3(side*11,8,0),Vector3(4,16,16),_a)
-					for j in 4:
-						_box(mid+Vector3(side*(2+j*2),30-j*2,-5),Vector3(1.1,18,2),_a)
-				_box(mid+Vector3(0,22,-5),Vector3(6,6,2),_a,Vector3(0,0,45))
-			elif _index == 25:
+			if _index == 25:
 				_gate(mid,24,27)
 				for side: float in [-1.,1.]:
 					_column(mid+Vector3(20*side,0,0),31,5)
@@ -863,7 +938,7 @@ func _outskirts() -> void:
 					_shape(ROCK,p+Vector3.UP*10,Vector3(7,21+j*2,7),_d)
 					for i in 5:
 						_shape(GLOW,p+Vector3(0,3+i*1.6,5.82),Vector3(2.4,.37,.63),Color("#fd6b28"))
-			16,17:
+			16:
 				if _index == 16:
 					for j in 4:
 						var p := Vector3(34.*side,0,-26.+j*12.)
@@ -899,7 +974,7 @@ func _outskirts() -> void:
 					var p := Vector3(sin(angle)*36,0,cos(angle)*36)
 					_shape(ROCK,p+Vector3.UP*2.7,Vector3(6.,5.,5.),_d)
 					_shape(CONE,p+Vector3.UP*7.5,Vector3(3.5,8,3.),_l,Vector3(-19,rad_to_deg(angle),0))
-			24,25,26:
+			24,25:
 				for j in 6:
 					var p := Vector3(side*(27.+j*4),0,-47.+j*6.)
 					_box(p+Vector3.UP*8,Vector3(6.,16.,7.),_d)
